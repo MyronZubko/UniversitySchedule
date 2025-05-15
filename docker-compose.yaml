@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:latest
+    container_name: test_postgres
+    environment:
+      - 'POSTGRES_DB=university_schedule'
+      - 'POSTGRES_USER=admin_user'
+      - 'POSTGRES_PASSWORD=admin123'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
