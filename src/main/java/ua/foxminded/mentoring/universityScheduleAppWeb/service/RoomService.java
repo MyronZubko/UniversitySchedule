@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.RoomRepository;
 @Service
+@Transactional(readOnly = true)
 public class RoomService {
 
     private final RoomRepository roomRepository;

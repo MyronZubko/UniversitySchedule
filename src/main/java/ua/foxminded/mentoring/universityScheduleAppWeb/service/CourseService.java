@@ -16,6 +16,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentReposit
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class CourseService {
 
     private final CourseRepository courseRepository;

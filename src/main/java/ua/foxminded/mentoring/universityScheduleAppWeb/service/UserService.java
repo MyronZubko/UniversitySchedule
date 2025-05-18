@@ -13,6 +13,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.User;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.UserRepository;
 @Service
+@Transactional(readOnly = true)
 public class UserService {
 
     private final UserRepository userRepository;

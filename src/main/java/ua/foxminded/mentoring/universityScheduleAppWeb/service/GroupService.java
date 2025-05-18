@@ -13,6 +13,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.repository.GroupRepositor
 
 
 @Service
+@Transactional(readOnly = true)
 public class GroupService {
 
     private final GroupRepository groupRepository;
