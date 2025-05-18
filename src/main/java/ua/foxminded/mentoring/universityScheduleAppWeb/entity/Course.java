@@ -45,15 +45,13 @@ public class Course {
 
 
     public void addStudent(Student student) {
-        if (!students.contains(student)) {
-            students.add(student);
+        if (students.add(student)) {
             student.getCourses().add(this);
         }
     }
 
     public void removeStudent(Student student) {
-        if (students.contains(student)) {
-            students.remove(student);
+        if (students.remove(student)) {
             student.getCourses().remove(this);
         }
     }
