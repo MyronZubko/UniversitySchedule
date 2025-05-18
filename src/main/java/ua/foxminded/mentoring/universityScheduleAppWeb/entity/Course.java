@@ -20,7 +20,7 @@ public class Course {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "course_seq")
     @SequenceGenerator(name = "course_seq", sequenceName = "course_sequence", allocationSize = 1)
-    @Column(name = "course_id")
+    @Column(name = "id")
     private Long id;
 
     @Column(name = "course_name", nullable = false, unique = true)
@@ -34,7 +34,7 @@ public class Course {
     private Set<Student> students = new HashSet<>();
 
     @ManyToMany(mappedBy = "courses")
-    private List<Teacher> teacherInstructor;
+    private Set<Teacher> teacherInstructor = new HashSet<>();
 
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Schedule> schedules = new ArrayList<>();

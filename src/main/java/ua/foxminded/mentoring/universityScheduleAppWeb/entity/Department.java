@@ -17,7 +17,7 @@ public class Department {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "department_seq")
     @SequenceGenerator(name = "department_seq", sequenceName = "department_sequence", allocationSize = 1)
-    @Column(name = "department_id")
+    @Column(name = "id")
     private Long id;
 
     @Column(name = "department_name", nullable = false)

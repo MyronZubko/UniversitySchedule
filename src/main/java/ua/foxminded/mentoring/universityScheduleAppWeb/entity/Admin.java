@@ -9,7 +9,7 @@ import lombok.*;
 @AllArgsConstructor
 @Getter
 @Setter
-@PrimaryKeyJoinColumn(name = "admin_id")
+@PrimaryKeyJoinColumn(name = "id")
 public class Admin extends User {
 
 

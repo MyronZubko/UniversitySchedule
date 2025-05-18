@@ -11,7 +11,7 @@ import java.util.Set;
 @AllArgsConstructor
 @Getter
 @Setter
-@PrimaryKeyJoinColumn(name = "teacher_id")
+@PrimaryKeyJoinColumn(name = "id")
 public class Teacher extends User {
 
 
@@ -35,6 +35,5 @@ public class Teacher extends User {
     @ManyToOne
     @JoinColumn(name = "department_id")
     private Department department;
-
 
 }

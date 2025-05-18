@@ -14,12 +14,12 @@ import java.util.Set;
 @AllArgsConstructor
 @Getter
 @Setter
-@PrimaryKeyJoinColumn(name = "student_id")
+@PrimaryKeyJoinColumn(name = "id")
 public class Student extends User {
 
 
     @ManyToOne
-    @JoinColumn(name = "group_id", referencedColumnName = "group_id")
+    @JoinColumn(name = "group_id", referencedColumnName = "id")
     private Group group;
 
     @Column(name = "first_name", nullable = false)

@@ -19,7 +19,7 @@ public class Schedule {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "schedule_seq")
     @SequenceGenerator(name = "schedule_seq", sequenceName = "schedule_sequence", allocationSize = 1)
-    @Column(name = "schedule_id")
+    @Column(name = "id")
     private Long id;
 
     @Column(name = "lesson_date", nullable = false)

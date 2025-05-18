@@ -18,7 +18,7 @@ public class Room {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "room_seq")
     @SequenceGenerator(name = "room_seq", sequenceName = "room_sequence", allocationSize = 1)
-    @Column(name = "room_id")
+    @Column(name = "id")
     private Long id;
 
     @Column(name = "room_number", nullable = false, unique = true)
