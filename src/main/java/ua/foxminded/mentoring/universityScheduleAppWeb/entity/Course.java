@@ -1,7 +1,23 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Column;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.Builder;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -42,7 +58,6 @@ public class Course {
     @ManyToOne
     @JoinColumn(name = "department_id")
     private Department department;
-
 
     public void addStudent(Student student) {
         if (students.add(student)) {
