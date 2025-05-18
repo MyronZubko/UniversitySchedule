@@ -14,17 +14,23 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class StudentService {
 
     private final StudentRepository studentRepository;
+    private final RoleService roleService;
+
+    public StudentService(StudentRepository studentRepository, RoleService roleService) {
+        this.studentRepository = studentRepository;
+        this.roleService = roleService;
+    }
+
     private final Logger logger = LoggerFactory.getLogger(StudentService.class);
 
 
-    public StudentService(StudentRepository studentRepository) {
-        this.studentRepository = studentRepository;
-    }
+
 
     public Student findById(Long id){
         return studentRepository.findById(id).
@@ -61,7 +67,9 @@ public class StudentService {
             throw new IllegalArgumentException("Student with username '" + student.getUserName() + "' already exists.");
         }
 
-        student.setRole(Role.STUDENT);
+        Role studentRole = roleService.getByName("STUDENT");
+        student.setRoles(Set.of(studentRole));
+
         student.setPassword(passwordEncoder.encode(student.getPassword()));
         try {
             Student savedStudent = studentRepository.save(student);

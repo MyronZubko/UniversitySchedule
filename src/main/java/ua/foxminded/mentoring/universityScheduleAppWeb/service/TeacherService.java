@@ -14,16 +14,21 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.TeacherRepository;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class TeacherService {
 
     private final TeacherRepository teacherRepository;
+    private final RoleService roleService;
 
     private final Logger logger = LoggerFactory.getLogger(TeacherService.class);
 
-    public TeacherService(TeacherRepository teacherRepository){
+
+
+    public TeacherService(TeacherRepository teacherRepository, RoleService roleService) {
         this.teacherRepository = teacherRepository;
+        this.roleService = roleService;
     }
 
 
@@ -79,7 +84,8 @@ public class TeacherService {
             throw new IllegalArgumentException("Teacher with username '" + teacher.getUserName() + "' already exists.");
         }
 
-        teacher.setRole(Role.TEACHER);
+        Role studentRole = roleService.getByName("TEACHER");
+        teacher.setRoles(Set.of(studentRole));
         teacher.setPassword(passwordEncoder.encode(teacher.getPassword()));
 
         try {
