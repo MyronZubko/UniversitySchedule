@@ -33,7 +33,5 @@ public class Room {
     @OneToMany(mappedBy = "room", cascade = CascadeType.PERSIST, orphanRemoval = true)
     private List<Schedule> schedules = new ArrayList<>();
 
-    @ManyToOne
-    @JoinColumn(name = "department_id")
-    private Department department;
+
 }

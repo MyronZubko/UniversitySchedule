@@ -32,8 +32,6 @@ public class Department {
     @OneToMany(mappedBy = "department")
     private Set<Teacher> teachers;
 
-    @OneToMany(mappedBy = "department")
-    private Set<Room> rooms;
 
     @OneToMany(mappedBy = "department")
     private Set<Course> courses;
