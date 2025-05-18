@@ -12,11 +12,13 @@ import java.util.Set;
 @Getter
 @Setter
 @Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Department {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "department_seq")
     @SequenceGenerator(name = "department_seq", sequenceName = "department_sequence", allocationSize = 1)
+    @EqualsAndHashCode.Include
     @Column(name = "id")
     private Long id;
 
@@ -31,7 +33,6 @@ public class Department {
 
     @OneToMany(mappedBy = "department")
     private Set<Teacher> teachers;
-
 
     @OneToMany(mappedBy = "department")
     private Set<Course> courses;

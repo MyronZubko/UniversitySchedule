@@ -15,11 +15,13 @@ import java.util.Set;
 @Getter
 @Setter
 @Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Group {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "group_seq")
     @SequenceGenerator(name = "group_seq", sequenceName = "group_sequence", allocationSize = 1)
+    @EqualsAndHashCode.Include
     @Column(name = "id")
     private Long id;
 

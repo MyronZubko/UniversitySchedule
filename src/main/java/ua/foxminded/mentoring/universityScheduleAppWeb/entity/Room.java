@@ -13,11 +13,13 @@ import java.util.List;
 @Getter
 @Setter
 @Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Room {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "room_seq")
     @SequenceGenerator(name = "room_seq", sequenceName = "room_sequence", allocationSize = 1)
+    @EqualsAndHashCode.Include
     @Column(name = "id")
     private Long id;
 

@@ -14,11 +14,13 @@ import java.time.LocalTime;
 @Getter
 @Setter
 @Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Schedule {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "schedule_seq")
     @SequenceGenerator(name = "schedule_seq", sequenceName = "schedule_sequence", allocationSize = 1)
+    @EqualsAndHashCode.Include
     @Column(name = "id")
     private Long id;
 
