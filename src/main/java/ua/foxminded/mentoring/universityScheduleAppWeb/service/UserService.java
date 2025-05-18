@@ -78,7 +78,7 @@ public class UserService {
                 .orElseThrow(() -> new EntityNotFoundException("User with ID " + updatedUser.getId() + " not found"));
 
         existingUser.setUserName(updatedUser.getUserName());
-        existingUser.setRole(updatedUser.getRole());
+        existingUser.setRoles(updatedUser.getRoles());
 
         try {
             User savedUser = userRepository.save(existingUser);

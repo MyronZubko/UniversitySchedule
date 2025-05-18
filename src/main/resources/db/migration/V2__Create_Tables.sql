@@ -45,12 +45,6 @@ CREATE TABLE IF NOT EXISTS groups (
 );
 
 
-CREATE TABLE IF NOT EXISTS admins (
-    id BIGINT PRIMARY KEY,
-    first_name VARCHAR(255) NOT NULL,
-    last_name VARCHAR(255) NOT NULL,
-    CONSTRAINT fk_admin_user FOREIGN KEY (id) REFERENCES users(id)
-);
 
 CREATE TABLE IF NOT EXISTS students (
     id BIGINT PRIMARY KEY,
