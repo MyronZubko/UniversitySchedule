@@ -19,6 +19,11 @@ CREATE TABLE IF NOT EXISTS users (
 
 );
 
+CREATE TABLE IF NOT EXISTS roles (
+    id BIGINT PRIMARY KEY DEFAULT nextval('role_sequence'),
+    name VARCHAR(255) NOT NULL UNIQUE
+);
+
 
 CREATE TABLE IF NOT EXISTS teachers (
     id BIGINT PRIMARY KEY,
@@ -86,6 +91,14 @@ CREATE TABLE IF NOT EXISTS teachers_courses (
     CONSTRAINT fk_teachers_courses_course FOREIGN KEY(course_id) REFERENCES courses(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS user_roles (
+    user_id BIGINT NOT NULL,
+    role_id BIGINT NOT NULL,
+    PRIMARY KEY (user_id, role_id),
+    CONSTRAINT fk_user_roles_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_user_roles_role FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS schedule (
     id BIGINT PRIMARY KEY DEFAULT nextval('schedule_sequence'),
     lesson_date DATE,
@@ -100,4 +113,14 @@ CREATE TABLE IF NOT EXISTS schedule (
     CONSTRAINT fk_room_schedule FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE,
     CONSTRAINT fk_teacher_schedule FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE CASCADE
 );
+
+CREATE INDEX idx_teacher_full_name ON teachers(first_name, last_name);
+CREATE INDEX idx_schedule_lesson_date ON schedule(lesson_date);
+CREATE INDEX idx_schedule_course_id ON schedule(course_id);
+CREATE INDEX idx_schedule_group_id ON schedule(group_id);
+CREATE INDEX idx_schedule_room_id ON schedule(room_id);
+CREATE INDEX idx_schedule_teacher_id ON schedule(teacher_id);
+CREATE INDEX idx_student_group ON students(group_id);
+CREATE INDEX idx_student_full_name ON students(first_name, last_name);
+CREATE INDEX idx_teacher_full_name ON teachers(first_name, last_name);
 

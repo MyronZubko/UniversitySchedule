@@ -4,12 +4,16 @@ CREATE TABLE IF NOT EXISTS departments (
     department_description VARCHAR(255) NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS roles (
+    id BIGINT PRIMARY KEY DEFAULT nextval('role_sequence'),
+    name VARCHAR(255) NOT NULL UNIQUE
+);
+
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT PRIMARY KEY,
     user_name VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     role VARCHAR(255)
-
 );
 
 
@@ -20,7 +24,6 @@ CREATE TABLE IF NOT EXISTS teachers (
     department_id BIGINT,
     CONSTRAINT fk_teacher_department FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE SET NULL,
     CONSTRAINT fk_teacher_user FOREIGN KEY (id) REFERENCES users(id)
-
 );
 
 CREATE TABLE IF NOT EXISTS rooms (
@@ -30,10 +33,7 @@ CREATE TABLE IF NOT EXISTS rooms (
     room_description VARCHAR(255) NOT NULL,
     department_id BIGINT,
     CONSTRAINT fk_room_department FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE SET NULL
-
 );
-
-
 
 CREATE TABLE IF NOT EXISTS groups (
     id BIGINT PRIMARY KEY DEFAULT nextval('group_sequence'),
@@ -44,8 +44,6 @@ CREATE TABLE IF NOT EXISTS groups (
     CONSTRAINT fk_group_department FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE SET NULL
 );
 
-
-
 CREATE TABLE IF NOT EXISTS students (
     id BIGINT PRIMARY KEY,
     group_id BIGINT,
@@ -54,8 +52,6 @@ CREATE TABLE IF NOT EXISTS students (
     CONSTRAINT fk_group FOREIGN KEY (group_id) REFERENCES groups(id) ON DELETE SET NULL,
     CONSTRAINT fk_student_user FOREIGN KEY (id) REFERENCES users(id)
 );
-
-
 
 CREATE TABLE IF NOT EXISTS courses (
     id BIGINT PRIMARY KEY DEFAULT nextval('course_sequence'),
@@ -80,6 +76,14 @@ CREATE TABLE IF NOT EXISTS teachers_courses (
     CONSTRAINT fk_teachers_courses_course FOREIGN KEY(course_id) REFERENCES courses(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS user_roles (
+    user_id BIGINT NOT NULL,
+    role_id BIGINT NOT NULL,
+    PRIMARY KEY (user_id, role_id),
+    CONSTRAINT fk_user_roles_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_user_roles_role FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS schedule (
     id BIGINT PRIMARY KEY DEFAULT nextval('schedule_sequence'),
     lesson_date DATE,
@@ -96,3 +100,12 @@ CREATE TABLE IF NOT EXISTS schedule (
 );
 
 
+CREATE INDEX idx_teacher_full_name ON teachers(first_name, last_name);
+CREATE INDEX idx_schedule_lesson_date ON schedule(lesson_date);
+CREATE INDEX idx_schedule_course_id ON schedule(course_id);
+CREATE INDEX idx_schedule_group_id ON schedule(group_id);
+CREATE INDEX idx_schedule_room_id ON schedule(room_id);
+CREATE INDEX idx_schedule_teacher_id ON schedule(teacher_id);
+CREATE INDEX idx_student_group ON students(group_id);
+CREATE INDEX idx_student_full_name ON students(first_name, last_name);
+CREATE INDEX idx_teacher_full_name ON teachers(first_name, last_name);
