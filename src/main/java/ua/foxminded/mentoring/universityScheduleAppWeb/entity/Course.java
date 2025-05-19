@@ -1,24 +1,14 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.entity;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.SequenceGenerator;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Column;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.JoinColumn;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
+import org.springframework.stereotype.Indexed;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -26,7 +16,12 @@ import java.util.List;
 import java.util.Set;
 
 @Entity
-@Table(name = "courses")
+@Table(
+        name = "courses",
+        indexes = {
+                @Index(name = "idx_course_name", columnList = "course_name")
+        }
+)
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter

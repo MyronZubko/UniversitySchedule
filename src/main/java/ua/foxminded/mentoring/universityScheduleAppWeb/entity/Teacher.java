@@ -6,7 +6,12 @@ import lombok.*;
 import java.util.HashSet;
 import java.util.Set;
 @Entity
-@Table(name = "teachers")
+@Table(
+        name = "teachers",
+        indexes = {
+                @Index(name = "idx_teacher_full_name", columnList = "first_name, last_name")
+        }
+)
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter

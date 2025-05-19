@@ -9,7 +9,12 @@ import java.util.List;
 import java.util.Set;
 
 @Entity
-@Table(name = "groups")
+@Table(
+        name = "groups",
+        indexes = {
+                @Index(name = "idx_group_name", columnList = "group_name")
+        }
+)
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter

@@ -8,7 +8,16 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 @Entity
-@Table(name = "schedule")
+@Table(
+        name = "schedule",
+        indexes = {
+                @Index(name = "idx_schedule_lesson_date", columnList = "lesson_date"),
+                @Index(name = "idx_schedule_course_id", columnList = "course_id"),
+                @Index(name = "idx_schedule_group_id", columnList = "group_id"),
+                @Index(name = "idx_schedule_room_id", columnList = "room_id"),
+                @Index(name = "idx_schedule_teacher_id", columnList = "teacher_id")
+        }
+)
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter

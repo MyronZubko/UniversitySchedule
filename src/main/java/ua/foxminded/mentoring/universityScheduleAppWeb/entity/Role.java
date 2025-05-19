@@ -11,7 +11,12 @@ import java.util.Set;
 
 
 @Entity
-@Table(name = "roles")
+@Table(
+        name = "roles",
+        indexes = {
+                @Index(name = "idx_role_name", columnList = "name")
+        }
+)
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
@@ -22,6 +27,7 @@ public class Role {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "name", nullable = false, unique = true)
     private String name;
 
     @ManyToMany(mappedBy = "roles")
