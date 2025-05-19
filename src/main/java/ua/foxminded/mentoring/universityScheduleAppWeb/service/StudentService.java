@@ -22,16 +22,15 @@ public class StudentService {
 
     private final StudentRepository studentRepository;
     private final RoleService roleService;
+    private final PasswordEncoder passwordEncoder;
 
-    public StudentService(StudentRepository studentRepository, RoleService roleService) {
+    public StudentService(StudentRepository studentRepository, RoleService roleService, PasswordEncoder passwordEncoder) {
         this.studentRepository = studentRepository;
         this.roleService = roleService;
+        this.passwordEncoder = passwordEncoder;
     }
 
     private final Logger logger = LoggerFactory.getLogger(StudentService.class);
-
-
-
 
     public Student findById(Long id){
         return studentRepository.findById(id).
@@ -63,7 +62,7 @@ public class StudentService {
     }
 
     @Transactional
-    public Student createStudent (Student student, PasswordEncoder passwordEncoder){
+    public Student createStudent (Student student){
         if (studentRepository.existsByUserName(student.getUserName())){
             throw new IllegalArgumentException("Student with username '" + student.getUserName() + "' already exists.");
         }

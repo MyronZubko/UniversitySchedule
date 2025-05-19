@@ -37,7 +37,7 @@ public class TeacherServiceTest {
         teacher.setFirstName("Іван");
         teacher.setLastName("Петренко");
 
-        Teacher savedTeacher = teacherService.createTeacher(teacher, passwordEncoder);
+        Teacher savedTeacher = teacherService.createTeacher(teacher);
 
         assertNotNull(savedTeacher.getId());
         assertEquals("ivan.petrenko", savedTeacher.getUserName());

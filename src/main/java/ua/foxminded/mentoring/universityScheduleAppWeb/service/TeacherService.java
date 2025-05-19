@@ -22,15 +22,15 @@ public class TeacherService {
 
     private final TeacherRepository teacherRepository;
     private final RoleService roleService;
+    private final PasswordEncoder passwordEncoder;
 
-    private final Logger logger = LoggerFactory.getLogger(TeacherService.class);
-
-
-
-    public TeacherService(TeacherRepository teacherRepository, RoleService roleService) {
+    public TeacherService(TeacherRepository teacherRepository, RoleService roleService, PasswordEncoder passwordEncoder) {
         this.teacherRepository = teacherRepository;
         this.roleService = roleService;
+        this.passwordEncoder = passwordEncoder;
     }
+
+    private final Logger logger = LoggerFactory.getLogger(TeacherService.class);
 
 
     public Teacher findById(Long id){
@@ -80,7 +80,7 @@ public class TeacherService {
     }
 
     @Transactional
-    public Teacher createTeacher(Teacher teacher, PasswordEncoder passwordEncoder) {
+    public Teacher createTeacher(Teacher teacher) {
         if (teacherRepository.existsByUserName(teacher.getUserName())) {
             throw new IllegalArgumentException("Teacher with username '" + teacher.getUserName() + "' already exists.");
         }
