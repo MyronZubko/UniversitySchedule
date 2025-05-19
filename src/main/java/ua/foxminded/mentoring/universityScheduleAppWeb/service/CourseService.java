@@ -53,7 +53,7 @@ public class CourseService {
         return courseRepository.existsByCourseName(courseName);
     }
 
-    public boolean isStudentEnrolledInCourse( long courseId, long studentId) {
+    public boolean isStudentEnrolledInCourse(Long courseId, Long studentId) {
         return courseRepository.existsByIdAndStudentsId(courseId, studentId);
     }
 
@@ -74,7 +74,7 @@ public class CourseService {
     }
 
     @Transactional
-    public void deleteCourseById(long courseId) {
+    public void deleteCourseById(Long courseId) {
         if (!existsById(courseId)) {
             throw new IllegalArgumentException("Course with ID " + courseId + " not found");
         }
@@ -108,7 +108,7 @@ public class CourseService {
     }
 
     @Transactional
-    public void addStudentToCourse(long studentId, long courseId) {
+    public void addStudentToCourse(Long studentId, Long courseId) {
 
         if (isStudentEnrolledInCourse(studentId, courseId)) {
             logger.warn("Student {} is already enrolled in course {}", studentId, courseId);
@@ -129,7 +129,7 @@ public class CourseService {
     }
 
     @Transactional
-    public void  removeStudentFromCourse(long studentId, long courseId){
+    public void  removeStudentFromCourse(Long studentId, Long courseId){
         Student student = studentRepository.findById(studentId)
                 .orElseThrow(() -> new EntityNotFoundException("Student with ID " + studentId + " not found."));
 
@@ -151,7 +151,7 @@ public class CourseService {
         }
     }
 
-    public List<Course> findCoursesByStudentsId(long studentId){
+    public List<Course> findCoursesByStudentsId(Long studentId){
         return courseRepository.findByStudentsId(studentId);
     }
 

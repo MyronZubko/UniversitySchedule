@@ -47,7 +47,7 @@ public class StudentService {
         return studentRepository.findAll(pageable);
     }
 
-    public List<Student> findByCoursesId(long courseId){
+    public List<Student> findByCoursesId(Long courseId){
         return studentRepository.findByCoursesId(courseId);
     }
 

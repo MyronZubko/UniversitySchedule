@@ -9,12 +9,7 @@ import java.util.List;
 import java.util.Set;
 
 @Entity
-@Table(
-        name = "groups",
-        indexes = {
-                @Index(name = "idx_group_name", columnList = "group_name")
-        }
-)
+@Table(name = "groups")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
@@ -30,7 +25,7 @@ public class Group {
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "group_name", nullable = false)
+    @Column(name = "group_name", nullable = false, unique = true)
     private String groupName;
 
 

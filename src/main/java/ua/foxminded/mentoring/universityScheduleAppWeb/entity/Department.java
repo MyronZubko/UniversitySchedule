@@ -6,12 +6,7 @@ import lombok.*;
 import java.util.Set;
 
 @Entity
-@Table(
-        name = "departments",
-        indexes = {
-                @Index(name = "idx_department_name", columnList = "department_name")
-        }
-)
+@Table(name = "departments")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
@@ -27,7 +22,7 @@ public class Department {
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "department_name", nullable = false)
+    @Column(name = "department_name", nullable = false, unique = true)
     private String departmentName;
 
     @Column(name = "department_description", nullable = false)

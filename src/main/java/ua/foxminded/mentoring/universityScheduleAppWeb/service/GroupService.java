@@ -30,13 +30,13 @@ public class GroupService {
 
     }
 
-    public Group findGroupById(long groupId) {
+    public Group findGroupById(Long groupId) {
         return groupRepository.findById(groupId).orElseThrow(() ->
                 new EntityNotFoundException("Failed to find group with ID: " + groupId));
 
     }
 
-    public boolean existsById (long groupId) {
+    public boolean existsById (Long groupId) {
         return groupRepository.existsById(groupId);
     }
     @Transactional
@@ -57,7 +57,7 @@ public class GroupService {
 
 
     @Transactional
-    public void deleteGroup(long id){
+    public void deleteGroup(Long id){
         if (!existsById(id)) {
             throw new EntityNotFoundException("Group with ID " + id + " not found");
         }

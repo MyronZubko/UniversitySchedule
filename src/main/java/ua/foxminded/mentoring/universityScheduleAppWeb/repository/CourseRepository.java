@@ -12,7 +12,7 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
     boolean existsByIdAndStudentsId(Long courseId, Long studentId );
     boolean existsByCourseName(String courseName);
 
-    List<Course> findByStudentsId(long studentId);
+    List<Course> findByStudentsId(Long studentId);
 
     List<Course> findByTeacherInstructorId(Long teacherId);
 

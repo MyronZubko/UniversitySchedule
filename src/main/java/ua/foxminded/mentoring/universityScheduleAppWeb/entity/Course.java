@@ -16,12 +16,7 @@ import java.util.List;
 import java.util.Set;
 
 @Entity
-@Table(
-        name = "courses",
-        indexes = {
-                @Index(name = "idx_course_name", columnList = "course_name")
-        }
-)
+@Table(name = "courses")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter

@@ -11,12 +11,7 @@ import java.util.Set;
 
 
 @Entity
-@Table(
-        name = "roles",
-        indexes = {
-                @Index(name = "idx_role_name", columnList = "name")
-        }
-)
+@Table(name = "roles")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
