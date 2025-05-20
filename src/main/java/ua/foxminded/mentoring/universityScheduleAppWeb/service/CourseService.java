@@ -112,9 +112,6 @@ public class CourseService {
             return;
         }
 
-        if (!studentRepository.existsById(studentId)) {
-            throw new EntityNotFoundException("Student with ID " + studentId + " does not exist.");
-        }
         Student student = studentRepository.getReferenceById(studentId);
 
         Course course = courseRepository.findById(courseId)
