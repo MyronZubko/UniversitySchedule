@@ -33,9 +33,7 @@ public class RoomService {
 
     @Transactional
     public Room createRoom (Room room){
-        if (roomRepository.existsByRoomName(room.getRoomName())){
-            throw new IllegalArgumentException("Room with name '" + room.getRoomName() + "' already exists.");
-        }
+
         try {
             Room savedRoom = roomRepository.save(room);
             logger.info("Room with name [{}] successfully created", savedRoom.getRoomName());

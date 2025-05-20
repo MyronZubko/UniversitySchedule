@@ -47,10 +47,7 @@ public class DepartmentService {
     }
     @Transactional
     public Department createDepartment(Department department){
-        if (existsByDepartmentName(department.getDepartmentName())){
-            throw new IllegalArgumentException("Department with name " +
-                    department.getDepartmentName() + " already exists");
-        }
+
         try {
             Department saved = departmentRepository.save(department);
             logger.info("Department with Name '{}' successfully created", saved.getDepartmentName());

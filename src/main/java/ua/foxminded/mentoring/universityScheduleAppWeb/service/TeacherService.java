@@ -81,9 +81,6 @@ public class TeacherService {
 
     @Transactional
     public Teacher createTeacher(Teacher teacher) {
-        if (teacherRepository.existsByUserName(teacher.getUserName())) {
-            throw new IllegalArgumentException("Teacher with username '" + teacher.getUserName() + "' already exists.");
-        }
 
         Role studentRole = roleService.getByName("TEACHER");
         teacher.setRoles(Set.of(studentRole));

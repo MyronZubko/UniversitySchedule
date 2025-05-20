@@ -54,10 +54,7 @@ public class ScheduleService {
 
     @Transactional
     public Schedule createSchedule(Schedule schedule){
-        if (existsByByRoomIdAndDate(schedule.getRoom().getId(), schedule.getLessonDate())){
-            throw new IllegalArgumentException("Schedule in room  " +
-                    schedule.getRoom().getId() + " already exists");
-        }
+
         try {
             Schedule savedSchedule = scheduleRepository.save(schedule) ;
             logger.info("Schedule with name '{}' successfully created", savedSchedule.getCourse().getCourseName());

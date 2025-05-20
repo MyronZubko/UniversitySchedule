@@ -59,9 +59,6 @@ public class CourseService {
 
     @Transactional
     public void createCourse(Course course) {
-        if (existsByCourseName(course.getCourseName())) {
-            throw new IllegalArgumentException("Course with Name " + course.getCourseName() + " already exists");
-        }
 
         try {
             Course addedCourse = courseRepository.save(course);

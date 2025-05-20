@@ -41,10 +41,7 @@ public class GroupService {
     }
     @Transactional
     public Group createGroup (Group group){
-        if (groupRepository.existsByGroupName(group.getGroupName())){
-            throw new IllegalArgumentException("Group with groupName '"
-                    + group.getGroupName() + " already exists.");
-        }
+
         try {
             Group savedGroup = groupRepository.save(group);
             logger.info("Group with Name {} successfully created", savedGroup.getGroupName());

@@ -47,9 +47,7 @@ public class UserService {
 
     @Transactional
     public User createUser(User user) {
-        if (userRepository.existsByUserName(user.getUserName())) {
-            throw new IllegalArgumentException("User with username '" + user.getUserName() + "' already exists.");
-        }
+
         try {
             user.setPassword(passwordEncoder.encode(user.getPassword()));
             User userSaved = userRepository.save(user);
