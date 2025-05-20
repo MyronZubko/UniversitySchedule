@@ -76,9 +76,9 @@ public class GroupService {
         existing.setDepartment(updatedGroup.getDepartment());
 
         try {
-            Group updateGroup = groupRepository.save(existing);
+            groupRepository.save(existing);
             logger.info("Group with ID {} successfully update.", id);
-            return updateGroup;
+            return existing;
         } catch (DataIntegrityViolationException ex){
             logger.error("Failed to update group with ID {} ", id);
             throw ex;

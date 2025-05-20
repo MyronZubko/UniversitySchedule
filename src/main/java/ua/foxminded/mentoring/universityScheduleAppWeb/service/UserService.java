@@ -80,9 +80,9 @@ public class UserService {
         existingUser.setRoles(updatedUser.getRoles());
 
         try {
-            User savedUser = userRepository.save(existingUser);
+            userRepository.save(existingUser);
             logger.info("User with ID {} and username {} successfully update", id, existingUser.getUserName());
-            return savedUser;
+            return existingUser;
         } catch (DataIntegrityViolationException ex){
             logger.error("Failed to update user with ID '{}': {}", id, ex.getMessage());
             throw ex;

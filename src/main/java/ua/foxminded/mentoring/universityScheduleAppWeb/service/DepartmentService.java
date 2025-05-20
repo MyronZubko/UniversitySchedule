@@ -65,9 +65,9 @@ public class DepartmentService {
         existing.setDepartmentDescription(updatedDepartment.getDepartmentDescription());
 
         try{
-            Department updated = departmentRepository.save(existing);
-            logger.info("Department with ID {} successfully updated", updated.getId());
-            return  updated;
+            departmentRepository.save(existing);
+            logger.info("Department with ID {} successfully updated", existing.getId());
+            return  existing;
         } catch  (DataIntegrityViolationException ex) {
             logger.error("Failed to update department '{}': {}", updatedDepartment.getDepartmentName(), ex.getMessage());
             throw ex;

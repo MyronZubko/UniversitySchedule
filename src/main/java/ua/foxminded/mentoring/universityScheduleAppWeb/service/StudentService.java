@@ -89,9 +89,9 @@ public class StudentService {
         existing.setUserName(updateStudent.getUserName());
 
         try {
-            Student updatedStudent = studentRepository.save(existing);
+            studentRepository.save(existing);
             logger.info("Student with ID {} and username {} successfully update", id, existing.getUserName());
-            return studentRepository.save(existing);
+            return existing;
         }catch (DataIntegrityViolationException ex){
             logger.error("Failed to update student with ID '{}': {}", existing.getId(), ex.getMessage());
             throw ex;
