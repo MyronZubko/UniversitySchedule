@@ -42,7 +42,7 @@ public class UserService {
     }
 
     public Page<User> findByRole(Role role, Pageable pageable){
-        return userRepository.findByRole(role, pageable);
+        return userRepository.findByRolesContaining(role, pageable);
     }
 
     @Transactional

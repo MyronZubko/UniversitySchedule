@@ -4,6 +4,7 @@ CREATE SEQUENCE department_sequence START WITH 1 INCREMENT BY 1;
 CREATE SEQUENCE room_sequence START WITH 1 INCREMENT BY 1;
 CREATE SEQUENCE schedule_sequence START WITH 1 INCREMENT BY 1;
 CREATE SEQUENCE user_sequence START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE role_sequence START WITH 1 INCREMENT BY 1;
 
 CREATE TABLE IF NOT EXISTS departments (
     id BIGINT PRIMARY KEY DEFAULT nextval('department_sequence'),
@@ -67,7 +68,6 @@ CREATE TABLE IF NOT EXISTS students (
 );
 
 
-
 CREATE TABLE IF NOT EXISTS courses (
     id BIGINT PRIMARY KEY DEFAULT nextval('course_sequence'),
     course_name VARCHAR(255) UNIQUE NOT NULL,
@@ -114,7 +114,6 @@ CREATE TABLE IF NOT EXISTS schedule (
     CONSTRAINT fk_teacher_schedule FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE CASCADE
 );
 
-CREATE INDEX idx_teacher_full_name ON teachers(first_name, last_name);
 CREATE INDEX idx_schedule_lesson_date ON schedule(lesson_date);
 CREATE INDEX idx_schedule_course_id ON schedule(course_id);
 CREATE INDEX idx_schedule_group_id ON schedule(group_id);

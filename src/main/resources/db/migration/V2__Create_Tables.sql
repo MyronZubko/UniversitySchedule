@@ -100,7 +100,6 @@ CREATE TABLE IF NOT EXISTS schedule (
 );
 
 
-CREATE INDEX idx_teacher_full_name ON teachers(first_name, last_name);
 CREATE INDEX idx_schedule_lesson_date ON schedule(lesson_date);
 CREATE INDEX idx_schedule_course_id ON schedule(course_id);
 CREATE INDEX idx_schedule_group_id ON schedule(group_id);
