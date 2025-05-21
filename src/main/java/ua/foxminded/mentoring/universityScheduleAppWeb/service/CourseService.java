@@ -120,13 +120,12 @@ public class CourseService {
                     logger.info("Student {} successfully enrolled in course {}", studentId, courseId);
                 });
 
-        logger.info("Student {} successfully enrolled in course {}", studentId, courseId);
     }
 
     @Transactional
     public void  removeStudentFromCourse(Long studentId, Long courseId){
-        Student student = studentRepository.findById(studentId)
-                .orElseThrow(() -> new EntityNotFoundException("Student with ID " + studentId + " not found."));
+
+        Student student = studentRepository.getReferenceById(studentId);
 
         Course course = courseRepository.findById(courseId).
                 orElseThrow(() -> new EntityNotFoundException("Course with ID " + courseId + " not found."));
