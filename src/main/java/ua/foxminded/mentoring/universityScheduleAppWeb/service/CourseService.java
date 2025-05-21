@@ -114,10 +114,11 @@ public class CourseService {
 
         Student student = studentRepository.getReferenceById(studentId);
 
-        Course course = courseRepository.findById(courseId)
-                .orElseThrow(() -> new EntityNotFoundException("Course with ID " + courseId + " not found."));
-
-        course.addStudent(student);
+        courseRepository.findById(courseId)
+                .ifPresent(course -> {
+                    course.addStudent(student);
+                    logger.info("Student {} successfully enrolled in course {}", studentId, courseId);
+                });
 
         logger.info("Student {} successfully enrolled in course {}", studentId, courseId);
     }
