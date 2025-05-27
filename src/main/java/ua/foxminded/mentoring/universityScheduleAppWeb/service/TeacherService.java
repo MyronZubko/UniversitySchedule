@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -71,7 +72,7 @@ public class TeacherService {
         try {
             teacherRepository.deleteById(id);
             logger.info("Teacher with ID {} successfully deleted.", id);
-        } catch (EntityNotFoundException ex) {
+        } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("Teacher with ID " + id + " not found");
         }catch (DataIntegrityViolationException ex){
             logger.error("Failed to delete teacher with ID '{}': {} ", id, ex.getMessage());

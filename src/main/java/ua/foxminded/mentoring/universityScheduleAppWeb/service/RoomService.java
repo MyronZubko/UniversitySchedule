@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -62,7 +63,7 @@ public class RoomService {
         try {
             roomRepository.deleteById(id);
             logger.info("Room with ID {} successfully deleted", id);
-        } catch (EntityNotFoundException ex) {
+        } catch (EmptyResultDataAccessException ex ) {
             throw new EntityNotFoundException("Room with ID " + id + " not found");
         }catch (DataIntegrityViolationException ex){
             logger.error("Failed to delete room with ID {}: {} ", id, ex.getMessage());

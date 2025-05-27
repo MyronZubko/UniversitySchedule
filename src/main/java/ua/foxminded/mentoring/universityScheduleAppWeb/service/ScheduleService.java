@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Schedule;
@@ -85,7 +86,7 @@ public class ScheduleService {
         try {
             scheduleRepository.deleteById(id);
             logger.info("Schedule with ID {} successfully deleted", id);
-        } catch (EntityNotFoundException ex) {
+        } catch (EmptyResultDataAccessException  ex) {
             throw new IllegalArgumentException("Schedule with ID " + id + " not found");
         }catch (DataIntegrityViolationException ex){
             logger.error("Failed to delete schedule '{}': {}", id, ex.getMessage());
