@@ -59,13 +59,12 @@ public class RoomService {
 
     @Transactional
     public void deleteRoom (Long id){
-        if (!roomRepository.existsById(id)){
-            throw new EntityNotFoundException("Room with ID " + id + " not found");
-        }
         try {
             roomRepository.deleteById(id);
             logger.info("Room with ID {} successfully deleted", id);
-        } catch (DataIntegrityViolationException ex){
+        } catch (EntityNotFoundException ex) {
+            throw new EntityNotFoundException("Room with ID " + id + " not found");
+        }catch (DataIntegrityViolationException ex){
             logger.error("Failed to delete room with ID {}: {} ", id, ex.getMessage());
             throw ex;
         }

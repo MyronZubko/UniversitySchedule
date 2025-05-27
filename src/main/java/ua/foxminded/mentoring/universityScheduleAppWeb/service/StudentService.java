@@ -94,16 +94,15 @@ public class StudentService {
 
     @Transactional
     public void  deleteById(Long id){
-        if (!studentRepository.existsById(id)){
-            throw new EntityNotFoundException("Student with ID" + id + " not found");
-        }
-        try {
+       try {
             studentRepository.deleteById(id);
             logger.info("Student with ID {} successfully deleted", id);
-        } catch (DataIntegrityViolationException ex){
+       } catch (EntityNotFoundException ex) {
+            throw new EntityNotFoundException("Student with ID" + id + " not found");
+       }catch (DataIntegrityViolationException ex){
             logger.error("Failed to delete student with ID '{}': {} ", id, ex.getMessage());
             throw ex;
-        }
+       }
     }
 
 }

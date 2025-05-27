@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -72,18 +73,16 @@ public class CourseService {
 
     @Transactional
     public void deleteCourseById(Long courseId) {
-        if (!existsById(courseId)) {
-            throw new IllegalArgumentException("Course with ID " + courseId + " not found");
-        }
 
         try {
             courseRepository.deleteById(courseId);
             logger.info("Course with ID {} successfully deleted.", courseId);
+        } catch (EmptyResultDataAccessException ex){
+            throw new EntityNotFoundException("Course with ID " + courseId + " not found", ex);
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to delete course '{}': {}", courseId, ex.getMessage());
             throw ex;
         }
-
     }
 
     @Transactional

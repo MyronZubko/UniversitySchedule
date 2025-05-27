@@ -81,13 +81,13 @@ public class ScheduleService {
     }
     @Transactional
     public void deleteSchedule(Long id){
-        if (!existsById(id)){
-            throw new IllegalArgumentException("Schedule with ID " + id + " not found");
-        }
+
         try {
             scheduleRepository.deleteById(id);
             logger.info("Schedule with ID {} successfully deleted", id);
-        } catch (DataIntegrityViolationException ex){
+        } catch (EntityNotFoundException ex) {
+            throw new IllegalArgumentException("Schedule with ID " + id + " not found");
+        }catch (DataIntegrityViolationException ex){
             logger.error("Failed to delete schedule '{}': {}", id, ex.getMessage());
             throw ex;
         }

@@ -60,13 +60,13 @@ public class UserService {
     }
     @Transactional
     public void deleteById(Long id){
-        if (!userRepository.existsById(id)) {
-            throw new EntityNotFoundException("User with ID " + id + " not found");
-        }
+
         try {
             userRepository.deleteById(id);
             logger.info("User with ID {} successfully deleted.", id);
-        } catch (DataIntegrityViolationException ex){
+        } catch (EntityNotFoundException ex){
+            throw new EntityNotFoundException("User with ID " + id + " not found");
+        }catch (DataIntegrityViolationException ex){
             logger.error("Failed to delete user with ID '{}': {} ", id, ex.getMessage());
             throw ex;
         }

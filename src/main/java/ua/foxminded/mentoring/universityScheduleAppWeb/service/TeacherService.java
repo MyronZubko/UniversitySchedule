@@ -67,13 +67,13 @@ public class TeacherService {
     }
     @Transactional
     public void deleteById(Long id){
-        if (!teacherRepository.existsById(id)) {
-            throw new EntityNotFoundException("Teacher with ID " + id + " not found");
-        }
+
         try {
             teacherRepository.deleteById(id);
             logger.info("Teacher with ID {} successfully deleted.", id);
-        } catch (DataIntegrityViolationException ex){
+        } catch (EntityNotFoundException ex) {
+            throw new EntityNotFoundException("Teacher with ID " + id + " not found");
+        }catch (DataIntegrityViolationException ex){
             logger.error("Failed to delete teacher with ID '{}': {} ", id, ex.getMessage());
             throw ex;
         }

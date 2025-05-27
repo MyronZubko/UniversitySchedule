@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -68,13 +69,13 @@ public class DepartmentService {
     }
     @Transactional
     public void deleteDepartment(Long id){
-        if (!existsById(id)){
-            throw new IllegalArgumentException("Department with ID " + id + " not found");
-        }
+
         try {
             departmentRepository.deleteById(id);
             logger.info("Department with ID {} successfully deleted", id);
-        } catch (DataIntegrityViolationException ex){
+        } catch (EmptyResultDataAccessException ex){
+            throw new EntityNotFoundException("Department with ID " + id + " not found", ex);
+        }catch (DataIntegrityViolationException ex){
             logger.error("Failed to delete department '{}': {}", id, ex.getMessage());
             throw ex;
         }

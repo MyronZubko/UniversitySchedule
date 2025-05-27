@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -55,12 +56,12 @@ public class GroupService {
 
     @Transactional
     public void deleteGroup(Long id){
-        if (!existsById(id)) {
-            throw new EntityNotFoundException("Group with ID " + id + " not found");
-        }
+
         try {
             groupRepository.deleteById(id);
             logger.info("Group with ID {} successfully deleted.", id);
+        } catch (EmptyResultDataAccessException ex) {
+            throw new EntityNotFoundException("Group with ID " + id + " not found");
         } catch (DataIntegrityViolationException ex){
             logger.error("Failed to delete group with ID {} ", id);
             throw ex;
