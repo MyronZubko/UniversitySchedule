@@ -93,14 +93,7 @@ public class CourseService {
         existing.setCourseName(updateCourse.getCourseName());
         existing.setCourseDescription(updateCourse.getCourseDescription());
 
-        try{
-            courseRepository.save(existing);
-            logger.info("Course with ID {} successfully updated", existing.getId());
-            return  existing;
-        } catch  (DataIntegrityViolationException ex) {
-            logger.error("Failed to update course '{}': {}", updateCourse.getCourseName(), ex.getMessage());
-            throw ex;
-        }
+        return  existing;
 
     }
 

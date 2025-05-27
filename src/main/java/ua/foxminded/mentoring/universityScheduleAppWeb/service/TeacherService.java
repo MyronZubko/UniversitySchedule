@@ -107,14 +107,8 @@ public class TeacherService {
         existing.setCourses(updatedTeacher.getCourses());
         existing.setUserName(updatedTeacher.getUserName());
 
-        try {
-            teacherRepository.save(existing);
-            logger.info("Teacher with ID {} and name {} successfully update.", id, existing.getUserName());
-            return existing;
-        }catch (DataIntegrityViolationException ex) {
-            logger.error("Failed to update teacher with ID '{}': {}", existing.getId(), ex.getMessage());
-            throw ex;
-        }
+        return existing;
+
     }
 
 

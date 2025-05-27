@@ -53,14 +53,8 @@ public class RoomService {
         existingRoom.setRoomName(room.getRoomName());
         existingRoom.setRoomDescription(room.getRoomDescription());
 
-        try {
-            roomRepository.save(existingRoom);
-            logger.info("Room with ID {} and Name {} successfully updated", id, existingRoom.getRoomName());
-            return existingRoom;
-        } catch (DataIntegrityViolationException ex) {
-            logger.error("Failed to update room with ID {} : {} ", id, ex.getMessage());
-            throw ex;
-        }
+        return existingRoom;
+
     }
 
     @Transactional

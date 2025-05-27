@@ -75,13 +75,7 @@ public class GroupService {
         existing.setAcademicAdvisor(updatedGroup.getAcademicAdvisor());
         existing.setDepartment(updatedGroup.getDepartment());
 
-        try {
-            groupRepository.save(existing);
-            logger.info("Group with ID {} successfully update.", id);
-            return existing;
-        } catch (DataIntegrityViolationException ex){
-            logger.error("Failed to update group with ID {} ", id);
-            throw ex;
-        }
+        return existing;
+
     }
 }

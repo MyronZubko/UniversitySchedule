@@ -79,14 +79,8 @@ public class UserService {
         existingUser.setUserName(updatedUser.getUserName());
         existingUser.setRoles(updatedUser.getRoles());
 
-        try {
-            userRepository.save(existingUser);
-            logger.info("User with ID {} and username {} successfully update", id, existingUser.getUserName());
-            return existingUser;
-        } catch (DataIntegrityViolationException ex){
-            logger.error("Failed to update user with ID '{}': {}", id, ex.getMessage());
-            throw ex;
-        }
+        return existingUser;
+
     }
 
     @Transactional

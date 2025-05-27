@@ -88,14 +88,8 @@ public class StudentService {
         existing.setGroup(updateStudent.getGroup());
         existing.setUserName(updateStudent.getUserName());
 
-        try {
-            studentRepository.save(existing);
-            logger.info("Student with ID {} and username {} successfully update", id, existing.getUserName());
-            return existing;
-        }catch (DataIntegrityViolationException ex){
-            logger.error("Failed to update student with ID '{}': {}", existing.getId(), ex.getMessage());
-            throw ex;
-        }
+        return existing;
+
     }
 
     @Transactional

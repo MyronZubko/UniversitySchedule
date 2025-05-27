@@ -76,14 +76,7 @@ public class ScheduleService {
         existing.setRoom(updatedSchedule.getRoom());
         existing.setTeacher(updatedSchedule.getTeacher());
 
-        try{
-            scheduleRepository.save(existing);
-            logger.info("Schedule with ID {} successfully updated", existing.getId());
-            return  existing;
-        } catch  (DataIntegrityViolationException ex) {
-            logger.error("Failed to update schedule '{}': {}", existing.getId(), ex.getMessage());
-            throw ex;
-        }
+        return  existing;
 
     }
     @Transactional
