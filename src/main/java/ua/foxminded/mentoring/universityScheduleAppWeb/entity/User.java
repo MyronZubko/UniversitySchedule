@@ -7,12 +7,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Table(
-        name = "users",
-        indexes = {
-                @Index(name = "idx_user_name", columnList = "user_name")
-        }
-)
+@Table(name = "users")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
