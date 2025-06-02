@@ -9,9 +9,5 @@ public class DepartmentTestDataFactory {
                 .build();
     }
 
-    public static Department createDepartmentWithName(String name) {
-        return Department.builder()
-                .departmentName(name)
-                .build();
-    }
+
 }

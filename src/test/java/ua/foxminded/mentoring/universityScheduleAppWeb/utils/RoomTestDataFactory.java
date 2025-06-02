@@ -11,11 +11,4 @@ public class RoomTestDataFactory {
                 .build();
     }
 
-    public static Room createRoomWithData(String roomName, Long roomNumber, String roomDescription){
-        return Room.builder()
-                .roomName(roomName)
-                .roomNumber(roomNumber)
-                .roomDescription(roomDescription)
-                .build();
-    }
 }

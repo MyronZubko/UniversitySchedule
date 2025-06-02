@@ -6,15 +6,8 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 public class GroupTestDataFactory {
     public static Group createDefaultGroup() {
         return Group.builder()
-                .groupName("Group A")
+                .groupName("ZZ-11")
                 .build();
     }
 
-    public static Group createGroupWithAdvisor(String groupName,  Teacher advisor) {
-        return Group.builder()
-                .groupName(groupName)
-                .academicAdvisor(advisor)
-                .build();
-
-    }
 }
