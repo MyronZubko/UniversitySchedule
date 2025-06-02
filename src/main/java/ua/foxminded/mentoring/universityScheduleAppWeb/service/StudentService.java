@@ -83,7 +83,7 @@ public class StudentService {
     @Transactional
     public Student updateStudent(Long id, Student updateStudent){
         Student existing = studentRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Student with ID " + id +  "not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Student with ID " + id + " not found"));
         existing.setFirstName(updateStudent.getFirstName());
         existing.setLastName(updateStudent.getLastName());
         existing.setGroup(updateStudent.getGroup());

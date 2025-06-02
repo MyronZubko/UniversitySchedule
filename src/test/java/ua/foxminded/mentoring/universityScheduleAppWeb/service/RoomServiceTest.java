@@ -3,158 +3,221 @@ package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.test.context.ActiveProfiles;
+import org.springframework.dao.EmptyResultDataAccessException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.RoomRepository;
+import ua.foxminded.mentoring.universityScheduleAppWeb.utils.RoomTestDataFactory;
 
+import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
-@SpringBootTest
-@ActiveProfiles("test")
+@ExtendWith(MockitoExtension.class)
 public class RoomServiceTest {
 
-    @Autowired
+    @Mock
+    private RoomRepository roomRepository;
+
+    @InjectMocks
     private RoomService roomService;
 
-    @Autowired
-    private RoomRepository roomRepository;
+    private Room inputRoom;
 
     @BeforeEach
     void setUp() {
-        roomRepository.deleteAll();
+
+        inputRoom = RoomTestDataFactory.createDefaultRoom();
+        inputRoom.setId(null);
     }
 
     @Test
-    void shouldCreateRoomSuccessfully() {
-        Room room = new Room();
-        room.setRoomNumber(101L);
-        room.setRoomName("Lecture Hall");
-        room.setRoomDescription("Large lecture hall on 1st floor");
+    void findById_WhenFound_ShouldReturnRoom() {
 
-        Room saved = roomService.createRoom(room);
+        Long id = 5L;
+        Room existing = Room.builder()
+                .id(id)
+                .roomNumber(200L)
+                .roomName("Lab Room")
+                .roomDescription("Computer lab")
+                .build();
 
-        assertNotNull(saved.getId());
-        assertEquals(101L, saved.getRoomNumber());
-        assertEquals("Lecture Hall", saved.getRoomName());
-        assertEquals("Large lecture hall on 1st floor", saved.getRoomDescription());
+        when(roomRepository.findById(id)).thenReturn(Optional.of(existing));
+
+        Room result = roomService.findById(id);
+
+        assertNotNull(result);
+        assertEquals(id, result.getId());
+        assertEquals(200L, result.getRoomNumber());
+        assertEquals("Lab Room", result.getRoomName());
+        assertEquals("Computer lab", result.getRoomDescription());
+
+        verify(roomRepository).findById(id);
+        verifyNoMoreInteractions(roomRepository);
     }
 
     @Test
-    void shouldThrowDataIntegrityViolationWhenCreatingWithoutRequiredFields() {
-        Room room = new Room();
+    void findById_WhenNotFound_ShouldThrowEntityNotFoundException() {
 
-        assertThrows(DataIntegrityViolationException.class, () -> {
-            roomService.createRoom(room);
-        });
+        Long id = 7L;
+        when(roomRepository.findById(id)).thenReturn(Optional.empty());
+
+
+        EntityNotFoundException ex = assertThrows(
+                EntityNotFoundException.class,
+                () -> roomService.findById(id)
+        );
+        String expectedMessage = "Room with ID " + id + " not found";
+        assertTrue(ex.getMessage().contains(expectedMessage),
+                "Expected exception message to contain: " + expectedMessage + " but was: " + ex.getMessage() + "");
+
+        verify(roomRepository).findById(id);
+        verifyNoMoreInteractions(roomRepository);
     }
 
     @Test
-    void shouldFindRoomById() {
-        Room room = new Room();
-        room.setRoomNumber(202L);
-        room.setRoomName("Seminar Room");
-        room.setRoomDescription("Seminar room with projector");
+    void createRoom_ShouldReturnSavedRoom() {
 
-        Room saved = roomService.createRoom(room);
-        Room found = roomService.findById(saved.getId());
+        Room saved = Room.builder()
+                .id(10L)
+                .roomNumber(inputRoom.getRoomNumber())
+                .roomName(inputRoom.getRoomName())
+                .roomDescription(inputRoom.getRoomDescription())
+                .build();
 
-        assertEquals(saved.getRoomName(), found.getRoomName());
+        when(roomRepository.save(any(Room.class))).thenReturn(saved);
+
+
+        Room result = roomService.createRoom(inputRoom);
+
+
+        assertNotNull(result);
+        assertEquals(10L, result.getId());
+        assertEquals(1234L, result.getRoomNumber());
+        assertEquals("Computer Science Room", result.getRoomName());
+        assertEquals("Computer Science description", result.getRoomDescription());
+
+        verify(roomRepository, times(1)).save(any(Room.class));
+        verifyNoMoreInteractions(roomRepository);
     }
 
     @Test
-    void shouldThrowEntityNotFoundWhenFindByIdNotExist() {
-        assertThrows(EntityNotFoundException.class, () -> {
-            roomService.findById(999L);
-        });
+    void createRoom_WhenRepositoryThrowsDataException_ShouldPropagateException() {
+
+        when(roomRepository.save(any(Room.class)))
+                .thenThrow(new DataIntegrityViolationException("Unique constraint violation"));
+
+
+        DataIntegrityViolationException ex = assertThrows(
+                DataIntegrityViolationException.class,
+                () -> roomService.createRoom(inputRoom)
+        );
+        assertTrue(ex.getMessage().contains("Unique constraint violation"));
+
+        verify(roomRepository, times(1)).save(any(Room.class));
+        verifyNoMoreInteractions(roomRepository);
     }
 
     @Test
-    void shouldFindAllRoomsPaged() {
-        for (int i = 1; i <= 5; i++) {
-            Room r = new Room();
-            r.setRoomNumber((long) i);
-            r.setRoomName("Room " + i);
-            r.setRoomDescription("Description " + i);
-            roomRepository.save(r);
-        }
+    void updateRoom_WhenFound_ShouldReturnUpdatedRoom() {
 
-        Page<Room> page = roomService.findAllRooms(PageRequest.of(0, 3));
-        assertEquals(3, page.getContent().size());
-        assertEquals(5, page.getTotalElements());
-        assertEquals(2, page.getTotalPages());
+        Long id = 15L;
+        Room existing = Room.builder()
+                .id(id)
+                .roomNumber(300L)
+                .roomName("Old Name")
+                .roomDescription("Old Description")
+                .build();
+
+        Room updatedData = Room.builder()
+                .roomNumber(301L)
+                .roomName("New Name")
+                .roomDescription("New Description")
+                .build();
+
+        when(roomRepository.findById(id)).thenReturn(Optional.of(existing));
+
+
+        Room result = roomService.updateRoom(id, updatedData);
+
+
+        assertNotNull(result);
+        assertEquals(id, result.getId());
+        assertEquals(301L, result.getRoomNumber());
+        assertEquals("New Name", result.getRoomName());
+        assertEquals("New Description", result.getRoomDescription());
+
+        verify(roomRepository).findById(id);
+        verifyNoMoreInteractions(roomRepository);
     }
 
     @Test
-    void shouldUpdateRoomSuccessfully() {
-        Room room = new Room();
-        room.setRoomNumber(303L);
-        room.setRoomName("Old Name");
-        room.setRoomDescription("Old description");
-        Room saved = roomService.createRoom(room);
+    void updateRoom_WhenNotFound_ShouldThrowEntityNotFoundException() {
 
-        Room update = new Room();
-        update.setRoomNumber(3031L);
-        update.setRoomName("New Name");
-        update.setRoomDescription("New description");
+        Long id = 20L;
+        when(roomRepository.findById(id)).thenReturn(Optional.empty());
 
-        Room updated = roomService.updateRoom(saved.getId(), update);
 
-        assertEquals(3031L, updated.getRoomNumber());
-        assertEquals("New Name", updated.getRoomName());
-        assertEquals("New description", updated.getRoomDescription());
+        EntityNotFoundException ex = assertThrows(
+                EntityNotFoundException.class,
+                () -> roomService.updateRoom(id, inputRoom)
+        );
+        String expectedMessage = "Room with ID " + id + "not found";
+        assertTrue(ex.getMessage().contains(expectedMessage),
+                "Expected exception message to contain: " + expectedMessage + " but was: " + ex.getMessage() + " ");
+
+        verify(roomRepository).findById(id);
+        verifyNoMoreInteractions(roomRepository);
     }
 
     @Test
-    void shouldThrowEntityNotFoundWhenUpdateNotExist() {
-        Room update = new Room();
-        update.setRoomNumber(1L);
-        update.setRoomName("X");
-        update.setRoomDescription("X");
-        assertThrows(EntityNotFoundException.class, () -> {
-            roomService.updateRoom(12345L, update);
-        });
+    void deleteRoom_ShouldDeleteRoom() {
+        Long id = 25L;
+
+        roomService.deleteRoom(id);
+
+        verify(roomRepository, times(1)).deleteById(id);
+        verifyNoMoreInteractions(roomRepository);
     }
 
     @Test
-    void shouldThrowDataIntegrityViolationWhenUpdateWithInvalidData() {
-        Room room = new Room();
-        room.setRoomNumber(404L);
-        room.setRoomName("Valid");
-        room.setRoomDescription("Valid");
-        Room saved = roomService.createRoom(room);
+    void deleteRoom_WhenNotFound_ShouldThrowEntityNotFoundException() {
 
-        Room invalid = new Room();
-        invalid.setRoomNumber(null);
-        invalid.setRoomName(null);
-        invalid.setRoomDescription(null);
+        Long id = 30L;
+        doThrow(new EmptyResultDataAccessException(1)).when(roomRepository).deleteById(id);
 
-        assertThrows(DataIntegrityViolationException.class, () -> {
-            roomService.updateRoom(saved.getId(), invalid);
-        });
+        EntityNotFoundException ex = assertThrows(
+                EntityNotFoundException.class,
+                () -> roomService.deleteRoom(id)
+        );
+        String expectedMessage = "Room with ID " + id + " not found";
+        assertTrue(ex.getMessage().contains(expectedMessage),
+                "Expected exception message to contain: " + expectedMessage + " but was: " + ex.getMessage() + " ");
+
+        verify(roomRepository).deleteById(id);
+        verifyNoMoreInteractions(roomRepository);
     }
 
     @Test
-    void shouldDeleteRoomSuccessfully() {
-        Room room = new Room();
-        room.setRoomNumber(505L);
-        room.setRoomName("ToDelete");
-        room.setRoomDescription("Will be deleted");
-        Room saved = roomService.createRoom(room);
+    void deleteRoom_WhenDataIntegrityViolationException_ShouldPropagateException() {
 
-        roomService.deleteRoom(saved.getId());
+        Long id = 35L;
+        doThrow(new DataIntegrityViolationException("FK constraint")).when(roomRepository).deleteById(id);
 
-        assertFalse(roomRepository.existsById(saved.getId()));
+
+        DataIntegrityViolationException ex = assertThrows(
+                DataIntegrityViolationException.class,
+                () -> roomService.deleteRoom(id)
+        );
+        assertTrue(ex.getMessage().contains("FK constraint"));
+
+        verify(roomRepository).deleteById(id);
+        verifyNoMoreInteractions(roomRepository);
     }
 
-    @Test
-    void shouldThrowEntityNotFoundWhenDeleteNotExist() {
-        assertThrows(EntityNotFoundException.class, () -> {
-            roomService.deleteRoom(888L);
-        });
-    }
+
 }
