@@ -87,7 +87,7 @@ public class ScheduleService {
             scheduleRepository.deleteById(id);
             logger.info("Schedule with ID {} successfully deleted", id);
         } catch (EmptyResultDataAccessException  ex) {
-            throw new IllegalArgumentException("Schedule with ID " + id + " not found");
+            throw new EntityNotFoundException("Schedule with ID " + id + " not found");
         }catch (DataIntegrityViolationException ex){
             logger.error("Failed to delete schedule '{}': {}", id, ex.getMessage());
             throw ex;
