@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class RoomServiceTest {
+ class RoomServiceTest {
 
     @Mock
     private RoomRepository roomRepository;
@@ -30,21 +30,20 @@ public class RoomServiceTest {
 
     @BeforeEach
     void setUp() {
-
         inputRoom = RoomTestDataFactory.createDefaultRoom();
         inputRoom.setId(null);
     }
 
     @Test
     void findById_WhenFound_ShouldReturnRoom() {
-
         Long id = 5L;
         Room existing = Room.builder()
-                .id(id)
-                .roomNumber(200L)
-                .roomName("Lab Room")
-                .roomDescription("Computer lab")
+                .id(5L)
+                .roomNumber(inputRoom.getRoomNumber())
+                .roomName(inputRoom.getRoomName())
+                .roomDescription(inputRoom.getRoomDescription())
                 .build();
+
 
         when(roomRepository.findById(id)).thenReturn(Optional.of(existing));
 
@@ -52,9 +51,9 @@ public class RoomServiceTest {
 
         assertNotNull(result);
         assertEquals(id, result.getId());
-        assertEquals(200L, result.getRoomNumber());
-        assertEquals("Lab Room", result.getRoomName());
-        assertEquals("Computer lab", result.getRoomDescription());
+        assertEquals(1234L, result.getRoomNumber());
+        assertEquals("Computer Science Room", result.getRoomName());
+        assertEquals("Computer Science description", result.getRoomDescription());
 
         verify(roomRepository).findById(id);
         verifyNoMoreInteractions(roomRepository);
@@ -127,10 +126,10 @@ public class RoomServiceTest {
 
         Long id = 15L;
         Room existing = Room.builder()
-                .id(id)
-                .roomNumber(300L)
-                .roomName("Old Name")
-                .roomDescription("Old Description")
+                .id(15L)
+                .roomNumber(inputRoom.getRoomNumber())
+                .roomName(inputRoom.getRoomName())
+                .roomDescription(inputRoom.getRoomDescription())
                 .build();
 
         Room updatedData = Room.builder()
