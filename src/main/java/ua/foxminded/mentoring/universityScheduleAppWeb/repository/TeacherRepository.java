@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface TeacherRepository extends JpaRepository<Teacher, Long> {
 
-    List<Teacher> findByCoursesId(long courseId);
+    List<Teacher> findByCoursesId(Long courseId);
     List<Teacher> findByCoursesCourseName(String courseName);
     List<Teacher> findByDepartmentId(Long departmentId);
     List<Teacher> findByDepartmentDepartmentName(String departmentName);

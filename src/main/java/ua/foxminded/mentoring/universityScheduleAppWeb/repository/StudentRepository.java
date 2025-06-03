@@ -9,7 +9,7 @@ import java.util.Optional;
 
 public interface StudentRepository extends JpaRepository<Student, Long> {
 
-    List<Student> findByCoursesId(long courseId);
+    List<Student> findByCoursesId(Long courseId);
 
     List<Student> findByCoursesCourseName(String courseName);
 
