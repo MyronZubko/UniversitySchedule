@@ -14,7 +14,9 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.repository.CourseReposito
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.CourseTestDataFactory;
 
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -164,25 +166,62 @@ class CourseServiceTest {
     void addStudentToCourse_WhenAlreadyEnrolled_ShouldDoNothing() {
         Long studentId = 4L;
         Long courseId = 5L;
-        doReturn(true).when(courseService).isStudentEnrolledInCourse(studentId, courseId);
-        courseService.addStudentToCourse(studentId, courseId);
-        verify(courseService).isStudentEnrolledInCourse(studentId, courseId);
-        verifyNoMoreInteractions(courseRepository, studentRepository);
+
+        when(courseRepository.existsByIdAndStudentsId(courseId, studentId)).thenReturn(true);
+        courseService.addStudentToCourse(courseId, studentId );
+        verify(courseRepository).existsByIdAndStudentsId(courseId, studentId);
+
+        verify(courseRepository, never()).findById(anyLong());
+        verify(studentRepository, never()).getReferenceById(anyLong());
     }
 
+    @Test
+    void addStudentToCourse_whenStudentNotEnrolledAndCourseExists_thenEnrollStudent() {
+        Long studentId = 2L;
+        Long courseId = 20L;
+
+        Student realStudent = new Student();
+        realStudent.setId(studentId);
+        Course realCourse = new Course();
+        realCourse.setId(courseId);
+
+        Set<Student> emptySet = new HashSet<>();
+        realCourse.setStudents(emptySet);
+
+        when(studentRepository.getReferenceById(studentId)).thenReturn(realStudent);
+
+        when(courseRepository.findById(courseId)).thenReturn(Optional.of(realCourse));
+
+        courseService.addStudentToCourse(studentId, courseId);
+
+        assertTrue(realCourse.getStudents().contains(realStudent));
+    }
 
     @Test
     void removeStudentFromCourse_WhenNotEnrolled_ShouldDoNothing() {
         Long studentId = 8L;
         Long courseId = 9L;
+
         Student student = Student.builder().id(studentId).build();
+        Course course = Course.builder()
+                .id(courseId)
+                .courseName("Dummy")
+                .courseDescription("Dummy")
+                .students(new HashSet<>())
+                .build();
+
         when(studentRepository.getReferenceById(studentId)).thenReturn(student);
-        when(courseRepository.findById(courseId)).thenReturn(Optional.of(new Course()));
-        doReturn(false).when(courseService).isStudentEnrolledInCourse(courseId, studentId);
+        when(courseRepository.findById(courseId)).thenReturn(Optional.of(course));
+
+        when(courseRepository.existsByIdAndStudentsId(courseId, studentId)).thenReturn(false);
+
         courseService.removeStudentFromCourse(studentId, courseId);
-        verify(studentRepository).getReferenceById(studentId);
-        verify(courseRepository).findById(courseId);
-        verify(courseService).isStudentEnrolledInCourse(courseId, studentId);
+
+        InOrder inOrder = inOrder(studentRepository, courseRepository);
+        inOrder.verify(studentRepository).getReferenceById(studentId);
+        inOrder.verify(courseRepository).findById(courseId);
+        inOrder.verify(courseRepository).existsByIdAndStudentsId(courseId, studentId);
+
         verifyNoMoreInteractions(courseRepository, studentRepository);
     }
 
@@ -200,7 +239,48 @@ class CourseServiceTest {
         verify(studentRepository).getReferenceById(studentId);
         verify(courseRepository).findById(courseId);
         verifyNoMoreInteractions(courseRepository, studentRepository);
+
     }
+
+    @Test
+    void removeStudentFromCourse_WhenStudentEnrolled_thenRemoveStudent() {
+        Long studentId = 42L;
+        Long courseId = 100L;
+
+        Student student = new Student();
+        student.setId(studentId);
+        student.setCourses(new HashSet<>());
+
+        Course course = new Course();
+        course.setId(courseId);
+        course.setCourseName("Test Course");
+        course.setCourseDescription("Test Description");
+        course.setStudents(new HashSet<>());
+
+        course.addStudent(student);
+
+        assertTrue(course.getStudents().contains(student),
+                "Precondition: course should contain the student");
+        assertTrue(student.getCourses().contains(course),
+                "Precondition: student should contain the course");
+
+        when(studentRepository.getReferenceById(studentId)).thenReturn(student);
+        when(courseRepository.findById(courseId)).thenReturn(Optional.of(course));
+
+        when(courseRepository.existsByIdAndStudentsId(courseId, studentId)).thenReturn(true);
+
+        courseService.removeStudentFromCourse(studentId, courseId);
+
+        assertFalse(course.getStudents().contains(student),
+                "After removal, course should no longer contain the student");
+        assertFalse(student.getCourses().contains(course),
+                "After removal, student should no longer contain the course");
+
+        verify(studentRepository).getReferenceById(studentId);
+        verify(courseRepository).findById(courseId);
+        verify(courseRepository).existsByIdAndStudentsId(courseId, studentId);
+    }
+
 
 
 }
