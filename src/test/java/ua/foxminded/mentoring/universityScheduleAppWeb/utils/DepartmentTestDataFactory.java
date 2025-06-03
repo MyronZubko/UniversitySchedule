@@ -9,6 +9,4 @@ public class DepartmentTestDataFactory {
                 .departmentDescription("Computer Science department description")
                 .build();
     }
-
-
 }

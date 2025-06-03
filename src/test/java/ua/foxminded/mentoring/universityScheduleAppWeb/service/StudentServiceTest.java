@@ -12,7 +12,6 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.StudentTestDataFactory;
 
@@ -28,22 +27,17 @@ class StudentServiceTest {
 
     @Mock
     private StudentRepository studentRepository;
-
     @Mock
     private RoleService roleService;
-
     @Mock
-    private  PasswordEncoder passwordEncoder;
-
-
+    private PasswordEncoder passwordEncoder;
     @InjectMocks
     private StudentService studentService;
-
     private Role studentRole;
-    private  Student inputStudent;
+    private Student inputStudent;
 
     @BeforeEach
-    void setUp(){
+    void setUp() {
         studentRole = Role.builder()
                 .id(2L)
                 .name("STUDENT")
@@ -51,14 +45,11 @@ class StudentServiceTest {
 
         inputStudent = StudentTestDataFactory.createDefaultStudent();
         inputStudent.setId(null);
-
     }
 
     @Test
-    void createStudent_ShouldReturnsSavedStudent(){
-
+    void createStudent_ShouldReturnsSavedStudent() {
         when(roleService.getByName("STUDENT")).thenReturn(studentRole);
-
         Student savedStudent = Student.builder()
                 .id(100L)
                 .userName(inputStudent.getUserName())
@@ -79,23 +70,19 @@ class StudentServiceTest {
         assertTrue(result.getRoles().contains(studentRole));
         assertEquals("encodedPwd", result.getPassword());
         assertEquals(inputStudent.getUserName(), result.getUserName());
-
         verify(roleService, times(1)).getByName("STUDENT");
-
         ArgumentCaptor<Student> captor = ArgumentCaptor.forClass(Student.class);
         verify(studentRepository, times(1)).save(captor.capture());
-
     }
 
     @Test
-    void createStudent_WhenServiceReturnNull_ShouldThrowException(){
+    void createStudent_WhenServiceReturnNull_ShouldThrowException() {
         when(roleService.getByName("STUDENT")).thenReturn(null);
         assertThrows(NullPointerException.class, () -> studentService.createStudent(inputStudent));
-
     }
 
     @Test
-    void createStudent_WhenRepositoryThrowsDataException_ShouldPropagateException(){
+    void createStudent_WhenRepositoryThrowsDataException_ShouldPropagateException() {
         when(roleService.getByName("STUDENT")).thenReturn(studentRole);
         when(studentRepository.save(any(Student.class)))
                 .thenThrow(new DataIntegrityViolationException("Duplicate key"));
@@ -110,24 +97,24 @@ class StudentServiceTest {
     }
 
     @Test
-    void deleteById_ShouldDeleteStudent(){
+    void deleteById_ShouldDeleteStudent() {
         studentService.deleteById(34L);
         verify(studentRepository, times(1)).deleteById(34L);
     }
 
     @Test
-    void deleteById_ShouldThrowException(){
+    void deleteById_ShouldThrowException() {
         doThrow(new DataIntegrityViolationException("New exception")).when(studentRepository).deleteById(32L);
         assertThrows(DataIntegrityViolationException.class, () -> studentService.deleteById(32L));
         verify(studentRepository, times(1)).deleteById(32L);
     }
 
     @Test
-    void updateStudent_ShouldReturnUpdatedStudent(){
+    void updateStudent_ShouldReturnUpdatedStudent() {
 
-         Student existingStudent = Student.builder()
-                 .id(100L)
-                 .userName("old_userName")
+        Student existingStudent = Student.builder()
+                .id(100L)
+                .userName("old_userName")
                 .roles(Set.of(studentRole))
                 .firstName("old_first Name")
                 .lastName("old_lastName")
@@ -148,10 +135,7 @@ class StudentServiceTest {
 
 
         when(studentRepository.findById(100L)).thenReturn(Optional.of(existingStudent));
-
-
         Student result = studentService.updateStudent(100L, updatedStudent);
-
         assertEquals(updatedStudent.getUserName(), result.getUserName());
         assertEquals(updatedStudent.getFirstName(), result.getFirstName());
         assertEquals(updatedStudent.getLastName(), result.getLastName());
@@ -164,18 +148,14 @@ class StudentServiceTest {
     void updateTeacher_WhenTeacherNotFound_ShouldThrowEntityNotFoundException() {
 
         when(studentRepository.findById(897L)).thenReturn(Optional.empty());
-
         EntityNotFoundException ex = assertThrows(EntityNotFoundException.class,
                 () -> studentService.updateStudent(897L, inputStudent));
 
         assertTrue(ex.getMessage().contains("Student with ID 897 not found"));
 
-
         verify(studentRepository).findById(897L);
         verify(studentRepository, never()).save(any());
         verifyNoMoreInteractions(studentRepository);
     }
-
-
 
 }

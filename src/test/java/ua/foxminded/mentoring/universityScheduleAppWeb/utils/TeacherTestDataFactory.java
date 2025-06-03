@@ -6,8 +6,6 @@ import java.util.Set;
 
 public class TeacherTestDataFactory {
 
-
-
     public static Teacher createDefaultTeacher() {
 
         Role teacherRole = Role.builder()
@@ -28,6 +26,5 @@ public class TeacherTestDataFactory {
                 .courses(Set.of())
                 .build();
     }
-
 
 }

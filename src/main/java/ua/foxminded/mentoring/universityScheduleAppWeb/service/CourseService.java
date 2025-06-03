@@ -31,7 +31,6 @@ public class CourseService {
     }
 
 
-
     public Page<Course> findAll(Pageable pageable) {
         return courseRepository.findAll(pageable);
     }
@@ -77,7 +76,7 @@ public class CourseService {
         try {
             courseRepository.deleteById(courseId);
             logger.info("Course with ID {} successfully deleted.", courseId);
-        } catch (EmptyResultDataAccessException ex){
+        } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("Course with ID " + courseId + " not found", ex);
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to delete course '{}': {}", courseId, ex.getMessage());
@@ -86,14 +85,12 @@ public class CourseService {
     }
 
     @Transactional
-    public Course updateCourse(Long id, Course updateCourse){
+    public Course updateCourse(Long id, Course updateCourse) {
         Course existing = courseRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
         existing.setCourseName(updateCourse.getCourseName());
         existing.setCourseDescription(updateCourse.getCourseDescription());
-
-        return  existing;
-
+        return existing;
     }
 
     @Transactional
@@ -103,7 +100,6 @@ public class CourseService {
             logger.warn("Student {} is already enrolled in course {}", studentId, courseId);
             return;
         }
-
         Student student = studentRepository.getReferenceById(studentId);
 
         courseRepository.findById(courseId)
@@ -115,7 +111,7 @@ public class CourseService {
     }
 
     @Transactional
-    public void  removeStudentFromCourse(Long studentId, Long courseId){
+    public void removeStudentFromCourse(Long studentId, Long courseId) {
 
         Student student = studentRepository.getReferenceById(studentId);
 
@@ -126,7 +122,7 @@ public class CourseService {
             try {
                 course.removeStudent(student);
                 logger.info("Student with ID {} removed from course with ID {}", studentId, courseId);
-            }catch (DataIntegrityViolationException ex){
+            } catch (DataIntegrityViolationException ex) {
                 logger.error("Failed to remove student with ID {} from course with ID {}: {}",
                         studentId, courseId, ex.getMessage());
                 throw ex;
@@ -137,12 +133,12 @@ public class CourseService {
         }
     }
 
-    public List<Course> findCoursesByStudentsId(Long studentId){
+    public List<Course> findCoursesByStudentsId(Long studentId) {
         return courseRepository.findByStudentsId(studentId);
     }
 
-    public List<Course> findCoursesByTeacherInstructorId(Long teacherId){
-        return  courseRepository.findByTeacherInstructorId(teacherId);
+    public List<Course> findCoursesByTeacherInstructorId(Long teacherId) {
+        return courseRepository.findByTeacherInstructorId(teacherId);
     }
 
 

@@ -23,64 +23,66 @@ public class DepartmentService {
         this.departmentRepository = departmentRepository;
     }
 
-    public Department findById(Long id){
+    public Department findById(Long id) {
         return departmentRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Department with ID " + id + " not found"));
 
     }
 
-    public Department findByDepartmentName(String departmentName){
+    public Department findByDepartmentName(String departmentName) {
         return departmentRepository.findByDepartmentName(departmentName)
                 .orElseThrow(() -> new EntityNotFoundException("Department with Name " + departmentName + " not found"));
     }
 
-    public Page<Department> findAllDepartment(Pageable pageable){
+    public Page<Department> findAllDepartment(Pageable pageable) {
         return departmentRepository.findAll(pageable);
     }
 
-    public boolean existsById(Long id){
+    public boolean existsById(Long id) {
         return departmentRepository.existsById(id);
 
     }
 
-    public boolean existsByDepartmentName(String departmentName){
+    public boolean existsByDepartmentName(String departmentName) {
         return departmentRepository.existsByDepartmentName(departmentName);
     }
+
     @Transactional
-    public Department createDepartment(Department department){
+    public Department createDepartment(Department department) {
 
         try {
             Department saved = departmentRepository.save(department);
             logger.info("Department with Name '{}' successfully created", saved.getDepartmentName());
             return saved;
-        }catch (DataIntegrityViolationException ex) {
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create department '{}': {}", department.getDepartmentName(), ex.getMessage());
             throw ex;
         }
     }
+
     @Transactional
-    public Department updateDepartment(Long id, Department updatedDepartment){
+    public Department updateDepartment(Long id, Department updatedDepartment) {
         Department existing = departmentRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Department with ID " + id + " not found"));
         existing.setDepartmentName(updatedDepartment.getDepartmentName());
         existing.setDepartmentDescription(updatedDepartment.getDepartmentDescription());
 
-        return  existing;
+        return existing;
     }
+
     @Transactional
-    public void deleteDepartment(Long id){
+    public void deleteDepartment(Long id) {
 
         try {
             departmentRepository.deleteById(id);
             logger.info("Department with ID {} successfully deleted", id);
-        } catch (EmptyResultDataAccessException ex){
+        } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("Department with ID " + id + " not found", ex);
-        }catch (DataIntegrityViolationException ex){
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to delete department '{}': {}", id, ex.getMessage());
             throw ex;
         }
     }
-
 
 
 }

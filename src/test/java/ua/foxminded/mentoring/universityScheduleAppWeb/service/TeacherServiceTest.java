@@ -29,14 +29,10 @@ class TeacherServiceTest {
     private TeacherRepository teacherRepository;
     @Mock
     private RoleService roleService;
-
     @Mock
     private PasswordEncoder passwordEncoder;
-
-
     @InjectMocks
     private TeacherService teacherService;
-
     private Role teacherRole;
     private Teacher inputTeacher;
 
@@ -86,7 +82,6 @@ class TeacherServiceTest {
     @Test
     void createTeacher_WhenServiceReturnNull_ShouldThrowAppropriateException() {
         when(roleService.getByName("TEACHER")).thenReturn(null);
-
         assertThrows(NullPointerException.class, () -> teacherService.createTeacher(inputTeacher));
     }
 
@@ -108,7 +103,6 @@ class TeacherServiceTest {
     @Test
     void deleteById_ShouldDeleteTeacher() {
         teacherService.deleteById(12L);
-
         verify(teacherRepository, times(1)).deleteById(12L);
     }
 
@@ -116,9 +110,7 @@ class TeacherServiceTest {
     void deleteById_ShouldThrowAppropriateException() {
 
         doThrow(new DataIntegrityViolationException("New exception")).when(teacherRepository).deleteById(12L);
-
         assertThrows(DataIntegrityViolationException.class, () -> teacherService.deleteById(12L));
-
         verify(teacherRepository, times(1)).deleteById(12L);
     }
 
@@ -202,7 +194,6 @@ class TeacherServiceTest {
         String lastName = "Existent";
         when(teacherRepository.findByFirstNameAndLastName(firstName, lastName))
                 .thenReturn(Optional.empty());
-
 
         EntityNotFoundException ex = assertThrows(
                 EntityNotFoundException.class,

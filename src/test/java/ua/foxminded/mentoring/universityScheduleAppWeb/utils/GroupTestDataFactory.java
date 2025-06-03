@@ -12,5 +12,4 @@ public class GroupTestDataFactory {
                 .department(Department.builder().id(2L).build())
                 .build();
     }
-
 }

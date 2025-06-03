@@ -11,12 +11,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.RoomRepository;
+
 @Service
 @Transactional(readOnly = true)
 public class RoomService {
-
     private final RoomRepository roomRepository;
-
     private final Logger logger = LoggerFactory.getLogger(RoomService.class);
 
     public RoomService(RoomRepository roomRepository) {
@@ -28,48 +27,45 @@ public class RoomService {
                 .orElseThrow(() -> new EntityNotFoundException("Room with ID " + id + " not found"));
     }
 
-    public Page<Room> findAllRooms(Pageable pageable){
+    public Page<Room> findAllRooms(Pageable pageable) {
         return roomRepository.findAll(pageable);
     }
 
     @Transactional
-    public Room createRoom (Room room){
+    public Room createRoom(Room room) {
 
         try {
             Room savedRoom = roomRepository.save(room);
             logger.info("Room with name [{}] successfully created", savedRoom.getRoomName());
             return savedRoom;
-        } catch (DataIntegrityViolationException ex ){
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create room with Name {}: {} ", room.getRoomName(), ex.getMessage());
             throw ex;
         }
     }
 
     @Transactional
-    public Room updateRoom (Long id, Room room){
+    public Room updateRoom(Long id, Room room) {
         Room existingRoom = roomRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Room with ID " + id +  "not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Room with ID " + id + "not found"));
 
         existingRoom.setRoomNumber(room.getRoomNumber());
         existingRoom.setRoomName(room.getRoomName());
         existingRoom.setRoomDescription(room.getRoomDescription());
-
         return existingRoom;
 
     }
 
     @Transactional
-    public void deleteRoom (Long id){
+    public void deleteRoom(Long id) {
         try {
             roomRepository.deleteById(id);
             logger.info("Room with ID {} successfully deleted", id);
-        } catch (EmptyResultDataAccessException ex ) {
+        } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("Room with ID " + id + " not found");
-        }catch (DataIntegrityViolationException ex){
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to delete room with ID {}: {} ", id, ex.getMessage());
             throw ex;
         }
     }
-
-
 }

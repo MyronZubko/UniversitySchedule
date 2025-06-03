@@ -22,14 +22,12 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
- class ScheduleServiceTest {
+class ScheduleServiceTest {
 
     @Mock
     private ScheduleRepository scheduleRepository;
-
     @InjectMocks
     private ScheduleService scheduleService;
-
     private Schedule defaultSchedule;
 
     @BeforeEach
@@ -44,15 +42,12 @@ import static org.mockito.Mockito.*;
         existing.setId(id);
 
         when(scheduleRepository.findById(id)).thenReturn(Optional.of(existing));
-
         Schedule result = scheduleService.findById(id);
         assertNotNull(result);
         assertEquals(333L, result.getId());
         assertEquals(existing, result);
         verify(scheduleRepository).findById(id);
         verifyNoMoreInteractions(scheduleRepository);
-
-
     }
 
     @Test
@@ -64,7 +59,6 @@ import static org.mockito.Mockito.*;
                 EntityNotFoundException.class,
                 () -> scheduleService.findById(id)
         );
-
         assertTrue(ex.getMessage().contains("Entity with ID " + id + " not found."));
         verify(scheduleRepository).findById(id);
         verifyNoMoreInteractions(scheduleRepository);
@@ -79,23 +73,20 @@ import static org.mockito.Mockito.*;
     }
 
     @Test
-    void createSchedule_WhenRepositoryThrowsDataException_ShouldPropagateException(){
+    void createSchedule_WhenRepositoryThrowsDataException_ShouldPropagateException() {
         when(scheduleRepository.save(any(Schedule.class)))
                 .thenThrow(new DataIntegrityViolationException("Constraint violation"));
         DataIntegrityViolationException ex = assertThrows(
                 DataIntegrityViolationException.class,
                 () -> scheduleService.createSchedule(defaultSchedule)
         );
-
         assertTrue(ex.getMessage().contains("Constraint violation"));
         verify(scheduleRepository).save(any(Schedule.class));
         verifyNoMoreInteractions(scheduleRepository);
-
-
     }
 
     @Test
-    void deleteScheduleById_shouldCallDelete(){
+    void deleteScheduleById_shouldCallDelete() {
         Long id = 6L;
         scheduleService.deleteSchedule(id);
         verify(scheduleRepository).deleteById(id);
@@ -103,7 +94,7 @@ import static org.mockito.Mockito.*;
     }
 
     @Test
-    void deleteScheduleById_WhenNotFoundSchedule_ShouldThrowsException(){
+    void deleteScheduleById_WhenNotFoundSchedule_ShouldThrowsException() {
         Long id = 7L;
         doThrow(new EmptyResultDataAccessException(1)).when(scheduleRepository).deleteById(id);
         EntityNotFoundException ex = assertThrows(

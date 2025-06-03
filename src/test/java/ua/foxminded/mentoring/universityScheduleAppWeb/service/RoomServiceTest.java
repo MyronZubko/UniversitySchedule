@@ -14,18 +14,17 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.repository.RoomRepository
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.RoomTestDataFactory;
 
 import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
- class RoomServiceTest {
+class RoomServiceTest {
 
     @Mock
     private RoomRepository roomRepository;
-
     @InjectMocks
     private RoomService roomService;
-
     private Room inputRoom;
 
     @BeforeEach
@@ -44,27 +43,21 @@ import static org.mockito.Mockito.*;
                 .roomDescription(inputRoom.getRoomDescription())
                 .build();
 
-
         when(roomRepository.findById(id)).thenReturn(Optional.of(existing));
-
         Room result = roomService.findById(id);
-
         assertNotNull(result);
         assertEquals(id, result.getId());
         assertEquals(1234L, result.getRoomNumber());
         assertEquals("Computer Science Room", result.getRoomName());
         assertEquals("Computer Science description", result.getRoomDescription());
-
         verify(roomRepository).findById(id);
         verifyNoMoreInteractions(roomRepository);
     }
 
     @Test
     void findById_WhenNotFound_ShouldThrowEntityNotFoundException() {
-
         Long id = 7L;
         when(roomRepository.findById(id)).thenReturn(Optional.empty());
-
 
         EntityNotFoundException ex = assertThrows(
                 EntityNotFoundException.class,
@@ -90,9 +83,7 @@ import static org.mockito.Mockito.*;
 
         when(roomRepository.save(any(Room.class))).thenReturn(saved);
 
-
         Room result = roomService.createRoom(inputRoom);
-
 
         assertNotNull(result);
         assertEquals(10L, result.getId());
@@ -110,13 +101,11 @@ import static org.mockito.Mockito.*;
         when(roomRepository.save(any(Room.class)))
                 .thenThrow(new DataIntegrityViolationException("Unique constraint violation"));
 
-
         DataIntegrityViolationException ex = assertThrows(
                 DataIntegrityViolationException.class,
                 () -> roomService.createRoom(inputRoom)
         );
         assertTrue(ex.getMessage().contains("Unique constraint violation"));
-
         verify(roomRepository, times(1)).save(any(Room.class));
         verifyNoMoreInteractions(roomRepository);
     }
@@ -131,7 +120,6 @@ import static org.mockito.Mockito.*;
                 .roomName(inputRoom.getRoomName())
                 .roomDescription(inputRoom.getRoomDescription())
                 .build();
-
         Room updatedData = Room.builder()
                 .roomNumber(301L)
                 .roomName("New Name")
@@ -140,9 +128,7 @@ import static org.mockito.Mockito.*;
 
         when(roomRepository.findById(id)).thenReturn(Optional.of(existing));
 
-
         Room result = roomService.updateRoom(id, updatedData);
-
 
         assertNotNull(result);
         assertEquals(id, result.getId());
@@ -160,7 +146,6 @@ import static org.mockito.Mockito.*;
         Long id = 20L;
         when(roomRepository.findById(id)).thenReturn(Optional.empty());
 
-
         EntityNotFoundException ex = assertThrows(
                 EntityNotFoundException.class,
                 () -> roomService.updateRoom(id, inputRoom)
@@ -176,9 +161,7 @@ import static org.mockito.Mockito.*;
     @Test
     void deleteRoom_ShouldDeleteRoom() {
         Long id = 25L;
-
         roomService.deleteRoom(id);
-
         verify(roomRepository, times(1)).deleteById(id);
         verifyNoMoreInteractions(roomRepository);
     }
@@ -206,14 +189,11 @@ import static org.mockito.Mockito.*;
 
         Long id = 35L;
         doThrow(new DataIntegrityViolationException("FK constraint")).when(roomRepository).deleteById(id);
-
-
         DataIntegrityViolationException ex = assertThrows(
                 DataIntegrityViolationException.class,
                 () -> roomService.deleteRoom(id)
         );
         assertTrue(ex.getMessage().contains("FK constraint"));
-
         verify(roomRepository).deleteById(id);
         verifyNoMoreInteractions(roomRepository);
     }

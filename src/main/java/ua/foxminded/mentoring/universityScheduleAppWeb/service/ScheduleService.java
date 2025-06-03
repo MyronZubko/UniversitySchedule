@@ -25,48 +25,50 @@ public class ScheduleService {
         this.scheduleRepository = scheduleRepository;
     }
 
-    public Schedule findById(Long id){
+    public Schedule findById(Long id) {
         return scheduleRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Entity with ID " + id + " not found."));
     }
 
-    public List<Schedule> findByTeacherId(Long teacherId){
+    public List<Schedule> findByTeacherId(Long teacherId) {
         return scheduleRepository.findByTeacherId(teacherId);
     }
 
-    public List<Schedule> findByGroupId(Long groupId){
+    public List<Schedule> findByGroupId(Long groupId) {
         return scheduleRepository.findByGroupId(groupId);
     }
 
-    public List<Schedule> findByDateBetween(LocalDate start, LocalDate end){
+    public List<Schedule> findByDateBetween(LocalDate start, LocalDate end) {
         return scheduleRepository.findByLessonDateBetween(start, end);
     }
 
-    public List<Schedule> findByRoomIdAndDate(Long roomId, LocalDate date){
+    public List<Schedule> findByRoomIdAndDate(Long roomId, LocalDate date) {
         return scheduleRepository.findByRoomIdAndLessonDate(roomId, date);
     }
-    public boolean existsByByRoomIdAndDate(Long roomId, LocalDate date){
-        return scheduleRepository.existsByRoomIdAndLessonDate(roomId,date);
+
+    public boolean existsByByRoomIdAndDate(Long roomId, LocalDate date) {
+        return scheduleRepository.existsByRoomIdAndLessonDate(roomId, date);
     }
 
-    public boolean existsById(Long id){
+    public boolean existsById(Long id) {
         return scheduleRepository.existsById(id);
     }
 
     @Transactional
-    public Schedule createSchedule(Schedule schedule){
+    public Schedule createSchedule(Schedule schedule) {
 
         try {
-            Schedule savedSchedule = scheduleRepository.save(schedule) ;
+            Schedule savedSchedule = scheduleRepository.save(schedule);
             logger.info("Schedule with name '{}' successfully created", savedSchedule.getCourse().getCourseName());
             return savedSchedule;
-        }catch (DataIntegrityViolationException ex) {
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create schedule '{}': {}", schedule.getCourse().getCourseName(), ex.getMessage());
             throw ex;
         }
     }
+
     @Transactional
-    public Schedule updateSchedule(Long id, Schedule updatedSchedule){
+    public Schedule updateSchedule(Long id, Schedule updatedSchedule) {
         Schedule existing = scheduleRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Schedule with ID " + id + " not found"));
         existing.setLessonDate(updatedSchedule.getLessonDate());
@@ -77,18 +79,19 @@ public class ScheduleService {
         existing.setRoom(updatedSchedule.getRoom());
         existing.setTeacher(updatedSchedule.getTeacher());
 
-        return  existing;
+        return existing;
 
     }
+
     @Transactional
-    public void deleteSchedule(Long id){
+    public void deleteSchedule(Long id) {
 
         try {
             scheduleRepository.deleteById(id);
             logger.info("Schedule with ID {} successfully deleted", id);
-        } catch (EmptyResultDataAccessException  ex) {
+        } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("Schedule with ID " + id + " not found");
-        }catch (DataIntegrityViolationException ex){
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to delete schedule '{}': {}", id, ex.getMessage());
             throw ex;
         }

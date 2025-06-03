@@ -22,13 +22,10 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class GroupServiceTest {
-
     @Mock
     private GroupRepository groupRepository;
-
     @InjectMocks
     private GroupService groupService;
-
     private Group inputGroup;
 
     @BeforeEach

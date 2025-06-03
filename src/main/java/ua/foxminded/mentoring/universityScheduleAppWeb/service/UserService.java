@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.User;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.UserRepository;
+
 @Service
 @Transactional(readOnly = true)
 public class UserService {
@@ -23,12 +24,12 @@ public class UserService {
     private final Logger logger = LoggerFactory.getLogger(UserService.class);
 
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder ){
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
-    public User findById(Long id){
+    public User findById(Long id) {
         return userRepository.findById(id).
                 orElseThrow(() -> new EntityNotFoundException("User with ID " + id + " not found"));
     }
@@ -38,11 +39,11 @@ public class UserService {
                 .orElseThrow(() -> new EntityNotFoundException("User with Name " + username + "not found"));
     }
 
-    public Page<User> findAllUser(Pageable pageable){
+    public Page<User> findAllUser(Pageable pageable) {
         return userRepository.findAll(pageable);
     }
 
-    public Page<User> findByRole(Role role, Pageable pageable){
+    public Page<User> findByRole(Role role, Pageable pageable) {
         return userRepository.findByRolesContaining(role, pageable);
     }
 
@@ -54,24 +55,26 @@ public class UserService {
             User userSaved = userRepository.save(user);
             logger.info("User with username {} successfully create.", userSaved.getUserName());
             return userSaved;
-        } catch (DataIntegrityViolationException ex){
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create User '{}': {}", user.getUserName(), ex.getMessage());
             throw ex;
         }
     }
+
     @Transactional
-    public void deleteById(Long id){
+    public void deleteById(Long id) {
 
         try {
             userRepository.deleteById(id);
             logger.info("User with ID {} successfully deleted.", id);
-        } catch (EmptyResultDataAccessException ex){
+        } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("User with ID " + id + " not found");
-        }catch (DataIntegrityViolationException ex){
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to delete user with ID '{}': {} ", id, ex.getMessage());
             throw ex;
         }
     }
+
     @Transactional
     public User updateUser(Long id, User updatedUser) {
         User existingUser = userRepository.findById(updatedUser.getId())
@@ -93,11 +96,11 @@ public class UserService {
         userRepository.save(user);
     }
 
-    public boolean existsById(Long id){
+    public boolean existsById(Long id) {
         return userRepository.existsById(id);
     }
 
-    public boolean existsByUserName(String userName){
+    public boolean existsByUserName(String userName) {
         return userRepository.existsByUserName(userName);
     }
 

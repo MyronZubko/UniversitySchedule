@@ -26,10 +26,8 @@ class CourseServiceTest {
 
     @Mock
     private CourseRepository courseRepository;
-
     @Mock
     private StudentRepository studentRepository;
-
     @InjectMocks
     @Spy
     private CourseService courseService;
@@ -161,7 +159,6 @@ class CourseServiceTest {
         verify(courseRepository).findById(id);
         verifyNoMoreInteractions(courseRepository);
     }
-
 
 
     @Test

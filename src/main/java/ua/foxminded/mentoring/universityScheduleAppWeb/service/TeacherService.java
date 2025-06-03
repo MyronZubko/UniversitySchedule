@@ -34,47 +34,53 @@ public class TeacherService {
     private final Logger logger = LoggerFactory.getLogger(TeacherService.class);
 
 
-    public Teacher findById(Long id){
+    public Teacher findById(Long id) {
         return teacherRepository.findById(id).
                 orElseThrow(() -> new EntityNotFoundException("Teacher with ID " + id + " not found"));
     }
 
-    public  Teacher findByFirstNameAndLastName(String firstName, String lastName){
+    public Teacher findByFirstNameAndLastName(String firstName, String lastName) {
         return teacherRepository.findByFirstNameAndLastName(firstName, lastName)
                 .orElseThrow(() -> new EntityNotFoundException("Teacher with Name " + firstName + lastName + "not found"));
     }
 
-    public Page<Teacher> findAllTeacher(Pageable pageable){
+    public Page<Teacher> findAllTeacher(Pageable pageable) {
         return teacherRepository.findAll(pageable);
     }
 
-    public List<Teacher> findByCoursesId(Long courseId){
+    public List<Teacher> findByCoursesId(Long courseId) {
         return teacherRepository.findByCoursesId(courseId);
     }
-    public List<Teacher> findByCoursesCourseName(String courseName){
+
+    public List<Teacher> findByCoursesCourseName(String courseName) {
         return teacherRepository.findByCoursesCourseName(courseName);
     }
-    public List<Teacher> findByDepartmentId(Long departmentId){
+
+    public List<Teacher> findByDepartmentId(Long departmentId) {
         return teacherRepository.findByDepartmentId(departmentId);
     }
-    public List<Teacher> findByDepartmentDepartmentName(String departmentName){
+
+    public List<Teacher> findByDepartmentDepartmentName(String departmentName) {
         return teacherRepository.findByDepartmentDepartmentName(departmentName);
     }
-    public boolean existsByTeacherName(String firstName, String lastName){
+
+    public boolean existsByTeacherName(String firstName, String lastName) {
         return teacherRepository.existsByFirstNameAndLastName(firstName, lastName);
     }
-    public boolean existsByTeacherId(Long id){
+
+    public boolean existsByTeacherId(Long id) {
         return teacherRepository.existsById(id);
     }
+
     @Transactional
-    public void deleteById(Long id){
+    public void deleteById(Long id) {
 
         try {
             teacherRepository.deleteById(id);
             logger.info("Teacher with ID {} successfully deleted.", id);
         } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("Teacher with ID " + id + " not found");
-        }catch (DataIntegrityViolationException ex){
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to delete teacher with ID '{}': {} ", id, ex.getMessage());
             throw ex;
         }
@@ -92,11 +98,12 @@ public class TeacherService {
             logger.info("Teacher with username {} successfully create.", savedTeacher.getUserName());
             return savedTeacher;
 
-        }catch (DataIntegrityViolationException ex){
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create Teacher '{}': {}", teacher.getUserName(), ex.getMessage());
             throw ex;
         }
     }
+
     @Transactional
     public Teacher updateTeacher(Long id, Teacher updatedTeacher) {
         Teacher existing = teacherRepository.findById(id)
@@ -111,7 +118,6 @@ public class TeacherService {
         return existing;
 
     }
-
 
 
 }

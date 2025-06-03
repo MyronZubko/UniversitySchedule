@@ -37,17 +37,18 @@ public class GroupService {
 
     }
 
-    public boolean existsById (Long groupId) {
+    public boolean existsById(Long groupId) {
         return groupRepository.existsById(groupId);
     }
+
     @Transactional
-    public Group createGroup (Group group){
+    public Group createGroup(Group group) {
 
         try {
             Group savedGroup = groupRepository.save(group);
             logger.info("Group with Name {} successfully created", savedGroup.getGroupName());
             return savedGroup;
-        } catch (DataIntegrityViolationException ex){
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create group with Name {} ", group.getGroupName());
             throw ex;
         }
@@ -55,21 +56,21 @@ public class GroupService {
 
 
     @Transactional
-    public void deleteGroup(Long id){
+    public void deleteGroup(Long id) {
 
         try {
             groupRepository.deleteById(id);
             logger.info("Group with ID {} successfully deleted.", id);
         } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("Group with ID " + id + " not found");
-        } catch (DataIntegrityViolationException ex){
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to delete group with ID {} ", id);
             throw ex;
         }
     }
 
     @Transactional
-    public Group updateGroup (Long id, Group updatedGroup){
+    public Group updateGroup(Long id, Group updatedGroup) {
         Group existing = groupRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Group with ID " + id + " not found"));
         existing.setGroupName(updatedGroup.getGroupName());

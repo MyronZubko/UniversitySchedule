@@ -7,8 +7,6 @@ import java.time.LocalTime;
 
 public class ScheduleTestDataFactory {
 
-
-
     public static Schedule createFullSchedule() {
         Department dept = Department.builder()
                 .departmentName("Electrical Engineering Dept")

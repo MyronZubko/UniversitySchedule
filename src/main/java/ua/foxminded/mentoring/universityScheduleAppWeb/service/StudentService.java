@@ -25,7 +25,8 @@ public class StudentService {
     private final RoleService roleService;
     private final PasswordEncoder passwordEncoder;
 
-    public StudentService(StudentRepository studentRepository, RoleService roleService, PasswordEncoder passwordEncoder) {
+    public StudentService(StudentRepository studentRepository,
+                          RoleService roleService, PasswordEncoder passwordEncoder) {
         this.studentRepository = studentRepository;
         this.roleService = roleService;
         this.passwordEncoder = passwordEncoder;
@@ -33,37 +34,39 @@ public class StudentService {
 
     private final Logger logger = LoggerFactory.getLogger(StudentService.class);
 
-    public Student findById(Long id){
+    public Student findById(Long id) {
         return studentRepository.findById(id).
                 orElseThrow(() -> new EntityNotFoundException("Student with ID " + id + " not found"));
     }
 
-    public  Student findByFirstNameAndLastName(String firstName, String lastName){
+    public Student findByFirstNameAndLastName(String firstName, String lastName) {
         return studentRepository.findByFirstNameAndLastName(firstName, lastName)
-                .orElseThrow(() -> new EntityNotFoundException("Student with Name " + firstName + lastName + "not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Student with Name "
+                        + firstName + lastName + "not found"));
     }
 
-    public Page<Student> findAllStudent(Pageable pageable){
+    public Page<Student> findAllStudent(Pageable pageable) {
         return studentRepository.findAll(pageable);
     }
 
-    public List<Student> findByCoursesId(Long courseId){
+    public List<Student> findByCoursesId(Long courseId) {
         return studentRepository.findByCoursesId(courseId);
     }
 
-    public  List<Student> findByCoursesCourseName(String courseName){
+    public List<Student> findByCoursesCourseName(String courseName) {
         return studentRepository.findByCoursesCourseName(courseName);
     }
 
-    public boolean existsByStudentName(String firstName, String lastName){
+    public boolean existsByStudentName(String firstName, String lastName) {
         return studentRepository.existsByFirstNameAndLastName(firstName, lastName);
     }
-    public boolean existsByStudentId(Long id){
+
+    public boolean existsByStudentId(Long id) {
         return studentRepository.existsById(id);
     }
 
     @Transactional
-    public Student createStudent (Student student){
+    public Student createStudent(Student student) {
 
         Role studentRole = roleService.getByName("STUDENT");
         student.setRoles(Set.of(studentRole));
@@ -73,37 +76,35 @@ public class StudentService {
             Student savedStudent = studentRepository.save(student);
             logger.info("Student [{}] successfully created.", student.getUserName());
             return savedStudent;
-        } catch (DataIntegrityViolationException ex){
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create group with Name {} ", student.getUserName());
             throw ex;
         }
-
     }
 
     @Transactional
-    public Student updateStudent(Long id, Student updateStudent){
+    public Student updateStudent(Long id, Student updateStudent) {
         Student existing = studentRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Student with ID " + id + " not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Student with ID "
+                        + id + " not found"));
         existing.setFirstName(updateStudent.getFirstName());
         existing.setLastName(updateStudent.getLastName());
         existing.setGroup(updateStudent.getGroup());
         existing.setUserName(updateStudent.getUserName());
-
         return existing;
-
     }
 
     @Transactional
-    public void  deleteById(Long id){
-       try {
+    public void deleteById(Long id) {
+        try {
             studentRepository.deleteById(id);
             logger.info("Student with ID {} successfully deleted", id);
-       } catch (EmptyResultDataAccessException ex) {
+        } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("Student with ID" + id + " not found");
-       }catch (DataIntegrityViolationException ex){
+        } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to delete student with ID '{}': {} ", id, ex.getMessage());
             throw ex;
-       }
+        }
     }
 
 }
