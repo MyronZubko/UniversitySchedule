@@ -29,7 +29,6 @@ class CourseServiceTest {
     @Mock
     private StudentRepository studentRepository;
     @InjectMocks
-    @Spy
     private CourseService courseService;
 
     private Course inputCourse;
