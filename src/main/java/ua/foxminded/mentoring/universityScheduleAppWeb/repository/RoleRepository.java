@@ -8,12 +8,13 @@ import org.springframework.data.repository.query.Param;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.User;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface RoleRepository extends JpaRepository<Role, Long> {
     Optional<Role> findByName(String name);
 
     @Query("SELECT r FROM Role r JOIN r.users u WHERE u = :user")
-    Page<Role> findByUser(@Param("user") User user, Pageable pageable);
+    List<Role> findByUser(@Param("user") User user);
 
 }
