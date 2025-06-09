@@ -57,7 +57,6 @@ public class Course {
             student.getCourses().add(this);
         }
     }
-
     public void removeStudent(Student student) {
         if (students.remove(student)) {
             student.getCourses().remove(this);

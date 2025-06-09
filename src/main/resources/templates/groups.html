@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Groups</title>
+
+    <link th:href="@{/webjars/bootstrap/5.3.0/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link th:href="@{/webjars/font-awesome/6.2.0/css/all.min.css}" rel="stylesheet"/>
+
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body class="groups-page">
+
+    <div th:replace="~{fragments/header :: siteHeader('Groups')}"></div>
+
+    <div class="container">
+        <h2>All Group</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="group : ${groups}">
+                    <td th:text="${group.id}">1</td>
+                    <td>
+                    <a th:href="@{'/groups/' +${group.id}}"
+                    th:text="${group.groupName}">Group XX-11</a>
+
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <nav th:if="${page.totalPages > 1}">
+            <ul class="pagination">
+                <li class="page-item" th:classappend="${page.first}? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/groups(page=${page.number-1},size=${page.size})}">
+                        Previous
+                    </a>
+                </li>
+                <li class="page-item"
+                    th:each="i : ${#numbers.sequence(0, page.totalPages-1)}"
+                    th:classappend="${i == page.number}? 'active'">
+                    <a class="page-link"
+                       th:href="@{/groups(page=${i},size=${page.size})}"
+                       th:text="${i + 1}">1</a>
+                </li>
+                <li class="page-item" th:classappend="${page.last}? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/groups(page=${page.number+1},size=${page.size})}">
+                        Next
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</body>
+</html>
