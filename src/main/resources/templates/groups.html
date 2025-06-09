@@ -26,8 +26,7 @@
                 <tr th:each="group : ${groups}">
                     <td th:text="${group.id}">1</td>
                     <td>
-                    <a th:href="@{'/groups/' +${group.id}}"
-                    th:text="${group.groupName}">Group XX-11</a>
+                    <a th:text="${group.groupName}">Group XX-11</a>
 
                     </td>
                 </tr>
