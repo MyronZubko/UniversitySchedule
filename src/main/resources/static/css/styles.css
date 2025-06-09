@@ -47,3 +47,12 @@ html, body {
   background: rgba(100,100,100,0.9);
   color: #fff;
 }
+
+.container {
+    position: fixed;
+    top: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    text-align: left;
+}
