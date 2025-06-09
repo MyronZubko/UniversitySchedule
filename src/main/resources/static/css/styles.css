@@ -54,5 +54,10 @@ html, body {
     left: 50%;
     transform: translateX(-50%);
     background-color: white;
-    text-align: left;
+    text-align: center;
 }
+
+table {
+    border-collapse: separate;
+    border-spacing: 20px 0px;
+  }

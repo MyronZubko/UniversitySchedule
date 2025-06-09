@@ -20,15 +20,19 @@
                 <tr>
                     <th>ID</th>
                     <th>Name</th>
+                    <th>Academic Advisor ID</th>
+                    <th>Department ID</th>
                 </tr>
             </thead>
             <tbody>
                 <tr th:each="group : ${groups}">
                     <td th:text="${group.id}">1</td>
                     <td>
-                    <a th:text="${group.groupName}">Group XX-11</a>
-
+                        <a th:text="${group.groupName}">Group XX-11
+                        </a>
                     </td>
+                    <td th:text="${group.academicAdvisorId}">Teacher</td>
+                    <td th:text="${group.departmentId}">Department</td>
                 </tr>
             </tbody>
         </table>
