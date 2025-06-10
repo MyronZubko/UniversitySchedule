@@ -8,7 +8,7 @@ html, body {
     padding: 0;
  }
 
-#header {
+.site-header {
     position: fixed;
     top: 20px;
     left: 50%;
@@ -26,14 +26,14 @@ html, body {
 
 }
 
-#sidebar {
+.sidebar {
     position: fixed;
     top: 150px;
     left: 20px;
     width: 200px;
 }
 
-#sidebar .nav-link {
+.sidebar .nav-link {
     display: block;
     background: rgba(128,128,128,0.8);
     color: white;
@@ -43,7 +43,7 @@ html, body {
     text-decoration: none;
 }
 
-#sidebar .nav-header {
+.sidebar .nav-header {
 display: block;
     background: rgba(128,128,128,0.8);
     color: black;
@@ -54,7 +54,7 @@ display: block;
     text-align: center;
 }
 
-#sidebar .nav-link:hover {
+.sidebar .nav-link:hover {
   background: rgba(100,100,100,0.9);
   color: #fff;
 }
