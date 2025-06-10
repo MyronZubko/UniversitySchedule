@@ -25,8 +25,8 @@ public class GroupController {
 
     @GetMapping("/groups")
     public String listGroups(
-        @PageableDefault(size = 10, sort = "groupName") Pageable pageable,
-                Model model){
+            @PageableDefault(size = 10, sort = "groupName") Pageable pageable,
+            Model model) {
         Page<GroupDto> page = groupService.getAllGroups(pageable)
                 .map(groupMapper::toDto);
 

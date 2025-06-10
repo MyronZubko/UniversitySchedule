@@ -10,9 +10,10 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface CourseMapper {
     CourseDto toDto(Course course);
+
     List<CourseDto> toDtoList(List<Course> courses);
 
-    default Page<CourseDto> toDtoPage(Page<Course> page){
+    default Page<CourseDto> toDtoPage(Page<Course> page) {
         return page.map(this::toDto);
     }
 }

@@ -11,9 +11,10 @@ import java.util.List;
 public interface DepartmentMapper {
 
     DepartmentDto toDto(Department department);
+
     List<DepartmentDto> toDtoList(List<Department> departments);
 
-    default Page<DepartmentDto> toDtoPage(Page<Department> page){
+    default Page<DepartmentDto> toDtoPage(Page<Department> page) {
         return page.map(this::toDto);
 
     }

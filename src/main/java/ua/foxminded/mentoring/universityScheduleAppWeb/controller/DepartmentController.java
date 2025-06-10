@@ -21,11 +21,12 @@ public class DepartmentController {
         this.departmentService = departmentService;
         this.departmentMapper = departmentMapper;
     }
+
     @GetMapping("/departments")
     public String listDepartments(
             @PageableDefault(size = 10, sort = "departmentName") Pageable pageable,
-            Model model){
-        Page<DepartmentDto> page= departmentService.findAllDepartment(pageable)
+            Model model) {
+        Page<DepartmentDto> page = departmentService.findAllDepartment(pageable)
                 .map(departmentMapper::toDto);
 
         model.addAttribute("departments", page.getContent());

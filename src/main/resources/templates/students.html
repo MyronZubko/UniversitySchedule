@@ -1,64 +1,35 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Students</title>
-
-   <link th:href="@{/webjars/bootstrap/5.3.0/css/bootstrap.min.css}" rel="stylesheet"/>
-   <link th:href="@{/webjars/font-awesome/6.2.0/css/all.min.css}" rel="stylesheet"/>
-
-    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
-</head>
+<div th:replace="fragments/head :: head('Students')"></div>
 <body class="students-page">
 <div th:replace="~{fragments/header :: siteHeader('Students')}"></div>
 
 <div class="container">
-  <h2>All Students</h2>
-  <table>
-    <thead>
-    <tr>
-      <th>ID</th>
-      <th>First Name</th>
-      <th>Last Name</th>
-      <th>Group</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="student : ${students}">
-      <td th:text="${student.id}">1</td>
-      <td>
-        <a th:text="${student.firstName}">FirstName
-        </a>
-      </td>
-      <td th:text="${student.lastName}">LastName</td>
-      <td th:text="${student.groupName}">Group</td>
-    </tr>
-    </tbody>
-  </table>
+    <h2>All Students</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Group</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="student : ${students}">
+            <td th:text="${student.id}">1</td>
+            <td th:text="${student.firstName}">FirstName</td>
+            <td th:text="${student.lastName}">LastName</td>
+            <td th:text="${student.groupName}">Group</td>
+        </tr>
+        </tbody>
+    </table>
 
-  <nav th:if="${page.totalPages > 1}">
-    <ul class="pagination">
-      <li class="page-item" th:classappend="${page.first}? 'disabled'">
-        <a class="page-link"
-           th:href="@{/students(page=${page.number-1},size=${page.size})}">
-          Previous
-        </a>
-      </li>
-      <li class="page-item"
-          th:each="i : ${#numbers.sequence(0, page.totalPages-1)}"
-          th:classappend="${i == page.number}? 'active'">
-        <a class="page-link"
-           th:href="@{/students(page=${i},size=${page.size})}"
-           th:text="${i + 1}">1</a>
-      </li>
-      <li class="page-item" th:classappend="${page.last}? 'disabled'">
-        <a class="page-link"
-           th:href="@{/students(page=${page.number+1},size=${page.size})}">
-          Next
-        </a>
-      </li>
-    </ul>
-  </nav>
+</div>
+
+<div th:replace="fragments/pagination :: pagination(
+                   page=${page},
+                   baseUrl='/students')">
 </div>
 
 </body>

@@ -22,8 +22,7 @@ public class CourseController {
     @GetMapping("/courses")
     public String listCourses(
             @PageableDefault(size = 10, sort = "id") Pageable pageable,
-            Model model
-    ){
+            Model model){
         Page<CourseDto> page = courseService.findAll(pageable)
                 .map(courseMapper::toDto);
 

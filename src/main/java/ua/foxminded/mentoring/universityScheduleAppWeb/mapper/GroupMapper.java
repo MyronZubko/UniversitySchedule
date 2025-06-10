@@ -9,14 +9,14 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import java.util.List;
 
 @Mapper(componentModel = "spring")
-public interface  GroupMapper {
+public interface GroupMapper {
     @Mapping(source = "academicAdvisor.id", target = "academicAdvisorId")
-    @Mapping(source = "department.id",      target = "departmentId")
+    @Mapping(source = "department.id", target = "departmentId")
     GroupDto toDto(Group group);
 
     List<GroupDto> toDtoList(List<Group> groups);
 
-    default Page<GroupDto> toDtoPage(Page<Group> page){
+    default Page<GroupDto> toDtoPage(Page<Group> page) {
         return page.map(this::toDto);
     }
 }

@@ -20,6 +20,4 @@ public interface TeacherMapper {
         return page.map(this::toDto);
 
     }
-
-
 }
