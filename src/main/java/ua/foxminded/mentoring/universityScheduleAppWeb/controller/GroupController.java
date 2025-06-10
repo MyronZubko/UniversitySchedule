@@ -10,9 +10,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.GroupService;
 
-
 @Controller
-
 public class GroupController {
     private final GroupService groupService;
     private final GroupMapper groupMapper;
