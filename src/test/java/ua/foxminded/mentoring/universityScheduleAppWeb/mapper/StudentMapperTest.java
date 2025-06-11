@@ -34,10 +34,10 @@ class StudentMapperTest {
                 .group(group)
                 .build();
         StudentDto dto = mapper.toDto(student);
-        assertThat(dto.getId()).isEqualTo(3L);
-        assertThat(dto.getFirstName()).isEqualTo("Taras");
-        assertThat(dto.getLastName()).isEqualTo("Bilhii");
-        assertThat(dto.getGroupName()).isEqualTo("AA-11");
+        assertThat(dto.id()).isEqualTo(3L);
+        assertThat(dto.firstName()).isEqualTo("Taras");
+        assertThat(dto.lastName()).isEqualTo("Bilhii");
+        assertThat(dto.groupName()).isEqualTo("AA-11");
     }
 
     @Test
@@ -48,8 +48,8 @@ class StudentMapperTest {
         List<Student> students = Arrays.asList(s1, s2);
         List<StudentDto> dtos = mapper.toDtoList(students);
         assertThat(dtos).hasSize(2);
-        assertThat(dtos).extracting(StudentDto::getId).containsExactly(1L, 2L);
-        assertThat(dtos).extracting(StudentDto::getGroupName).allMatch(name -> name.equals("BB-22"));
+        assertThat(dtos).extracting(StudentDto::id).containsExactly(1L, 2L);
+        assertThat(dtos).extracting(StudentDto::groupName).allMatch(name -> name.equals("BB-22"));
     }
 
     @Test
@@ -66,7 +66,7 @@ class StudentMapperTest {
         Page<StudentDto> dtoPage = mapper.toDtoPage(page);
         assertThat(dtoPage.getContent()).hasSize(1);
         StudentDto dto = dtoPage.getContent().get(0);
-        assertThat(dto.getId()).isEqualTo(5L);
-        assertThat(dto.getGroupName()).isEqualTo("CC-33");
+        assertThat(dto.id()).isEqualTo(5L);
+        assertThat(dto.groupName()).isEqualTo("CC-33");
     }
 }

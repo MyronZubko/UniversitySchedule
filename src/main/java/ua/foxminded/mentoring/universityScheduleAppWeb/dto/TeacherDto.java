@@ -1,17 +1,5 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+public record TeacherDto(Long id, String firstName, String lastName, String departmentName) {
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
-public class TeacherDto {
-    private Long id;
-    private String firstName;
-    private String lastName;
-    private String departmentName;
 }

@@ -10,14 +10,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
-import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
-import ua.foxminded.mentoring.universityScheduleAppWeb.service.StudentService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.TeacherService;
-import ua.foxminded.mentoring.universityScheduleAppWeb.utils.StudentTestDataFactory;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.TeacherTestDataFactory;
 
 import java.util.List;
@@ -50,12 +45,11 @@ public class TeacherControllerTest {
         teacher = TeacherTestDataFactory.createDefaultTeacher();
         teacher.setId(1L);
 
-        dto = TeacherDto.builder()
-                .id(teacher.getId())
-                .firstName(teacher.getFirstName())
-                .lastName(teacher.getLastName())
-                .departmentName(teacher.getDepartment().getDepartmentName())
-                .build();
+        dto = new TeacherDto(teacher.getId(),
+                teacher.getFirstName(),
+                teacher.getLastName(),
+                teacher.getDepartment().getDepartmentName()
+        );
 
         teachersPage = new PageImpl<>(List.of(teacher));
     }

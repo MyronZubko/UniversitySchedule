@@ -45,12 +45,10 @@ public class RoomControllerTest {
         room = RoomTestDataFactory.createDefaultRoom();
         room.setId(1L);
 
-        dto = RoomDto.builder()
-                .id(room.getId())
-                .roomNumber(room.getRoomNumber())
-                .roomName(room.getRoomName())
-                .roomDescription(room.getRoomDescription())
-                .build();
+        dto = new RoomDto(room.getId(),
+                room.getRoomNumber(),
+                room.getRoomName(),
+                room.getRoomDescription());
 
         roomPage = new PageImpl<>(List.of(room));
     }

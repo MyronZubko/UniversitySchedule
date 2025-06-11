@@ -47,11 +47,11 @@ class CourseControllerTest {
         course = CourseTestDataFactory.createDefaultCourse();
         course.setId(7L);
 
-        dto = CourseDto.builder()
-                .id(7L)
-                .courseName(course.getCourseName())
-                .courseDescription(course.getCourseDescription())
-                .build();
+        dto = new CourseDto(
+                7L,
+                course.getCourseName(),
+                course.getCourseDescription()
+        );
 
         coursePage = new PageImpl<>(List.of(course));
 

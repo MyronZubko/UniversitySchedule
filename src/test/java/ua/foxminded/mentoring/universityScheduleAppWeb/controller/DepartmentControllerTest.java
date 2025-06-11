@@ -48,11 +48,10 @@ public class DepartmentControllerTest {
         department = DepartmentTestDataFactory.createDefaultDepartment();
         department.setId(7L);
 
-        dto = DepartmentDto.builder()
-                .id(7L)
-                .departmentName(department.getDepartmentName())
-                .departmentDescription(department.getDepartmentDescription())
-                .build();
+        dto = new DepartmentDto(
+                7L,
+                department.getDepartmentName(),
+                department.getDepartmentDescription());
 
         departmentsPage = new PageImpl<>(List.of(department));
 

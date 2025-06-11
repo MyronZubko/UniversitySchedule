@@ -45,12 +45,12 @@ public class StudentControllerTest {
         student = StudentTestDataFactory.createDefaultStudent();
         student.setId(1L);
 
-        dto = StudentDto.builder()
-                .id(student.getId())
-                .firstName(student.getFirstName())
-                .lastName(student.getLastName())
-                .groupName(student.getGroup().getGroupName())
-                .build();
+        dto = new StudentDto(
+                student.getId(),
+                student.getFirstName(),
+                student.getLastName(),
+                student.getGroup().getGroupName()
+        );
 
         studentPage = new PageImpl<>(List.of(student));
     }

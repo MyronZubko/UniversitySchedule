@@ -29,10 +29,10 @@ class RoomMapperTest {
         Room room = RoomTestDataFactory.createDefaultRoom();
         room.setId(10L);
         RoomDto dto = mapper.toDto(room);
-        assertThat(dto.getId()).isEqualTo(10L);
-        assertThat(dto.getRoomName()).isEqualTo("Computer Science Room");
-        assertThat(dto.getRoomNumber()).isEqualTo(1234L);
-        assertThat(dto.getRoomDescription()).isEqualTo("Computer Science description");
+        assertThat(dto.id()).isEqualTo(10L);
+        assertThat(dto.roomName()).isEqualTo("Computer Science Room");
+        assertThat(dto.roomNumber()).isEqualTo(1234L);
+        assertThat(dto.roomDescription()).isEqualTo("Computer Science description");
     }
 
     @Test
@@ -44,8 +44,8 @@ class RoomMapperTest {
         List<Room> rooms = Arrays.asList(r1, r2);
         List<RoomDto> dtos = mapper.toDtoList(rooms);
         assertThat(dtos).hasSize(2);
-        assertThat(dtos).extracting(RoomDto::getId).containsExactly(1L, 2L);
-        assertThat(dtos).extracting(RoomDto::getRoomName).allMatch(name -> name.equals("Computer Science Room"));
+        assertThat(dtos).extracting(RoomDto::id).containsExactly(1L, 2L);
+        assertThat(dtos).extracting(RoomDto::roomName).allMatch(name -> name.equals("Computer Science Room"));
     }
 
     @Test
@@ -63,7 +63,7 @@ class RoomMapperTest {
         assertThat(dtoPage).isNotNull();
         assertThat(dtoPage.getContent()).hasSize(1);
         RoomDto dto = dtoPage.getContent().get(0);
-        assertThat(dto.getId()).isEqualTo(5L);
-        assertThat(dto.getRoomName()).isEqualTo("Computer Science Room");
+        assertThat(dto.id()).isEqualTo(5L);
+        assertThat(dto.roomName()).isEqualTo("Computer Science Room");
     }
 }

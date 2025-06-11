@@ -33,10 +33,10 @@ public class GroupMapperTest {
         GroupDto groupDto = mapper.toDto(group);
 
         assertThat(groupDto).isNotNull();
-        assertThat(groupDto.getId()).isEqualTo(40L);
-        assertThat(groupDto.getGroupName()).isEqualTo("ZZ-11");
-        assertThat(groupDto.getAcademicAdvisorId()).isEqualTo(1L);
-        assertThat(groupDto.getDepartmentId()).isEqualTo(2L);
+        assertThat(groupDto.id()).isEqualTo(40L);
+        assertThat(groupDto.groupName()).isEqualTo("ZZ-11");
+        assertThat(groupDto.academicAdvisorId()).isEqualTo(1L);
+        assertThat(groupDto.departmentId()).isEqualTo(2L);
 
     }
 
@@ -53,7 +53,7 @@ public class GroupMapperTest {
         List<GroupDto> dtoList = mapper.toDtoList(groups);
 
         assertThat(dtoList).hasSize(2);
-        assertThat(dtoList).extracting(GroupDto::getId)
+        assertThat(dtoList).extracting(GroupDto::id)
                 .containsExactly(1L, 2L);
 
     }
@@ -75,7 +75,7 @@ public class GroupMapperTest {
         assertThat(dtoPage).isNotNull();
         assertThat(dtoPage.getContent()).hasSize(1);
         GroupDto dto = dtoPage.getContent().get(0);
-        assertThat(dto.getId()).isEqualTo(45L);
+        assertThat(dto.id()).isEqualTo(45L);
 
 
 

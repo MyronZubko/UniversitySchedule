@@ -33,9 +33,9 @@ class CourseMapperTest {
         CourseDto dto = mapper.toDto(course);
 
         assertThat(dto).isNotNull();
-        assertThat(dto.getId()).isEqualTo(123L);
-        assertThat(dto.getCourseName()).isEqualTo("Test Course");
-        assertThat(dto.getCourseDescription()).isEqualTo("Default course description");
+        assertThat(dto.id()).isEqualTo(123L);
+        assertThat(dto.courseName()).isEqualTo("Test Course");
+        assertThat(dto.courseDescription()).isEqualTo("Default course description");
     }
 
     @Test
@@ -50,9 +50,9 @@ class CourseMapperTest {
         List<CourseDto> dtos = mapper.toDtoList(courses);
 
         assertThat(dtos).hasSize(2);
-        assertThat(dtos).extracting(CourseDto::getId)
+        assertThat(dtos).extracting(CourseDto::id)
                 .containsExactly(1L, 2L);
-        assertThat(dtos).extracting(CourseDto::getCourseName)
+        assertThat(dtos).extracting(CourseDto::courseName)
                 .allMatch(name -> name.equals("Test Course"));
     }
 
@@ -74,7 +74,7 @@ class CourseMapperTest {
         assertThat(dtoPage).isNotNull();
         assertThat(dtoPage.getContent()).hasSize(1);
         CourseDto dto = dtoPage.getContent().get(0);
-        assertThat(dto.getId()).isEqualTo(5L);
-        assertThat(dto.getCourseName()).isEqualTo("Test Course");
+        assertThat(dto.id()).isEqualTo(5L);
+        assertThat(dto.courseDescription()).isEqualTo("Default course description");
     }
 }

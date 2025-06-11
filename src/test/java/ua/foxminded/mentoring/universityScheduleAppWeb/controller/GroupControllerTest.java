@@ -48,12 +48,10 @@ public class GroupControllerTest {
         group = GroupTestDataFactory.createDefaultGroup();
         group.setId(7L);
 
-        dto = GroupDto.builder()
-                .id(7L)
-                .groupName(group.getGroupName())
-                .academicAdvisorId(group.getAcademicAdvisor().getId())
-                .departmentId(group.getDepartment().getId())
-                .build();
+        dto = new GroupDto(7L,
+                group.getGroupName(),
+                group.getAcademicAdvisor().getId(),
+                group.getDepartment().getId());
 
         groupPage = new PageImpl<>(List.of(group));
     }

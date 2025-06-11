@@ -38,10 +38,10 @@ class TeacherMapperTest {
                 .department(dept)
                 .build();
         TeacherDto dto = mapper.toDto(teacher);
-        assertThat(dto.getId()).isEqualTo(7L);
-        assertThat(dto.getFirstName()).isEqualTo("Jane");
-        assertThat(dto.getLastName()).isEqualTo("Smith");
-        assertThat(dto.getDepartmentName()).isEqualTo("Physics");
+        assertThat(dto.id()).isEqualTo(7L);
+        assertThat(dto.firstName()).isEqualTo("Jane");
+        assertThat(dto.lastName()).isEqualTo("Smith");
+        assertThat(dto.departmentName()).isEqualTo("Physics");
     }
 
     @Test
@@ -66,8 +66,8 @@ class TeacherMapperTest {
         List<Teacher> teachers = Arrays.asList(t1, t2);
         List<TeacherDto> dtos = mapper.toDtoList(teachers);
         assertThat(dtos).hasSize(2);
-        assertThat(dtos).extracting(TeacherDto::getId).containsExactly(1L, 2L);
-        assertThat(dtos).extracting(TeacherDto::getDepartmentName)
+        assertThat(dtos).extracting(TeacherDto::id).containsExactly(1L, 2L);
+        assertThat(dtos).extracting(TeacherDto::departmentName)
                 .allMatch(name -> name.equals("Math"));
     }
 
@@ -94,7 +94,7 @@ class TeacherMapperTest {
         Page<TeacherDto> dtoPage = mapper.toDtoPage(page);
         assertThat(dtoPage.getContent()).hasSize(1);
         TeacherDto dto = dtoPage.getContent().get(0);
-        assertThat(dto.getId()).isEqualTo(5L);
-        assertThat(dto.getDepartmentName()).isEqualTo("Chemistry");
+        assertThat(dto.id()).isEqualTo(5L);
+        assertThat(dto.departmentName()).isEqualTo("Chemistry");
     }
 }

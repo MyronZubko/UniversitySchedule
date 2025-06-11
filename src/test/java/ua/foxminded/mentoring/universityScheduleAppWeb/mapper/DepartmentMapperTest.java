@@ -33,10 +33,10 @@ class DepartmentMapperTest {
         DepartmentDto dto = mapper.toDto(dept);
 
         assertThat(dto).isNotNull();
-        assertThat(dto.getId()).isEqualTo(42L);
-        assertThat(dto.getDepartmentName())
+        assertThat(dto.id()).isEqualTo(42L);
+        assertThat(dto.departmentName())
                 .isEqualTo("Computer Science");
-        assertThat(dto.getDepartmentDescription())
+        assertThat(dto.departmentDescription())
                 .isEqualTo("Computer Science department description");
     }
 
@@ -52,10 +52,10 @@ class DepartmentMapperTest {
         List<DepartmentDto> dtos = mapper.toDtoList(list);
 
         assertThat(dtos).hasSize(2);
-        assertThat(dtos).extracting(DepartmentDto::getId)
+        assertThat(dtos).extracting(DepartmentDto::id)
                 .containsExactly(1L, 2L);
         assertThat(dtos).allSatisfy(dto -> {
-            assertThat(dto.getDepartmentName())
+            assertThat(dto.departmentName())
                     .isEqualTo("Computer Science");
         });
     }
@@ -78,8 +78,8 @@ class DepartmentMapperTest {
         assertThat(dtoPage).isNotNull();
         assertThat(dtoPage.getContent()).hasSize(1);
         DepartmentDto dto = dtoPage.getContent().get(0);
-        assertThat(dto.getId()).isEqualTo(99L);
-        assertThat(dto.getDepartmentName())
+        assertThat(dto.id()).isEqualTo(99L);
+        assertThat(dto.departmentName())
                 .isEqualTo("Computer Science");
     }
 }
