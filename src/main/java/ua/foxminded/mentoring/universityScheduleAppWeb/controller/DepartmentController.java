@@ -1,6 +1,5 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -17,7 +16,8 @@ public class DepartmentController {
     private final DepartmentService departmentService;
     private final DepartmentMapper departmentMapper;
 
-    public DepartmentController(DepartmentService departmentService, DepartmentMapper departmentMapper) {
+    public DepartmentController(DepartmentService departmentService,
+                                DepartmentMapper departmentMapper) {
         this.departmentService = departmentService;
         this.departmentMapper = departmentMapper;
     }

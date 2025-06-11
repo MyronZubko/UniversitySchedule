@@ -31,6 +31,7 @@ public class RoomController {
 
         model.addAttribute("rooms", page.getContent());
         model.addAttribute("page", page);
+
         return "rooms";
     }
 

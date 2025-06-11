@@ -18,7 +18,6 @@ public class GroupController {
     public GroupController(GroupService groupService, GroupMapper groupMapper) {
         this.groupService = groupService;
         this.groupMapper = groupMapper;
-
     }
 
     @GetMapping("/groups")

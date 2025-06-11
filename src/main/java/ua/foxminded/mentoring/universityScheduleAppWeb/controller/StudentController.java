@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StudentService;
+
 @Controller
 public class StudentController {
     private final StudentService studentService;
@@ -22,9 +23,9 @@ public class StudentController {
     @GetMapping("/students")
     public String listStudents(
             @PageableDefault(size = 10, sort = "lastName") Pageable pageable,
-            Model model){
+            Model model) {
 
-        Page<StudentDto> page  = studentService.findAllStudent(pageable)
+        Page<StudentDto> page = studentService.findAllStudent(pageable)
                 .map(studentMapper::toDto);
 
         model.addAttribute("students", page.getContent());
