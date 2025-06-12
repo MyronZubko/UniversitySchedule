@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -14,6 +16,20 @@
 <body class="index">
 
     <div th:replace="~{fragments/header :: siteHeader('University schedule')}"></div>
+
+    <div class="login-logout">
+        <a
+          sec:authorize="isAnonymous()"
+          th:href="@{/login.html}"
+          class="btn-login">
+            Login
+        </a>
+
+        <a sec:authorize="isAuthenticated()"
+            th:href="@{/perform_logout}"
+            class="btn-logout"
+            >Logout</a>
+    </div>
 
     <nav class="sidebar">
         <ul class="nav flex-column">
