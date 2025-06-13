@@ -2,17 +2,8 @@
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Home</title>
+<div th:replace="fragments/head :: head('Home')"></div>
 
-    <link th:href="@{/webjars/bootstrap/5.3.0/css/bootstrap.min.css}" rel="stylesheet"/>
-    <link th:href="@{/webjars/font-awesome/6.2.0/css/all.min.css}" rel="stylesheet"/>
-
-    <link rel="stylesheet" th:href="@{/css/styles.css}" />
-
-</head>
 <body class="index">
 
     <div th:replace="~{fragments/header :: siteHeader('University schedule')}"></div>
@@ -20,7 +11,7 @@
     <div class="login-logout">
         <a
           sec:authorize="isAnonymous()"
-          th:href="@{/login.html}"
+          th:href="@{/login}"
           class="btn-login">
             Login
         </a>

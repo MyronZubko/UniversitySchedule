@@ -94,3 +94,50 @@ table {
     background: rgba(100,100,100,0.9);
     color: #fff;
 }
+
+.login-form{
+    max-width: 400px;
+    margin: 150px auto;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px:
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.login_form form {
+   display: flax;
+   flax-direction: colum;
+}
+
+.login-form form > div {
+    margin-bottom: 15px;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"]{
+    width: 100%;
+    padding: 10 px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius 4px;
+}
+
+.login-form button {
+    padding: 10 px;
+    font-size: 1rem;
+    background-color: rgba(128,128,128,0.8);
+    color: white;
+    border: none:
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.login-form button:hover{
+    background: rgba(100,100,100,0.9);
+}
+
+.login-form .error {
+  color: #b00020;
+  font-size: 0.9rem;
+  text-align: center;
+}
