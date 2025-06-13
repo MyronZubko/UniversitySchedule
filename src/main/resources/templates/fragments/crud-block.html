@@ -1,0 +1,45 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+     th:fragment="crud-block"
+     class="crud-block">
+
+    <div class="crud-action " sec:authorize="hasRole('ADMIN')">
+        <button type="button" class="btn-crud">Create ▾</button>
+        <ul class="crud-menu">
+            <li><a th:href="@{/admin/student/create}">Student</a></li>
+            <li><a th:href="@{/admin/teacher/create}">Teacher</a></li>
+            <li><a th:href="@{/admin/course/create}">Course</a></li>
+            <li><a th:href="@{/admin/group/create}">Group</a> </li>
+            <li><a th:href="@{/admin/department/create}">Department</a></li>
+            <li><a th:href="@{/admin/room/create}">Room</a> </li>
+            <li><a th:href="@{/admin/schedule}">Schedule</a></li>
+        </ul>
+    </div>
+
+    <div class="crud-action">
+        <button type="button" class="btn-crud">Update ▾</button>
+        <ul class="crud-menu">
+            <li><a th:href="@{/admin/student/update}">Student</a></li>
+            <li><a th:href="@{/admin/teacher/update}">Teacher</a></li>
+            <li><a th:href="@{/admin/course/update}">Course</a></li>
+            <li><a th:href="@{/admin/group/update}">Group</a></li>
+            <li><a th:href="@{/admin/department/update}">Department</a></li>
+            <li><a th:href="@{/admin/room/update}">Room</a></li>
+            <li><a th:href="@{/admin/schedule/update}">Schedule</a></li>
+        </ul>
+    </div>
+
+    <div class="crud-action">
+        <button type="button" class="btn-crud">Delete ▾</button>
+        <ul class="crud-menu">
+            <li><a th:href="@{/admin/student/delete}">Student</a></li>
+            <li><a th:href="@{/admin/teacher/delete}">Teacher</a></li>
+            <li><a th:href="@{/admin/course/delete}">Course</a></li>
+            <li><a th:href="@{/admin/group/delete}">Group</a></li>
+            <li><a th:href="@{/admin/department/delete}">Department</a></li>
+            <li><a th:href="@{/admin/room/delete}">Room</a></li>
+            <li><a th:href="@{/admin/schedule/delete}">Schedule</a></li>
+        </ul>
+    </div>
+
+</div>

@@ -11,18 +11,7 @@
 
     <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
-    <nav class="sidebar">
-        <ul class="nav flex-column">
-            <li class="nav-item"><a class="nav-header"> List of:</a></li>
-            <li class="nav-item"><a class="nav-link" th:href="@{/groups}">Groups</a></li>
-            <li class="nav-item"><a class="nav-link" th:href="@{/students}">Students</a></li>
-            <li class="nav-item"><a class="nav-link" th:href="@{/teachers}">Teachers</a></li>
-            <li class="nav-item"><a class="nav-link" th:href="@{/departments}">Departments</a></li>
-            <li class="nav-item"><a class="nav-link" th:href="@{/courses}">Courses</a></li>
-            <li class="nav-item"><a class="nav-link" th:href="@{/rooms}">Rooms</a></li>
-
-        </ul>
-    </nav>
 </body>
 </html>
