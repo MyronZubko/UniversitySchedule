@@ -1,6 +1,5 @@
 body  {
   background-image: url('https://ipacs.knu.ua/pages/dop/328/img/d7d486c9-84d6-4ae4-ac19-0cd46ab99f87.jpg');
-
 }
 
 html, body {
@@ -88,7 +87,7 @@ table {
 
 .login-logout{
     position: fixed;
-    top: 50px;
+    top: 150px;
     right: 30px;
     width: 100px;
     background: rgba(128,128,128,0.8);
@@ -99,6 +98,64 @@ table {
 }
 
 .login-logout:hover{
+    background: rgba(100,100,100,0.9);
+    color: #fff;
+}
+
+.index-page-btn{
+    position: fixed;
+    top: 200px;
+    right: 30px;
+    width: 100px;
+    background: rgba(128,128,128,0.8);
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.index-btn{
+    display: inline-block;
+    width: 100%;
+    background: none;
+    border: none;
+    outline: none;
+    padding; 0;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+}
+.index-page-btn:hover{
+    background: rgba(100,100,100,0.9);
+    color: #fff;
+}
+.my-page-btn{
+    position: fixed;
+    top: 200px;
+    right: 30px;
+    width: 100px;
+    background: rgba(128,128,128,0.8);
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.btn-home{
+    display: inline-block;
+    width: 100%;
+    background: none;
+    border: none;
+    outline: none;
+    padding; 0;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+}
+
+.my-page-btn:hover{
     background: rgba(100,100,100,0.9);
     color: #fff;
 }
@@ -149,3 +206,5 @@ table {
   font-size: 0.9rem;
   text-align: center;
 }
+
+

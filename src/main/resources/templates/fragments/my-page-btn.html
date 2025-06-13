@@ -1,0 +1,14 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+     th:fragment="my-page-btn"
+     class="my-page-btn">
+    <a sec:authorize="hasRole('ADMIN')"
+       th:href="@{/admin/dashboard}"
+       class="btn-home">My Page
+    </a>
+    <a sec:authorize="hasRole('STUDENT')"
+       th:href="@{/student/home}"
+       class="btn-home">My Page
+    </a>
+
+</div>

@@ -42,7 +42,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/index.html", "/login", "/perform_login",
+                        .requestMatchers("/","/index", "/index.html", "/login", "/perform_login",
                                 "/webjars/**", "/css/**"
                                 ).permitAll()
                         .anyRequest().authenticated()
@@ -51,7 +51,6 @@ public class SecurityConfig {
                         .loginPage("/login")
                         .loginProcessingUrl("/perform_login")
                         .successHandler(authenticationSuccessHandler())
-                        .failureUrl("/login?error=true")
                         .failureHandler(authenticationFailureHandler())
                 )
 
@@ -96,7 +95,7 @@ public class SecurityConfig {
 
     @Bean
     public AuthenticationFailureHandler authenticationFailureHandler() {
-        return new SimpleUrlAuthenticationFailureHandler("/login.html?error=true");
+        return new SimpleUrlAuthenticationFailureHandler("/login?error=true");
     }
 
 

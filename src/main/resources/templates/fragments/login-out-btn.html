@@ -6,7 +6,6 @@
         <a      sec:authorize="isAnonymous()"
                 th:href="@{/login}"
                 class="btn-login">Login</a>
-
         <form sec:authorize="isAuthenticated()"
            th:action="@{/perform_logout}"
            method="post"

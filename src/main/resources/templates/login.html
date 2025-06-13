@@ -6,6 +6,8 @@
 <body class="login-page">
     <div th:replace="fragments/header :: siteHeader('Login')"></div>
 
+    <div th:replace="fragments/index-page-btn :: index-page-btn"></div>
+
     <div class="login-form">
         <form th:action="@{/perform_login}" method="post">
             <div>
