@@ -8,19 +8,7 @@
 
     <div th:replace="~{fragments/header :: siteHeader('University schedule')}"></div>
 
-    <div class="login-logout">
-        <a
-          sec:authorize="isAnonymous()"
-          th:href="@{/login}"
-          class="btn-login">
-            Login
-        </a>
-
-        <a sec:authorize="isAuthenticated()"
-            th:href="@{/perform_logout}"
-            class="btn-logout"
-            >Logout</a>
-    </div>
+    <div th:replace="~{fragments/login-out-btn :: login-out-btn}"></div>
 
     <nav class="sidebar">
         <ul class="nav flex-column">

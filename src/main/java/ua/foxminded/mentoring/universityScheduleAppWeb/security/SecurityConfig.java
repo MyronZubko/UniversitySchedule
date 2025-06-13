@@ -20,7 +20,7 @@ import org.springframework.security.web.authentication.AuthenticationFailureHand
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationFailureHandler;
 import org.springframework.security.web.authentication.logout.LogoutSuccessHandler;
-import org.springframework.security.web.authentication.logout.SimpleUrlLogoutSuccessHandler;
+
 
 import java.io.IOException;
 import java.util.Collection;
@@ -88,7 +88,10 @@ public class SecurityConfig {
 
     @Bean
     public LogoutSuccessHandler logoutSuccessHandler() {
-        return new SimpleUrlLogoutSuccessHandler();
+        return (HttpServletRequest request, HttpServletResponse response, Authentication authentication) -> {
+            String context = request.getContextPath();
+            response.sendRedirect(context + "/index");
+        };
     }
 
     @Bean

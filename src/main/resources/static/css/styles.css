@@ -74,7 +74,15 @@ table {
   }
 
 .btn-login, .btn-logout {
-  color: white;
+  display: inline-block;
+  width: 100%;
+  background: none;
+  border: none;
+  outline: none;
+  padding; 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
   text-decoration: none;
 }
 
