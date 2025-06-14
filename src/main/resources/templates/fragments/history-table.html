@@ -1,0 +1,36 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     th:fragment="history-table"
+     class="history-table">
+
+        <table>
+            <thead>
+            <tr>
+                <th>Time</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Entity</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="log : ${logsPage.content}">
+                <td th:text="${#dates.format(log.timestamp, 'dd.MM.yyyy HH:mm')}"></td>
+                <td th:text="${log.userName}"></td>
+                <td th:text="${log.userAction}"></td>
+                <td th:text="${log.entityName}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+
+    <div class="pagination">
+        <span th:text="'Page ' + ${logsPage.number + 1} + ' of ' + ${logsPage.totalPages}"></span>
+        <div>
+            <a th:if="${logsPage.hasPrevious()}"
+               th:href="@{/admin/history(page=${logsPage.number - 1}, size=${logsPage.size})}">‹ Prev</a>
+            <a th:if="${logsPage.hasNext()}"
+               th:href="@{/admin/history(page=${logsPage.number + 1}, size=${logsPage.size})}">Next ›</a>
+        </div>
+    </div>
+
+
+</div>

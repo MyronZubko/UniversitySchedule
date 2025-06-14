@@ -1,6 +1,5 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.security;
 
-import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
@@ -8,7 +7,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -20,10 +18,6 @@ import org.springframework.security.web.authentication.AuthenticationFailureHand
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationFailureHandler;
 import org.springframework.security.web.authentication.logout.LogoutSuccessHandler;
-
-
-import java.io.IOException;
-import java.util.Collection;
 
 @Configuration
 @EnableWebSecurity
@@ -64,26 +58,25 @@ public class SecurityConfig {
 
     @Bean
     public AuthenticationSuccessHandler authenticationSuccessHandler() {
-        return new AuthenticationSuccessHandler() {
-            @Override
-            public void onAuthenticationSuccess(HttpServletRequest request,
-                                                HttpServletResponse response,
-                                                Authentication authentication)
-                    throws IOException, ServletException {
-                String redirectURL = request.getContextPath();
-                Collection<? extends GrantedAuthority> authorities = authentication.getAuthorities();
-                if (authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))){
-                    redirectURL += "admin/dashboard";
-                } else if  (authorities.stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))){
-                    redirectURL += "/studentHome";
+        return (request, response, authentication) -> {
+            String redirectURL = request.getContextPath();
+            boolean isAdmin   = authentication.getAuthorities().stream()
+                    .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+            boolean isStudent = authentication.getAuthorities().stream()
+                    .anyMatch(a -> a.getAuthority().equals("ROLE_STUDENT"));
 
-                } else {
-                    redirectURL += "/";
-                }
-                new DefaultRedirectStrategy().sendRedirect(request, response, redirectURL);
+            if (isAdmin) {
+                redirectURL += "/admin/dashboard";
+            } else if (isStudent) {
+                redirectURL += "/student/home";
+            } else {
+                redirectURL += "/";
             }
+
+            new DefaultRedirectStrategy().sendRedirect(request, response, redirectURL);
         };
     }
+
 
     @Bean
     public LogoutSuccessHandler logoutSuccessHandler() {

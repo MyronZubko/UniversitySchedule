@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS roles (
 );
 
 CREATE TABLE IF NOT EXISTS users (
-    id BIGINT PRIMARY KEY,
+    id BIGINT PRIMARY KEY DEFAULT nextval('user_sequence'),
     user_name VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     role VARCHAR(255)
@@ -60,6 +60,15 @@ CREATE TABLE IF NOT EXISTS courses (
     department_id BIGINT,
     CONSTRAINT fk_course_department FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE SET NULL
 );
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+    id BIGINT PRIMARY KEY DEFAULT nextval('audit_log_sequence'),
+    time_stamp TIMESTAMP NOT NULL,
+    user_name VARCHAR (255) NOT NULL,
+    user_action VARCHAR(255) NOT NULL,
+    entity_name VARCHAR(255) NOT NULL
+);
+
 
 CREATE TABLE IF NOT EXISTS students_courses (
     student_id BIGINT NOT NULL,

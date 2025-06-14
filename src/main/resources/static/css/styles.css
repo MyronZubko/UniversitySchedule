@@ -277,3 +277,70 @@ table {
 }
 
 
+.history-table {
+
+  margin: 15rem auto 0;
+  max-width: 60%;
+  overflow-x: auto;
+  font-family: Arial, sans-serif;
+}
+
+
+.history-table table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+
+.history-table th {
+  background-color: #f0f0f0;
+  color: #333;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid #ddd;
+}
+
+
+.history-table td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid #eee;
+  color: #555;
+}
+
+
+.history-table tbody tr:hover {
+  background-color: rgba(128,128,128,0.1);
+}
+
+
+.history-table .pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+
+.history-table .pagination a {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  background: rgba(128,128,128,0.8);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+
+.history-table .pagination a:hover {
+  background: rgba(100,100,100,0.9);
+}
+
+
+.history-table .pagination span {
+  font-weight: 500;
+}
+
