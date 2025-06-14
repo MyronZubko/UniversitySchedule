@@ -9,7 +9,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import java.util.List;
 
 @Mapper(componentModel = "spring")
-public interface StudentMapper {
+public interface  StudentMapper {
     @Mapping(source = "group.groupName", target = "groupName")
     StudentDto toDto(Student student);
 

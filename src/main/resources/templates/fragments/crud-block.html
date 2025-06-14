@@ -6,7 +6,7 @@
     <div class="crud-action " sec:authorize="hasRole('ADMIN')">
         <button type="button" class="btn-crud">Create ▾</button>
         <ul class="crud-menu">
-            <li><a th:href="@{/admin/student/create}">Student</a></li>
+            <li><a th:href="@{/admin/student/create-student}">Student</a></li>
             <li><a th:href="@{/admin/teacher/create}">Teacher</a></li>
             <li><a th:href="@{/admin/course/create}">Course</a></li>
             <li><a th:href="@{/admin/group/create}">Group</a> </li>

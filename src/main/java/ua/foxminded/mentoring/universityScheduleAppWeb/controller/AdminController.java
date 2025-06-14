@@ -30,6 +30,12 @@ public class AdminController {
         return "admin/dashboard";
     }
 
+    @GetMapping({"/admin/student/create-student"})
+    public String create() {
+        return "admin/student/create-student";
+    }
+
+
 
 
 
