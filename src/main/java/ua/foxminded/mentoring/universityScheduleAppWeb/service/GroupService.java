@@ -12,6 +12,8 @@ import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.GroupRepository;
 
+import java.util.List;
+
 
 @Service
 @Transactional(readOnly = true)
@@ -29,6 +31,10 @@ public class GroupService {
     public Page<Group> getAllGroups(Pageable pageable) {
         return groupRepository.findAll(pageable);
 
+    }
+
+    public List<Group> findAllGroups(){
+        return groupRepository.findAll();
     }
 
     public Group findGroupById(Long groupId) {

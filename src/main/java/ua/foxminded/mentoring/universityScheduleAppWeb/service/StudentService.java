@@ -10,8 +10,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentCreationDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
+import ua.foxminded.mentoring.universityScheduleAppWeb.repository.GroupRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 
 import java.util.List;
@@ -24,12 +28,17 @@ public class StudentService {
     private final StudentRepository studentRepository;
     private final RoleService roleService;
     private final PasswordEncoder passwordEncoder;
+    private final StudentMapper studentMapper;
+    private final GroupService groupService;
 
     public StudentService(StudentRepository studentRepository,
-                          RoleService roleService, PasswordEncoder passwordEncoder) {
+                          RoleService roleService, PasswordEncoder passwordEncoder,
+                          StudentMapper studentMapper, GroupService groupService) {
         this.studentRepository = studentRepository;
         this.roleService = roleService;
         this.passwordEncoder = passwordEncoder;
+        this.studentMapper = studentMapper;
+        this.groupService = groupService;
     }
 
     private final Logger logger = LoggerFactory.getLogger(StudentService.class);
@@ -105,6 +114,25 @@ public class StudentService {
             logger.error("Failed to delete student with ID '{}': {} ", id, ex.getMessage());
             throw ex;
         }
+    }
+
+    public void registerStudent(StudentCreationDto dto){
+
+        Group group = groupService.findGroupById(dto.groupId());
+
+        String encodedPassword = passwordEncoder.encode(dto.password());
+
+        StudentCreationDto secureDto = new StudentCreationDto(
+                dto.firstName(),
+                dto.lastName(),
+                dto.groupId(),
+                dto.username(),
+                encodedPassword
+        );
+
+        Student student = studentMapper.toEntity(secureDto,group);
+
+        studentRepository.save(student);
     }
 
 }

@@ -7,5 +7,29 @@
 <div th:replace="fragments/header :: siteHeader('Create Student')"></div>
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 
+<h1>Create New Student</h1>
+<form th:action="@{/admin/student/create-student}" th:object="${studentDto}" method="post">
+    <label>First Name:</label>
+    <input type="text" th:field="*{firstName}" required /><br/>
+
+    <label>Last Name:</label>
+    <input type="text" th:field="*{lastName}" required /><br/>
+
+    <label>Username:</label>
+    <input type="text" th:field="*{username}" required /><br/>
+
+    <label>Password:</label>
+    <input type="password" th:field="*{password}" required /><br/>
+
+    <label>Group:</label>
+    <select th:field="*{groupId}">
+        <option th:each="group : ${groups}"
+                th:value="${group.id}"
+                th:text="${group.groupName}">
+        </option>
+    </select><br/>
+
+    <button type="submit">Create</button>
+</form>
 </body>
 </html>
