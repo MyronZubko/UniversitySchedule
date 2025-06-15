@@ -170,10 +170,6 @@ table {
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-.login_form form {
-   display: flax;
-   flax-direction: colum;
-}
 
 .login-form form > div {
     margin-bottom: 15px;
@@ -182,7 +178,6 @@ table {
 .login-form input[type="text"],
 .login-form input[type="password"]{
     width: 100%;
-    padding: 10 px;
     font-size: 1rem;
     border: 1px solid #ccc;
     border-radius 4px;
@@ -344,3 +339,46 @@ table {
   font-weight: 500;
 }
 
+
+
+.create-student {
+    max-width: 400px;
+    margin: 150px auto;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px:
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+
+.create-student input[type="text"],
+.create-student input[type="password"]{
+    width: 100%;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius 4px;
+
+}
+
+.create-student button {
+    padding: 10 px;
+    margin-top: 30px;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    translateX
+    font-size: 1rem;
+    background-color: rgba(128,128,128,0.8);
+    color: white;
+    border: none:
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.create-student button:hover{
+    background: rgba(100,100,100,0.9);
+}
+
+.list-groups{
+    margin-top: 20px;
+
+}

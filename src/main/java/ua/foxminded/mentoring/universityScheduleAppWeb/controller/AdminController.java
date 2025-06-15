@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.AuditDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentCreationDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.AuditLogService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.GroupService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StudentService;
@@ -46,11 +47,12 @@ public class AdminController {
         return "admin/student/create-student";
     }
 
-   /* @PostMapping("/admin/student/create-student")
+    @PostMapping("/admin/student/create-student")
     public String createStudent(@ModelAttribute("studentDto") StudentCreationDto dto) {
-        studentService.registerStudent(dto);
+        Student student = studentService.registerStudent(dto);
+        studentService.createStudent(student);
         return "redirect:/admin/dashboard";
-    }*/
+    }
 
 
 

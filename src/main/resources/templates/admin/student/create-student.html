@@ -2,12 +2,12 @@
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       lang="en">
-<div th:replace="fragments/head :: head('Home')"></div>
+<div th:replace="fragments/head :: head('Create New Student')"></div>
 <body>
-<div th:replace="fragments/header :: siteHeader('Create Student')"></div>
+<div th:replace="fragments/header :: siteHeader('Create New Student')"></div>
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 
-<h1>Create New Student</h1>
+<div class="create-student">
 <form th:action="@{/admin/student/create-student}" th:object="${studentDto}" method="post">
     <label>First Name:</label>
     <input type="text" th:field="*{firstName}" required /><br/>
@@ -16,12 +16,12 @@
     <input type="text" th:field="*{lastName}" required /><br/>
 
     <label>Username:</label>
-    <input type="text" th:field="*{username}" required /><br/>
+    <input type="text" th:field="*{userName}" required /><br/>
 
     <label>Password:</label>
     <input type="password" th:field="*{password}" required /><br/>
 
-    <label>Group:</label>
+    <label class="list-groups">Group:</label>
     <select th:field="*{groupId}">
         <option th:each="group : ${groups}"
                 th:value="${group.id}"
@@ -31,5 +31,6 @@
 
     <button type="submit">Create</button>
 </form>
+</div>
 </body>
 </html>

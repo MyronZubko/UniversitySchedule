@@ -4,7 +4,7 @@ public record StudentCreationDto(
         String firstName,
         String lastName,
         Long groupId,
-        String username,
+        String userName,
         String password
 ) {
 

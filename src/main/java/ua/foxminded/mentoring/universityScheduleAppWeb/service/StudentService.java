@@ -80,8 +80,8 @@ public class StudentService {
         Role studentRole = roleService.getByName("STUDENT");
         student.setRoles(Set.of(studentRole));
 
-        student.setPassword(passwordEncoder.encode(student.getPassword()));
         try {
+            logger.debug("ID перед save = {}", student.getId());
             Student savedStudent = studentRepository.save(student);
             logger.info("Student [{}] successfully created.", student.getUserName());
             return savedStudent;
@@ -116,7 +116,7 @@ public class StudentService {
         }
     }
 
-    public void registerStudent(StudentCreationDto dto){
+    public Student registerStudent(StudentCreationDto dto){
 
         Group group = groupService.findGroupById(dto.groupId());
 
@@ -126,13 +126,13 @@ public class StudentService {
                 dto.firstName(),
                 dto.lastName(),
                 dto.groupId(),
-                dto.username(),
+                dto.userName(),
                 encodedPassword
         );
 
         Student student = studentMapper.toEntity(secureDto,group);
 
-        studentRepository.save(student);
+        return student;
     }
 
 }
