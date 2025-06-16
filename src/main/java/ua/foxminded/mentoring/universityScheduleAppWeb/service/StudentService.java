@@ -84,7 +84,6 @@ public class StudentService {
         student.setRoles(Set.of(studentRole));
 
         try {
-            logger.debug("ID перед save = {}", student.getId());
             Student savedStudent = studentRepository.save(student);
             logger.info("Student [{}] successfully created.", student.getUserName());
             auditLogService.log("CREATE", "Student");

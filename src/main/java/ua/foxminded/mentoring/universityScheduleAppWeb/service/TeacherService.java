@@ -10,8 +10,13 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherCreationDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.TeacherRepository;
 
 import java.util.List;
@@ -24,11 +29,22 @@ public class TeacherService {
     private final TeacherRepository teacherRepository;
     private final RoleService roleService;
     private final PasswordEncoder passwordEncoder;
+    private final DepartmentService departmentService;
+    private final TeacherMapper teacherMapper;
+    private final AuditLogService auditLogService;
 
-    public TeacherService(TeacherRepository teacherRepository, RoleService roleService, PasswordEncoder passwordEncoder) {
+    public TeacherService(TeacherRepository teacherRepository,
+                          RoleService roleService,
+                          PasswordEncoder passwordEncoder,
+                          DepartmentService departmentService,
+                          TeacherMapper teacherMapper,
+                          AuditLogService auditLogService) {
         this.teacherRepository = teacherRepository;
         this.roleService = roleService;
         this.passwordEncoder = passwordEncoder;
+        this.departmentService = departmentService;
+        this.teacherMapper = teacherMapper;
+        this.auditLogService = auditLogService;
     }
 
     private final Logger logger = LoggerFactory.getLogger(TeacherService.class);
@@ -96,8 +112,8 @@ public class TeacherService {
         try {
             Teacher savedTeacher = teacherRepository.save(teacher);
             logger.info("Teacher with username {} successfully create.", savedTeacher.getUserName());
+            auditLogService.log("CREATE", "Teacher");
             return savedTeacher;
-
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create Teacher '{}': {}", teacher.getUserName(), ex.getMessage());
             throw ex;
@@ -117,6 +133,24 @@ public class TeacherService {
 
         return existing;
 
+    }
+
+    public Teacher registerTeacher(TeacherCreationDto dto){
+
+        Department department = departmentService.findById(dto.departmentId());
+
+        String encodedPassword = passwordEncoder.encode(dto.password());
+
+        TeacherCreationDto secureDto = new TeacherCreationDto(
+                dto.firstName(),
+                dto.lastName(),
+                dto.departmentId(),
+                dto.userName(),
+                encodedPassword
+        );
+
+        Teacher teacher = teacherMapper.toEntity(secureDto, department);
+        return teacher;
     }
 
 

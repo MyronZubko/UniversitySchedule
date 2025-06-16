@@ -12,6 +12,8 @@ import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.DepartmentRepository;
 
+import java.util.List;
+
 @Service
 @Transactional(readOnly = true)
 public class DepartmentService {
@@ -38,6 +40,9 @@ public class DepartmentService {
         return departmentRepository.findAll(pageable);
     }
 
+    public List<Department> findAllDepartmentAsList(){
+        return departmentRepository.findAll();
+    }
     public boolean existsById(Long id) {
         return departmentRepository.existsById(id);
 

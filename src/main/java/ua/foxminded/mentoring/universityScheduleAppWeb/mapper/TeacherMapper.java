@@ -3,7 +3,9 @@ package ua.foxminded.mentoring.universityScheduleAppWeb.mapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.springframework.data.domain.Page;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherCreationDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 
 import java.util.List;
@@ -20,4 +22,7 @@ public interface TeacherMapper {
         return page.map(this::toDto);
 
     }
+    @Mapping(source = "department", target = "department")
+    @Mapping(target = "id", ignore = true)
+    Teacher toEntity(TeacherCreationDto dto, Department department);
 }
