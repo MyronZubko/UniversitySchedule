@@ -10,12 +10,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherCreationDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
-import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.TeacherRepository;
 
@@ -135,13 +133,13 @@ public class TeacherService {
 
     }
 
-    public Teacher registerTeacher(TeacherCreationDto dto){
+    public Teacher registerTeacher(TeacherFormDto dto){
 
         Department department = departmentService.findById(dto.departmentId());
 
         String encodedPassword = passwordEncoder.encode(dto.password());
 
-        TeacherCreationDto secureDto = new TeacherCreationDto(
+        TeacherFormDto secureDto = new TeacherFormDto(
                 dto.firstName(),
                 dto.lastName(),
                 dto.departmentId(),

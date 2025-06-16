@@ -1,8 +1,10 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.mapper;
 
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.springframework.data.domain.Page;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 
 import java.util.List;
@@ -18,5 +20,6 @@ public interface DepartmentMapper {
         return page.map(this::toDto);
 
     }
-
+    @Mapping(source = "department", target = "department")
+    Department toEntity(DepartmentFormDto dto);
 }

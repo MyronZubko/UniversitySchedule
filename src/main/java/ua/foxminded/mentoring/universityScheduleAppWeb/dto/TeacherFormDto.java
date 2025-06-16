@@ -1,6 +1,6 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
-public record TeacherCreationDto(
+public record TeacherFormDto(
         String firstName,
         String lastName,
         Long departmentId,

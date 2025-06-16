@@ -4,7 +4,10 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.springframework.data.domain.Page;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 
 import java.util.List;
 
@@ -19,4 +22,7 @@ public interface GroupMapper {
     default Page<GroupDto> toDtoPage(Page<Group> page) {
         return page.map(this::toDto);
     }
+
+    @Mapping(source = "group", target = "group")
+    Group toEntity(GroupFormDto dto, Teacher teacher, Department department);
 }

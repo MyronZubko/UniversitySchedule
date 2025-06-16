@@ -14,7 +14,7 @@ import java.util.List;
 @Setter
 @Builder
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class Room {
+public class    Room {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "room_seq")

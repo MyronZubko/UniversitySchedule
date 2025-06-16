@@ -10,12 +10,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentCreationDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
-import ua.foxminded.mentoring.universityScheduleAppWeb.repository.GroupRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 
 import java.util.List;
@@ -119,13 +118,13 @@ public class StudentService {
         }
     }
 
-    public Student registerStudent(StudentCreationDto dto){
+    public Student registerStudent(StudentFormDto dto){
 
         Group group = groupService.findGroupById(dto.groupId());
 
         String encodedPassword = passwordEncoder.encode(dto.password());
 
-        StudentCreationDto secureDto = new StudentCreationDto(
+        StudentFormDto secureDto = new StudentFormDto(
                 dto.firstName(),
                 dto.lastName(),
                 dto.groupId(),

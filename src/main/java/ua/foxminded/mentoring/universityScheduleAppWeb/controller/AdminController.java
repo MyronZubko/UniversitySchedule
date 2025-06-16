@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.AuditDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentCreationDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherCreationDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.*;
@@ -48,14 +48,14 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-student")
     public String showCreateStudentForm(Model model) {
-        model.addAttribute("studentDto", new StudentCreationDto("", "", null,
+        model.addAttribute("studentDto", new StudentFormDto("", "", null,
                 "", ""));
         model.addAttribute("groups", groupService.findAllGroups());
         return "admin/create/create-student";
     }
 
     @PostMapping("/admin/create/create-student")
-    public String createStudent(@ModelAttribute("studentDto") StudentCreationDto dto) {
+    public String createStudent(@ModelAttribute("studentDto") StudentFormDto dto) {
         Student student = studentService.registerStudent(dto);
         studentService.createStudent(student);
         return "redirect:/create/dashboard";
@@ -63,14 +63,14 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-teacher")
     public String showCreateTeacherForm(Model model){
-        model.addAttribute("teacherCreationDto", new TeacherCreationDto("","",
+        model.addAttribute("teacherCreationDto", new TeacherFormDto("","",
                 null,"",""));
         model.addAttribute("departments", departmentService.findAllDepartmentAsList());
         return "admin/create/create-teacher";
     }
 
     @PostMapping("/admin/create/create-teacher")
-    public  String createTeacher(@ModelAttribute("teacherCreationDto") TeacherCreationDto dto){
+    public  String createTeacher(@ModelAttribute("teacherCreationDto") TeacherFormDto dto){
         Teacher teacher = teacherService.registerTeacher(dto);
         teacherService.createTeacher(teacher);
         return "redirect:/admin/dashboard";
