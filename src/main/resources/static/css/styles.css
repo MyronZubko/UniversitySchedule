@@ -273,7 +273,6 @@ table {
 
 
 .history-table {
-
   margin: 15rem auto 0;
   max-width: 60%;
   overflow-x: auto;
@@ -285,6 +284,7 @@ table {
   width: 100%;
   border-collapse: collapse;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  background-color: white;
 }
 
 

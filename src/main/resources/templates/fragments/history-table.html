@@ -13,7 +13,7 @@
             </thead>
             <tbody>
             <tr th:each="log : ${logsPage.content}">
-                <td th:text="${#dates.format(log.timestamp, 'dd.MM.yyyy HH:mm')}"></td>
+                <td th:text="${#temporals.format(log.timestamp, 'dd.MM.yyyy HH:mm')}"></td>
                 <td th:text="${log.userName}"></td>
                 <td th:text="${log.userAction}"></td>
                 <td th:text="${log.entityName}"></td>
@@ -26,9 +26,9 @@
         <span th:text="'Page ' + ${logsPage.number + 1} + ' of ' + ${logsPage.totalPages}"></span>
         <div>
             <a th:if="${logsPage.hasPrevious()}"
-               th:href="@{/admin/history(page=${logsPage.number - 1}, size=${logsPage.size})}">‹ Prev</a>
+               th:href="@{/admin/dashboard(page=${logsPage.number - 1}, size=${logsPage.size})}">‹ Prev</a>
             <a th:if="${logsPage.hasNext()}"
-               th:href="@{/admin/history(page=${logsPage.number + 1}, size=${logsPage.size})}">Next ›</a>
+               th:href="@{/admin/dashboard(page=${logsPage.number + 1}, size=${logsPage.size})}">Next ›</a>
         </div>
     </div>
 

@@ -30,15 +30,18 @@ public class StudentService {
     private final PasswordEncoder passwordEncoder;
     private final StudentMapper studentMapper;
     private final GroupService groupService;
+    private final AuditLogService auditLogService;
 
     public StudentService(StudentRepository studentRepository,
                           RoleService roleService, PasswordEncoder passwordEncoder,
-                          StudentMapper studentMapper, GroupService groupService) {
+                          StudentMapper studentMapper, GroupService groupService,
+                          AuditLogService auditLogService) {
         this.studentRepository = studentRepository;
         this.roleService = roleService;
         this.passwordEncoder = passwordEncoder;
         this.studentMapper = studentMapper;
         this.groupService = groupService;
+        this.auditLogService = auditLogService;
     }
 
     private final Logger logger = LoggerFactory.getLogger(StudentService.class);
@@ -84,6 +87,7 @@ public class StudentService {
             logger.debug("ID перед save = {}", student.getId());
             Student savedStudent = studentRepository.save(student);
             logger.info("Student [{}] successfully created.", student.getUserName());
+            auditLogService.log("CREATE", "Student");
             return savedStudent;
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create group with Name {} ", student.getUserName());
