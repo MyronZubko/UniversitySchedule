@@ -20,6 +20,6 @@ public interface RoomMapper {
         return page.map(this::toDto);
     }
 
-    @Mapping(source = "room", target = "room")
+
     Room toEntity(RoomFormDto dto);
 }

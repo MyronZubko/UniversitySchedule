@@ -22,7 +22,7 @@ public interface TeacherMapper {
         return page.map(this::toDto);
 
     }
-    @Mapping(source = "department", target = "department")
+
     @Mapping(target = "id", ignore = true)
     Teacher toEntity(TeacherFormDto dto, Department department);
 }

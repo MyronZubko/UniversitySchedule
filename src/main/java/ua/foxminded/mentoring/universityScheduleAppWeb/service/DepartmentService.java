@@ -9,7 +9,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.DepartmentRepository;
 
 import java.util.List;
@@ -19,10 +22,16 @@ import java.util.List;
 public class DepartmentService {
 
     private final DepartmentRepository departmentRepository;
+    private final DepartmentMapper departmentMapper;
+    private final AuditLogService auditLogService;
     private final Logger logger = LoggerFactory.getLogger(DepartmentService.class);
 
-    public DepartmentService(DepartmentRepository departmentRepository) {
+    public DepartmentService(DepartmentRepository departmentRepository,
+                             DepartmentMapper departmentMapper,
+                             AuditLogService auditLogService) {
         this.departmentRepository = departmentRepository;
+        this.departmentMapper = departmentMapper;
+        this.auditLogService = auditLogService;
     }
 
     public Department findById(Long id) {
@@ -58,6 +67,7 @@ public class DepartmentService {
         try {
             Department saved = departmentRepository.save(department);
             logger.info("Department with Name '{}' successfully created", saved.getDepartmentName());
+            auditLogService.log("CREATE", "Department");
             return saved;
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create department '{}': {}", department.getDepartmentName(), ex.getMessage());
@@ -88,6 +98,13 @@ public class DepartmentService {
             throw ex;
         }
     }
+
+    public Department registerDepartment(DepartmentFormDto dto){
+     Department department =  departmentMapper.toEntity(dto);
+     return department;
+    }
+
+
 
 
 }

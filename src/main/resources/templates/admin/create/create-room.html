@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<div th:replace="fragments/head :: head('Create New Room')"></div>
+<body>
+<div th:replace="fragments/header :: siteHeader('Create New Room')"></div>
+<div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
+
+<div class="create-room">
+    <form th:action="@{/admin/create/create-room}" th:object="${roomFormDto}" method="post">
+        <div th:replace="fragments/csrf :: csrf-token"></div>
+        <label>Room number:</label>
+        <input type="number" th:field="*{roomNumber}" required/><br/>
+
+        <label>Room Name:</label>
+        <input type="text" th:field="*{roomName}" required/><br/>
+
+        <label>Room description:</label>
+        <input type="text" th:field="*{roomDescription}" required/><br/>
+
+        <button type="submit">Create</button>
+    </form>
+</div>
+</body>
+</html>

@@ -9,17 +9,28 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.RoomMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.RoomRepository;
+
+import java.util.List;
 
 @Service
 @Transactional(readOnly = true)
 public class RoomService {
     private final RoomRepository roomRepository;
+
+    private final RoomMapper roomMapper;
+    private final AuditLogService auditLogService;
+
     private final Logger logger = LoggerFactory.getLogger(RoomService.class);
 
-    public RoomService(RoomRepository roomRepository) {
+    public RoomService(RoomRepository roomRepository, RoomMapper roomMapper,
+                       AuditLogService auditLogService) {
         this.roomRepository = roomRepository;
+        this.roomMapper = roomMapper;
+        this.auditLogService = auditLogService;
     }
 
     public Room findById(Long id) {
@@ -30,6 +41,9 @@ public class RoomService {
     public Page<Room> findAllRooms(Pageable pageable) {
         return roomRepository.findAll(pageable);
     }
+    public List<Room> findAllRoomsAsList(){
+        return roomRepository.findAll();
+    }
 
     @Transactional
     public Room createRoom(Room room) {
@@ -37,6 +51,7 @@ public class RoomService {
         try {
             Room savedRoom = roomRepository.save(room);
             logger.info("Room with name [{}] successfully created", savedRoom.getRoomName());
+            auditLogService.log("CREATE", "Room");
             return savedRoom;
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create room with Name {}: {} ", room.getRoomName(), ex.getMessage());
@@ -67,5 +82,10 @@ public class RoomService {
             logger.error("Failed to delete room with ID {}: {} ", id, ex.getMessage());
             throw ex;
         }
+    }
+
+    public Room registerRoom(RoomFormDto dto){
+        Room room = roomMapper.toEntity(dto);
+        return room;
     }
 }

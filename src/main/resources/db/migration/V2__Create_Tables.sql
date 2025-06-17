@@ -41,7 +41,8 @@ CREATE TABLE IF NOT EXISTS groups (
     teacher_id BIGINT,
     department_id BIGINT,
     CONSTRAINT fk_teacher FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE SET NULL,
-    CONSTRAINT fk_group_department FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE SET NULL
+    CONSTRAINT fk_group_department FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE SET NULL,
+    CONSTRAINT uk_group_teacher UNIQUE (teacher_id)
 );
 
 CREATE TABLE IF NOT EXISTS students (

@@ -20,6 +20,6 @@ public interface DepartmentMapper {
         return page.map(this::toDto);
 
     }
-    @Mapping(source = "department", target = "department")
     Department toEntity(DepartmentFormDto dto);
+
 }

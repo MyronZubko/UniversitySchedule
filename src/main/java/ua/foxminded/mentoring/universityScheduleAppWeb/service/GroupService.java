@@ -9,7 +9,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.GroupRepository;
 
 import java.util.List;
@@ -20,12 +24,22 @@ import java.util.List;
 public class GroupService {
 
     private final GroupRepository groupRepository;
+    private final DepartmentService departmentService;
+    private final TeacherService teacherService;
+    private final GroupMapper groupMapper;
+    private final AuditLogService auditLogService;
 
     private final Logger logger = LoggerFactory.getLogger(GroupService.class);
 
 
-    public GroupService(GroupRepository groupRepository) {
+    public GroupService(GroupRepository groupRepository, DepartmentService departmentService,
+                        TeacherService teacherService, GroupMapper groupMapper,
+                        AuditLogService auditLogService) {
         this.groupRepository = groupRepository;
+        this.departmentService = departmentService;
+        this.teacherService = teacherService;
+        this.groupMapper = groupMapper;
+        this.auditLogService = auditLogService;
     }
 
     public Page<Group> getAllGroups(Pageable pageable) {
@@ -53,6 +67,7 @@ public class GroupService {
         try {
             Group savedGroup = groupRepository.save(group);
             logger.info("Group with Name {} successfully created", savedGroup.getGroupName());
+            auditLogService.log("CREATE", "Group");
             return savedGroup;
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create group with Name {} ", group.getGroupName());
@@ -85,5 +100,13 @@ public class GroupService {
 
         return existing;
 
+    }
+
+    public Group registerGroup(GroupFormDto dto){
+        Department department = departmentService.findById(dto.departmentId());
+        Teacher teacher = teacherService.findById(dto.teacherId());
+
+        Group group = groupMapper.toEntity(dto, teacher, department);
+        return group;
     }
 }

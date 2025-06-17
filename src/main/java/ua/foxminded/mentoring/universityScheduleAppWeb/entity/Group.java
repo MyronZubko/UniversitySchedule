@@ -33,7 +33,7 @@ public class Group {
     private Set<Student> students = new HashSet<>();
 
     @OneToOne
-    @JoinColumn(name = "teacher_id")
+    @JoinColumn(name = "teacher_id", unique = true)
     private Teacher academicAdvisor;
 
     @ManyToOne

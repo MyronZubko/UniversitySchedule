@@ -18,4 +18,6 @@ public class RoleService {
         return roleRepository.findByName(name)
                 .orElseThrow(() -> new IllegalArgumentException("Role with name " + name + " not found"));
     }
+
+
 }

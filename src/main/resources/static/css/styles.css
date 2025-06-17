@@ -386,7 +386,13 @@ table {
 
 
 
-.create-teacher {
+.create-teacher,
+.create-room,
+.create-course,
+.create-group,
+.create-department,
+.create-schedule
+{
     max-width: 400px;
     margin: 150px auto;
     padding: 20px;
@@ -397,7 +403,16 @@ table {
 
 
 .create-teacher input[type="text"],
-.create-teacher input[type="password"]{
+.create-teacher input[type="password"],
+.create-room input[type="text"],
+.create-room input[type="number"],
+.create-course input[type="text"],
+.create-group input[type="text"],
+.create-department input[type="text"],
+.create-schedule input[type="date"],
+.create-schedule input[type="time"],
+.create-schedule input[type="number"]
+{
     width: 100%;
     font-size: 1rem;
     border: 1px solid #ccc;
@@ -405,7 +420,13 @@ table {
 
 }
 
-.create-teacher button {
+.create-teacher button,
+.create-room button,
+.create-course button,
+.create-group button,
+.create-department button,
+.create-schedule button
+ {
     padding: 10 px;
     margin-top: 30px;
     margin-left: 50%;
@@ -419,10 +440,25 @@ table {
     cursor: pointer;
 }
 
-.create-teacher button:hover{
+.create-teacher button:hover,
+.create-room button:hover,
+.create-course button:hover,
+.create-group button:hover,
+.create-department button:hover,
+.create-schedule button:hover
+{
     background: rgba(100,100,100,0.9);
 }
 
-.list-department{
+.list-departments,
+.list-courses,
+.list-group,
+.list-teachers,
+.list-rooms
+{
+    margin-top: 20px;
+}
+
+.list-teacher{
     margin-top: 20px;
 }

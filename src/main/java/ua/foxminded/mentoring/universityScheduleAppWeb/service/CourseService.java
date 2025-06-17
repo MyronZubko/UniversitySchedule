@@ -9,8 +9,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.CourseRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 
@@ -22,17 +26,31 @@ public class CourseService {
 
     private final CourseRepository courseRepository;
     private final StudentRepository studentRepository;
+    private final DepartmentService departmentService;
+    private final CourseMapper courseMapper;
+    private final AuditLogService auditLogService;
 
     private static final Logger logger = LoggerFactory.getLogger(CourseService.class);
 
-    public CourseService(CourseRepository courseRepository, StudentRepository studentRepository) {
+    public CourseService(CourseRepository courseRepository,
+                         StudentRepository studentRepository,
+                         DepartmentService departmentService,
+                         CourseMapper courseMapper,
+                         AuditLogService auditLogService) {
+
         this.courseRepository = courseRepository;
         this.studentRepository = studentRepository;
+        this.departmentService = departmentService;
+        this.courseMapper = courseMapper;
+        this.auditLogService = auditLogService;
     }
 
 
     public Page<Course> findAll(Pageable pageable) {
         return courseRepository.findAll(pageable);
+    }
+    public List<Course> findAll(){
+        return courseRepository.findAll();
     }
 
     public Course findById(Long id) {
@@ -58,12 +76,14 @@ public class CourseService {
     }
 
     @Transactional
-    public void createCourse(Course course) {
+    public Course createCourse(Course course) {
 
         try {
             Course addedCourse = courseRepository.save(course);
             logger.info("Course {} successfully added with description: {}", addedCourse.getCourseName(),
                     addedCourse.getCourseDescription());
+            auditLogService.log("CREATE", "Course");
+            return addedCourse;
         } catch (DataIntegrityViolationException ex) {
             logger.warn("Failed to add course: {}. Error: {}", course.getCourseName(), ex.getMessage());
             throw ex;
@@ -141,5 +161,11 @@ public class CourseService {
         return courseRepository.findByTeacherInstructorId(teacherId);
     }
 
+    public Course registerCourse(CourseFormDto dto){
+        Department department = departmentService.findById(dto.departmentId());
+
+        Course course = courseMapper.toEntity(dto, department);
+        return course;
+    }
 
 }

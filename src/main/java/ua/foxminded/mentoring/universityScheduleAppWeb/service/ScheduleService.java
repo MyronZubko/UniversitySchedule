@@ -7,7 +7,9 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Schedule;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.ScheduleMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.ScheduleRepository;
 
 import java.time.LocalDate;
@@ -19,10 +21,25 @@ public class ScheduleService {
 
     private final ScheduleRepository scheduleRepository;
 
+    private final CourseService courseService;
+    private final GroupService groupService;
+    private final TeacherService teacherService;
+    private final AuditLogService auditLogService;
+    private final ScheduleMapper scheduleMapper;
+    private final RoomService roomService;
+
     private final Logger logger = LoggerFactory.getLogger(ScheduleService.class);
 
-    public ScheduleService(ScheduleRepository scheduleRepository) {
+    public ScheduleService(ScheduleRepository scheduleRepository, CourseService courseService,
+                           GroupService groupService, TeacherService teacherService, AuditLogService auditLogService,
+                           ScheduleMapper scheduleMapper, RoomService roomService) {
         this.scheduleRepository = scheduleRepository;
+        this.courseService = courseService;
+        this.groupService = groupService;
+        this.teacherService = teacherService;
+        this.auditLogService = auditLogService;
+        this.scheduleMapper = scheduleMapper;
+        this.roomService = roomService;
     }
 
     public Schedule findById(Long id) {
@@ -60,11 +77,13 @@ public class ScheduleService {
         try {
             Schedule savedSchedule = scheduleRepository.save(schedule);
             logger.info("Schedule with name '{}' successfully created", savedSchedule.getCourse().getCourseName());
+            auditLogService.log("CREATE", "Schedule");
             return savedSchedule;
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create schedule '{}': {}", schedule.getCourse().getCourseName(), ex.getMessage());
             throw ex;
         }
+
     }
 
     @Transactional
@@ -95,6 +114,17 @@ public class ScheduleService {
             logger.error("Failed to delete schedule '{}': {}", id, ex.getMessage());
             throw ex;
         }
+    }
+
+    public Schedule registerSchedule(ScheduleFormDto dto){
+        Group group = groupService.findGroupById(dto.groupId());
+        Course course = courseService.findById(dto.courseId());
+        Teacher teacher = teacherService.findById(dto.teacherId());
+        Room room = roomService.findById(dto.roomId());
+
+        Schedule schedule = scheduleMapper.toEntity(dto, course, group, teacher, room);
+
+        return schedule;
     }
 
 }

@@ -35,7 +35,7 @@ public class GroupMapperTest {
         assertThat(groupDto).isNotNull();
         assertThat(groupDto.id()).isEqualTo(40L);
         assertThat(groupDto.groupName()).isEqualTo("ZZ-11");
-        assertThat(groupDto.academicAdvisorId()).isEqualTo(1L);
+        assertThat(groupDto.teacherId()).isEqualTo(1L);
         assertThat(groupDto.departmentId()).isEqualTo(2L);
 
     }

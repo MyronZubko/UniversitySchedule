@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<div th:replace="fragments/head :: head('Create New Department')"></div>
+<body>
+<div th:replace="fragments/header :: siteHeader('Create New Department')"></div>
+<div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
+
+<div class="create-department">
+    <form th:action="@{/admin/create/create-department}" th:object="${departmentFormDto}" method="post">
+        <div th:replace="fragments/csrf :: csrf-token"></div>
+        <label>Department Name:</label>
+        <input type="text" th:field="*{departmentName}" required/><br/>
+
+        <label>Course Description:</label>
+        <input type="text" th:field="*{departmentDescription}" required/><br/>
+
+
+        <button type="submit">Create</button>
+    </form>
+</div>
+</body>
+</html>

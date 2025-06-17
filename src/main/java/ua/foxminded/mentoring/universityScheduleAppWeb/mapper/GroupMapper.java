@@ -13,7 +13,7 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface GroupMapper {
-    @Mapping(source = "academicAdvisor.id", target = "academicAdvisorId")
+    @Mapping(source = "academicAdvisor.id", target = "teacherId")
     @Mapping(source = "department.id", target = "departmentId")
     GroupDto toDto(Group group);
 
@@ -23,6 +23,7 @@ public interface GroupMapper {
         return page.map(this::toDto);
     }
 
-    @Mapping(source = "group", target = "group")
+    @Mapping(source = "teacher", target = "academicAdvisor")
+    @Mapping(target = "id", ignore = true)
     Group toEntity(GroupFormDto dto, Teacher teacher, Department department);
 }
