@@ -4,34 +4,34 @@
 
 </head>
 <body>
-    <div th:replace="~{fragments/header :: siteHeader('Create New Teacher')}"></div>
-    <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
-    <div class="create-teacher">
-        <form th:action="@{/admin/create/create-teacher}" th:object="${teacherCreationDto}" method="post">
-            <div th:replace="fragments/csrf :: csrf-token"></div>
-            <label>First Name:</label>
-            <input type="text" th:field="*{firstName}" required/><br/>
+<div th:replace="~{fragments/header :: siteHeader('Create New Teacher')}"></div>
+<div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
+<div class="create-teacher">
+    <form th:action="@{/admin/create/create-teacher}" th:object="${teacherCreationDto}" method="post">
+        <div th:replace="fragments/csrf :: csrf-token"></div>
+        <label>First Name:</label>
+        <input type="text" th:field="*{firstName}" required/><br/>
 
-            <label>Last Name:</label>
-            <input type="text" th:field="*{lastName}" required><br/>
+        <label>Last Name:</label>
+        <input type="text" th:field="*{lastName}" required><br/>
 
-            <label>Username:</label>
-            <input type="text" th:field="*{userName}" required><br/>
+        <label>Username:</label>
+        <input type="text" th:field="*{userName}" required><br/>
 
-            <label>Password</label>
-            <input type="password" th:field="*{password}" required><br/>
+        <label>Password</label>
+        <input type="password" th:field="*{password}" required><br/>
 
-            <label class="list-department">Department</label>
-            <select th:field="*{departmentId}">
-                <option th:each="department : ${departments}"
-                        th:value="${department.id}"
-                        th:utext="${department.departmentName}">
-                </option>
-            </select><br/>
+        <label class="list-department">Department</label>
+        <select th:field="*{departmentId}">
+            <option th:each="department : ${departments}"
+                    th:value="${department.id}"
+                    th:utext="${department.departmentName}">
+            </option>
+        </select><br/>
 
-            <button type="submit">Create</button>
+        <button type="submit">Create</button>
 
-        </form>
-    </div>
+    </form>
+</div>
 </body>
 </html>

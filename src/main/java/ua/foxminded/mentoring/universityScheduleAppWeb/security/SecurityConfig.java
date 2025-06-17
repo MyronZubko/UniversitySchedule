@@ -29,16 +29,15 @@ public class SecurityConfig {
                 .roles("ADMIN")
                 .build();
         return new InMemoryUserDetailsManager(admin);
-
     }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/","/index", "/index.html", "/login", "/perform_login",
+                        .requestMatchers("/", "/index", "/index.html", "/login", "/perform_login",
                                 "/webjars/**", "/css/**"
-                                ).permitAll()
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -60,7 +59,7 @@ public class SecurityConfig {
     public AuthenticationSuccessHandler authenticationSuccessHandler() {
         return (request, response, authentication) -> {
             String redirectURL = request.getContextPath();
-            boolean isAdmin   = authentication.getAuthorities().stream()
+            boolean isAdmin = authentication.getAuthorities().stream()
                     .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
             boolean isStudent = authentication.getAuthorities().stream()
                     .anyMatch(a -> a.getAuthority().equals("ROLE_STUDENT"));
@@ -77,7 +76,6 @@ public class SecurityConfig {
         };
     }
 
-
     @Bean
     public LogoutSuccessHandler logoutSuccessHandler() {
         return (HttpServletRequest request, HttpServletResponse response, Authentication authentication) -> {
@@ -90,7 +88,6 @@ public class SecurityConfig {
     public AuthenticationFailureHandler authenticationFailureHandler() {
         return new SimpleUrlAuthenticationFailureHandler("/login?error=true");
     }
-
 
     @Bean
     public PasswordEncoder passwordEncoder() {

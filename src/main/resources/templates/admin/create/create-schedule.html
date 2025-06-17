@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       lang="en">
 <div th:replace="fragments/head :: head('Create New Schedule')"></div>
 <body>
@@ -19,7 +18,6 @@
 
         <label>End Time:</label>
         <input type="time" th:field="*{endTime}" required/><br/>
-
 
 
         <label class="list-courses">Course:</label>

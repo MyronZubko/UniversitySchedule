@@ -1,7 +1,6 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.mapper;
 
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import org.springframework.data.domain.Page;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomFormDto;

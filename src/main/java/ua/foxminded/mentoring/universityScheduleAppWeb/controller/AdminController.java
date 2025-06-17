@@ -25,6 +25,7 @@ public class AdminController {
     private final RoomService roomService;
 
     private final ScheduleService scheduleService;
+
     public AdminController(AuditLogService auditLogService,
                            StudentService studentService,
                            GroupService groupService,
@@ -70,30 +71,30 @@ public class AdminController {
     }
 
     @GetMapping("/admin/create/create-teacher")
-    public String showCreateTeacherForm(Model model){
-        model.addAttribute("teacherCreationDto", new TeacherFormDto("","",
-                null,"",""));
+    public String showCreateTeacherForm(Model model) {
+        model.addAttribute("teacherCreationDto", new TeacherFormDto("", "",
+                null, "", ""));
         model.addAttribute("departments", departmentService.findAllDepartmentAsList());
         return "admin/create/create-teacher";
     }
 
     @PostMapping("/admin/create/create-teacher")
-    public  String createTeacher(@ModelAttribute("teacherCreationDto") TeacherFormDto dto){
+    public String createTeacher(@ModelAttribute("teacherCreationDto") TeacherFormDto dto) {
         Teacher teacher = teacherService.registerTeacher(dto);
         teacherService.createTeacher(teacher);
         return "redirect:/admin/dashboard";
     }
 
     @GetMapping("/admin/create/create-course")
-    public String showCreateCourseForm(Model model){
-        model.addAttribute("courseFormDto", new CourseFormDto(null,"","",
+    public String showCreateCourseForm(Model model) {
+        model.addAttribute("courseFormDto", new CourseFormDto(null, "", "",
                 null, null));
         model.addAttribute("departments", departmentService.findAllDepartmentAsList());
         return "admin/create/create-course";
     }
 
     @PostMapping("/admin/create/create-course")
-    public String createCourse(@ModelAttribute("courseFormDto") CourseFormDto dto){
+    public String createCourse(@ModelAttribute("courseFormDto") CourseFormDto dto) {
         courseService.createCourse(courseService.registerCourse(dto));
         return "redirect:/admin/dashboard";
     }
@@ -103,41 +104,43 @@ public class AdminController {
         model.addAttribute("departmentFormDto", new DepartmentFormDto("", ""));
         return "admin/create/create-department";
     }
+
     @PostMapping("/admin/create/create-department")
-    public String createDepartment(@ModelAttribute("departmentFormDto") DepartmentFormDto dto){
+    public String createDepartment(@ModelAttribute("departmentFormDto") DepartmentFormDto dto) {
         departmentService.createDepartment(departmentService.registerDepartment(dto));
         return "redirect:/admin/dashboard";
     }
 
 
     @GetMapping("/admin/create/create-group")
-    public String showCreateGroupForm(Model model){
-        model.addAttribute("groupFormDto",  new GroupFormDto("",null,null));
+    public String showCreateGroupForm(Model model) {
+        model.addAttribute("groupFormDto", new GroupFormDto("", null, null));
         model.addAttribute("departments", departmentService.findAllDepartmentAsList());
         model.addAttribute("teachers", teacherService.findAllTeachersAsList());
         return "admin/create/create-group";
     }
 
     @PostMapping("/admin/create/create-group")
-    public String createGroup(@ModelAttribute("groupFormDto") GroupFormDto dto){
+    public String createGroup(@ModelAttribute("groupFormDto") GroupFormDto dto) {
         groupService.createGroup(groupService.registerGroup(dto));
         return "redirect:/admin/dashboard";
     }
 
     @GetMapping("/admin/create/create-room")
-    public String showCreateRoomForm(Model model){
-        model.addAttribute("roomFormDto", new RoomFormDto(null,"",""));
+    public String showCreateRoomForm(Model model) {
+        model.addAttribute("roomFormDto", new RoomFormDto(null, "", ""));
         return "admin/create/create-room";
     }
 
     @PostMapping("/admin/create/create-room")
-    public String createRoom(@ModelAttribute("roomFormDto") RoomFormDto dto){
+    public String createRoom(@ModelAttribute("roomFormDto") RoomFormDto dto) {
         roomService.createRoom(roomService.registerRoom(dto));
         return "redirect:/admin/dashboard";
     }
+
     @GetMapping("/admin/create/create-schedule")
-    public String showCreateScheduleForm(Model model){
-        model.addAttribute("scheduleFormDto", new ScheduleFormDto (null, null, null,
+    public String showCreateScheduleForm(Model model) {
+        model.addAttribute("scheduleFormDto", new ScheduleFormDto(null, null, null,
                 null, null, null, null, null));
         model.addAttribute("groups", groupService.findAllGroups());
         model.addAttribute("courses", courseService.findAll());
@@ -147,9 +150,9 @@ public class AdminController {
     }
 
     @PostMapping("/admin/create/create-schedule")
-    public String createSchedule(@ModelAttribute("scheduleFormDto") ScheduleFormDto dto){
-       Schedule schedule = scheduleService.registerSchedule(dto);
-       scheduleService.createSchedule(schedule);
+    public String createSchedule(@ModelAttribute("scheduleFormDto") ScheduleFormDto dto) {
+        Schedule schedule = scheduleService.registerSchedule(dto);
+        scheduleService.createSchedule(schedule);
         return "redirect:/admin/dashboard";
     }
 
