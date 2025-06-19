@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.DepartmentRepository;
 
@@ -36,7 +37,13 @@ public class DepartmentService {
     public Department findById(Long id) {
         return departmentRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Department with ID " + id + " not found"));
+    }
 
+    public Department getReferenceById(Long departmentId) {
+        if (!departmentRepository.existsById(departmentId)) {
+            throw new EntityNotFoundException("Department with ID " + departmentId + " not found");
+        }
+        return departmentRepository.getReferenceById(departmentId);
     }
 
     public Department findByDepartmentName(String departmentName) {
@@ -99,8 +106,7 @@ public class DepartmentService {
     }
 
     public Department registerDepartment(DepartmentFormDto dto){
-     Department department =  departmentMapper.toEntity(dto);
-     return department;
+        return departmentMapper.toEntity(dto);
     }
 
 

@@ -2,11 +2,12 @@ package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
 
 import java.util.List;
-
+@Service
 public class AdminService {
 
     private final AuditLogService auditLogService;

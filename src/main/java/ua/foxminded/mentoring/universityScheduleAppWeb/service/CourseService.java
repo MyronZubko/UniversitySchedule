@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
@@ -56,6 +57,12 @@ public class CourseService {
     public Course findById(Long id) {
         return courseRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
+    }
+    public Course getReferenceById(Long courseId) {
+        if (!courseRepository.existsById(courseId)) {
+            throw new EntityNotFoundException("Course with ID " + courseId + " not found");
+        }
+        return courseRepository.getReferenceById(courseId);
     }
 
     public Course findByCourseName(String courseName) {
@@ -162,10 +169,10 @@ public class CourseService {
     }
 
     public Course registerCourse(CourseFormDto dto){
-        Department department = departmentService.findById(dto.departmentId());
+        Department department = departmentService.getReferenceById(dto.departmentId());
 
-        Course course = courseMapper.toEntity(dto, department);
-        return course;
+        return courseMapper.toEntity(dto, department);
+
     }
 
 }

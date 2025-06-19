@@ -117,14 +117,12 @@ public class ScheduleService {
     }
 
     public Schedule registerSchedule(ScheduleFormDto dto){
-        Group group = groupService.findGroupById(dto.groupId());
-        Course course = courseService.findById(dto.courseId());
-        Teacher teacher = teacherService.findById(dto.teacherId());
-        Room room = roomService.findById(dto.roomId());
+        Group group = groupService.getReferenceById(dto.groupId());
+        Course course = courseService.getReferenceById(dto.courseId());
+        Teacher teacher = teacherService.getReferenceById(dto.teacherId());
+        Room room = roomService.getReferenceById(dto.roomId());
 
-        Schedule schedule = scheduleMapper.toEntity(dto, course, group, teacher, room);
-
-        return schedule;
+        return  scheduleMapper.toEntity(dto, course, group, teacher, room);
     }
 
 }

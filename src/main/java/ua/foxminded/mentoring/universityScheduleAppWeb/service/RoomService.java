@@ -10,6 +10,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.RoomMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.RoomRepository;
@@ -36,6 +37,12 @@ public class RoomService {
     public Room findById(Long id) {
         return roomRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Room with ID " + id + " not found"));
+    }
+    public Room getReferenceById(Long roomId) {
+        if (!roomRepository.existsById(roomId)) {
+            throw new EntityNotFoundException("Room with ID " + roomId + " not found");
+        }
+        return roomRepository.getReferenceById(roomId);
     }
 
     public Page<Room> findAllRooms(Pageable pageable) {
@@ -86,7 +93,6 @@ public class RoomService {
     }
 
     public Room registerRoom(RoomFormDto dto){
-        Room room = roomMapper.toEntity(dto);
-        return room;
+        return roomMapper.toEntity(dto);
     }
 }

@@ -120,7 +120,7 @@ public class StudentService {
 
     public Student registerStudent(StudentFormDto dto){
 
-        Group group = groupService.findGroupById(dto.groupId());
+        Group group = groupService.getReferenceById(dto.groupId());
 
         String encodedPassword = passwordEncoder.encode(dto.password());
 
@@ -132,9 +132,7 @@ public class StudentService {
                 encodedPassword
         );
 
-        Student student = studentMapper.toEntity(secureDto,group);
-
-        return student;
+         return studentMapper.toEntity(secureDto,group);
     }
 
 }

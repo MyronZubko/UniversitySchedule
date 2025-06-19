@@ -120,7 +120,7 @@ public class AdminController {
     @GetMapping("/admin/create/create-schedule")
     public String showCreateScheduleForm(Model model) {
         model.addAttribute("scheduleFormDto", new ScheduleFormDto(null, null, null,
-                null, null, null, null, null));
+                null, null, null, null));
         model.addAttribute("groups", adminService.findAllGroups());
         model.addAttribute("courses", adminService.findAllCourses());
         model.addAttribute("teachers", adminService.findAllTeachersAsList());

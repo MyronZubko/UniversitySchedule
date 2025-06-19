@@ -57,6 +57,13 @@ public class GroupService {
 
     }
 
+    public Group getReferenceById(Long groupId) {
+        if (!groupRepository.existsById(groupId)) {
+            throw new EntityNotFoundException("Group with ID " + groupId + " not found");
+        }
+        return groupRepository.getReferenceById(groupId);
+    }
+
     public boolean existsById(Long groupId) {
         return groupRepository.existsById(groupId);
     }
@@ -103,10 +110,9 @@ public class GroupService {
     }
 
     public Group registerGroup(GroupFormDto dto){
-        Department department = departmentService.findById(dto.departmentId());
-        Teacher teacher = teacherService.findById(dto.teacherId());
+        Department department = departmentService.getReferenceById(dto.departmentId());
+        Teacher teacher = teacherService.getReferenceById(dto.teacherId());
 
-        Group group = groupMapper.toEntity(dto, teacher, department);
-        return group;
+        return groupMapper.toEntity(dto, teacher, department);
     }
 }

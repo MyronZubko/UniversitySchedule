@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
@@ -51,6 +52,12 @@ public class TeacherService {
     public Teacher findById(Long id) {
         return teacherRepository.findById(id).
                 orElseThrow(() -> new EntityNotFoundException("Teacher with ID " + id + " not found"));
+    }
+    public Teacher getReferenceById(Long teacherId) {
+        if (!teacherRepository.existsById(teacherId)) {
+            throw new EntityNotFoundException("Teacher with ID " + teacherId + " not found");
+        }
+        return teacherRepository.getReferenceById(teacherId);
     }
 
     public Teacher findByFirstNameAndLastName(String firstName, String lastName) {
@@ -139,7 +146,7 @@ public class TeacherService {
 
     public Teacher registerTeacher(TeacherFormDto dto){
 
-        Department department = departmentService.findById(dto.departmentId());
+        Department department = departmentService.getReferenceById(dto.departmentId());
 
         String encodedPassword = passwordEncoder.encode(dto.password());
 
@@ -150,9 +157,7 @@ public class TeacherService {
                 dto.userName(),
                 encodedPassword
         );
-
-        Teacher teacher = teacherMapper.toEntity(secureDto, department);
-        return teacher;
+       return teacherMapper.toEntity(secureDto, department);
     }
 
 
