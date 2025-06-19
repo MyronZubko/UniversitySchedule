@@ -1,6 +1,5 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.controller;
 
-import jakarta.persistence.Table;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,8 +9,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.GroupService;
@@ -40,7 +38,7 @@ public class GroupControllerTest {
     private GroupService groupService;
 
     private Group group;
-    private GroupDto dto;
+    private GroupViewDto dto;
     private Page<Group> groupPage;
 
     @BeforeEach
@@ -48,7 +46,7 @@ public class GroupControllerTest {
         group = GroupTestDataFactory.createDefaultGroup();
         group.setId(7L);
 
-        dto = new GroupDto(7L,
+        dto = new GroupViewDto(7L,
                 group.getGroupName(),
                 group.getAcademicAdvisor().getId(),
                 group.getDepartment().getId());

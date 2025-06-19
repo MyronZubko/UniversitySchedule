@@ -2,16 +2,14 @@ package ua.foxminded.mentoring.universityScheduleAppWeb.controller;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.DepartmentService;
@@ -40,7 +38,7 @@ public class DepartmentControllerTest {
     private DepartmentMapper departmentMapper;
 
     private Department department;
-    private DepartmentDto dto;
+    private DepartmentViewDto dto;
     private Page<Department> departmentsPage;
 
     @BeforeEach
@@ -48,7 +46,7 @@ public class DepartmentControllerTest {
         department = DepartmentTestDataFactory.createDefaultDepartment();
         department.setId(7L);
 
-        dto = new DepartmentDto(
+        dto = new DepartmentViewDto(
                 7L,
                 department.getDepartmentName(),
                 department.getDepartmentDescription());

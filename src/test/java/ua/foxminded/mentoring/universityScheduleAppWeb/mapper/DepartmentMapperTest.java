@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.DepartmentTestDataFactory;
 
@@ -30,7 +30,7 @@ class DepartmentMapperTest {
         Department dept = DepartmentTestDataFactory.createDefaultDepartment();
         dept.setId(42L);
 
-        DepartmentDto dto = mapper.toDto(dept);
+        DepartmentViewDto dto = mapper.toDto(dept);
 
         assertThat(dto).isNotNull();
         assertThat(dto.id()).isEqualTo(42L);
@@ -49,10 +49,10 @@ class DepartmentMapperTest {
         d2.setId(2L);
         List<Department> list = Arrays.asList(d1, d2);
 
-        List<DepartmentDto> dtos = mapper.toDtoList(list);
+        List<DepartmentViewDto> dtos = mapper.toDtoList(list);
 
         assertThat(dtos).hasSize(2);
-        assertThat(dtos).extracting(DepartmentDto::id)
+        assertThat(dtos).extracting(DepartmentViewDto::id)
                 .containsExactly(1L, 2L);
         assertThat(dtos).allSatisfy(dto -> {
             assertThat(dto.departmentName())
@@ -62,7 +62,7 @@ class DepartmentMapperTest {
 
     @Test
     void toDtoList_WithEmptyList_ShouldReturnEmptyList() {
-        List<DepartmentDto> dtos = mapper.toDtoList(Collections.emptyList());
+        List<DepartmentViewDto> dtos = mapper.toDtoList(Collections.emptyList());
         assertThat(dtos).isEmpty();
     }
 
@@ -73,11 +73,11 @@ class DepartmentMapperTest {
         dept.setId(99L);
         Page<Department> page = new PageImpl<>(Collections.singletonList(dept));
 
-        Page<DepartmentDto> dtoPage = mapper.toDtoPage(page);
+        Page<DepartmentViewDto> dtoPage = mapper.toDtoPage(page);
 
         assertThat(dtoPage).isNotNull();
         assertThat(dtoPage.getContent()).hasSize(1);
-        DepartmentDto dto = dtoPage.getContent().get(0);
+        DepartmentViewDto dto = dtoPage.getContent().get(0);
         assertThat(dto.id()).isEqualTo(99L);
         assertThat(dto.departmentName())
                 .isEqualTo("Computer Science");

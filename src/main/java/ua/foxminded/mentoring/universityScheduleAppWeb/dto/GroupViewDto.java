@@ -1,6 +1,6 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
-public record GroupDto (
+public record GroupViewDto(
         Long id,
         String groupName,
         Long teacherId,

@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.GroupTestDataFactory;
 
@@ -30,7 +30,7 @@ public class GroupMapperTest {
         Group group = GroupTestDataFactory.createDefaultGroup();
         group.setId(40L);
 
-        GroupDto groupDto = mapper.toDto(group);
+        GroupViewDto groupDto = mapper.toDto(group);
 
         assertThat(groupDto).isNotNull();
         assertThat(groupDto.id()).isEqualTo(40L);
@@ -50,17 +50,17 @@ public class GroupMapperTest {
 
         List<Group> groups = Arrays.asList(g1,g2);
 
-        List<GroupDto> dtoList = mapper.toDtoList(groups);
+        List<GroupViewDto> dtoList = mapper.toDtoList(groups);
 
         assertThat(dtoList).hasSize(2);
-        assertThat(dtoList).extracting(GroupDto::id)
+        assertThat(dtoList).extracting(GroupViewDto::id)
                 .containsExactly(1L, 2L);
 
     }
 
     @Test
     void toDtoList_WithEmptyList_ShouldReturnEmptyList() {
-        List<GroupDto> dtoList = mapper.toDtoList(Collections.emptyList());
+        List<GroupViewDto> dtoList = mapper.toDtoList(Collections.emptyList());
         assertThat(dtoList).isEmpty();
     }
 
@@ -70,11 +70,11 @@ public class GroupMapperTest {
         group.setId(45L);
         Page<Group> page = new PageImpl<>(Collections.singletonList(group));
 
-        Page<GroupDto> dtoPage = mapper.toDtoPage(page);
+        Page<GroupViewDto> dtoPage = mapper.toDtoPage(page);
 
         assertThat(dtoPage).isNotNull();
         assertThat(dtoPage.getContent()).hasSize(1);
-        GroupDto dto = dtoPage.getContent().get(0);
+        GroupViewDto dto = dtoPage.getContent().get(0);
         assertThat(dto.id()).isEqualTo(45L);
 
 

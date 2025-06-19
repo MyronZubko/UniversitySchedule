@@ -4,7 +4,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 public record ScheduleFormDto(
-        Long id,
         LocalDate lessonDate,
         LocalTime startTime,
         LocalTime endTime,

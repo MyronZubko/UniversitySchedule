@@ -6,7 +6,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.GroupService;
 
@@ -24,7 +24,7 @@ public class GroupController {
     public String listGroups(
             @PageableDefault(size = 10, sort = "groupName") Pageable pageable,
             Model model) {
-        Page<GroupDto> page = groupService.getAllGroups(pageable)
+        Page<GroupViewDto> page = groupService.getAllGroups(pageable)
                 .map(groupMapper::toDto);
 
         model.addAttribute("groups", page.getContent());

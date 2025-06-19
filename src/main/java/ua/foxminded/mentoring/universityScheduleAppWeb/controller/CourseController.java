@@ -6,7 +6,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.CourseService;
 
@@ -24,7 +24,7 @@ public class CourseController {
     public String listCourses(
             @PageableDefault(size = 10, sort = "id") Pageable pageable,
             Model model) {
-        Page<CourseDto> page = courseService.findAll(pageable)
+        Page<CourseViewDto> page = courseService.findAll(pageable)
                 .map(courseMapper::toDto);
 
         model.addAttribute("courses", page.getContent());

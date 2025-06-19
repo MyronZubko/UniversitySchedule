@@ -7,7 +7,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.RoomMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.RoomService;
 
@@ -27,7 +27,7 @@ public class RoomController {
     public String listRoom(
             @PageableDefault(size = 10, sort = "roomNumber") Pageable pageable,
             Model model) {
-        Page<RoomDto> page = roomService.findAllRooms(pageable).map(roomMapper::toDto);
+        Page<RoomViewDto> page = roomService.findAllRooms(pageable).map(roomMapper::toDto);
 
         model.addAttribute("rooms", page.getContent());
         model.addAttribute("page", page);

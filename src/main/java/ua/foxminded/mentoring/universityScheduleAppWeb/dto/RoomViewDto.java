@@ -1,6 +1,6 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
-public record RoomDto(
+public record RoomViewDto(
         Long id,
         Long roomNumber,
         String roomName,

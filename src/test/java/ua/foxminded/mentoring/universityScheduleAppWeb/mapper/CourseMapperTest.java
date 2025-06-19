@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.CourseTestDataFactory;
 
@@ -30,7 +30,7 @@ class CourseMapperTest {
         Course course = CourseTestDataFactory.createDefaultCourse();
         course.setId(123L);
 
-        CourseDto dto = mapper.toDto(course);
+        CourseViewDto dto = mapper.toDto(course);
 
         assertThat(dto).isNotNull();
         assertThat(dto.id()).isEqualTo(123L);
@@ -47,18 +47,18 @@ class CourseMapperTest {
         c2.setId(2L);
         List<Course> courses = Arrays.asList(c1, c2);
 
-        List<CourseDto> dtos = mapper.toDtoList(courses);
+        List<CourseViewDto> dtos = mapper.toDtoList(courses);
 
         assertThat(dtos).hasSize(2);
-        assertThat(dtos).extracting(CourseDto::id)
+        assertThat(dtos).extracting(CourseViewDto::id)
                 .containsExactly(1L, 2L);
-        assertThat(dtos).extracting(CourseDto::courseName)
+        assertThat(dtos).extracting(CourseViewDto::courseName)
                 .allMatch(name -> name.equals("Test Course"));
     }
 
     @Test
     void toDtoList_WithEmptyList_ShouldReturnEmptyList() {
-        List<CourseDto> dtos = mapper.toDtoList(Collections.emptyList());
+        List<CourseViewDto> dtos = mapper.toDtoList(Collections.emptyList());
         assertThat(dtos).isEmpty();
     }
 
@@ -69,11 +69,11 @@ class CourseMapperTest {
         c.setId(5L);
         Page<Course> page = new PageImpl<>(Collections.singletonList(c));
 
-        Page<CourseDto> dtoPage = mapper.toDtoPage(page);
+        Page<CourseViewDto> dtoPage = mapper.toDtoPage(page);
 
         assertThat(dtoPage).isNotNull();
         assertThat(dtoPage.getContent()).hasSize(1);
-        CourseDto dto = dtoPage.getContent().get(0);
+        CourseViewDto dto = dtoPage.getContent().get(0);
         assertThat(dto.id()).isEqualTo(5L);
         assertThat(dto.courseDescription()).isEqualTo("Default course description");
     }

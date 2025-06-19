@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 
@@ -33,7 +33,7 @@ class StudentMapperTest {
                 .lastName("Bilhii")
                 .group(group)
                 .build();
-        StudentDto dto = mapper.toDto(student);
+        StudentViewDto dto = mapper.toDto(student);
         assertThat(dto.id()).isEqualTo(3L);
         assertThat(dto.firstName()).isEqualTo("Taras");
         assertThat(dto.lastName()).isEqualTo("Bilhii");
@@ -46,15 +46,15 @@ class StudentMapperTest {
         Student s1 = Student.builder().id(1L).firstName("Diana").lastName("Rutar").group(g).build();
         Student s2 = Student.builder().id(2L).firstName("Vasyl").lastName("Vynar").group(g).build();
         List<Student> students = Arrays.asList(s1, s2);
-        List<StudentDto> dtos = mapper.toDtoList(students);
+        List<StudentViewDto> dtos = mapper.toDtoList(students);
         assertThat(dtos).hasSize(2);
-        assertThat(dtos).extracting(StudentDto::id).containsExactly(1L, 2L);
-        assertThat(dtos).extracting(StudentDto::groupName).allMatch(name -> name.equals("BB-22"));
+        assertThat(dtos).extracting(StudentViewDto::id).containsExactly(1L, 2L);
+        assertThat(dtos).extracting(StudentViewDto::groupName).allMatch(name -> name.equals("BB-22"));
     }
 
     @Test
     void toDtoList_WithEmptyList_ShouldReturnEmptyList() {
-        List<StudentDto> dtos = mapper.toDtoList(Collections.emptyList());
+        List<StudentViewDto> dtos = mapper.toDtoList(Collections.emptyList());
         assertThat(dtos).isEmpty();
     }
 
@@ -63,9 +63,9 @@ class StudentMapperTest {
         Group g = Group.builder().groupName("CC-33").build();
         Student s = Student.builder().id(5L).firstName("Diana").lastName("Rutar").group(g).build();
         Page<Student> page = new PageImpl<>(Collections.singletonList(s));
-        Page<StudentDto> dtoPage = mapper.toDtoPage(page);
+        Page<StudentViewDto> dtoPage = mapper.toDtoPage(page);
         assertThat(dtoPage.getContent()).hasSize(1);
-        StudentDto dto = dtoPage.getContent().get(0);
+        StudentViewDto dto = dtoPage.getContent().get(0);
         assertThat(dto.id()).isEqualTo(5L);
         assertThat(dto.groupName()).isEqualTo("CC-33");
     }

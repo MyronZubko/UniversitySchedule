@@ -1,8 +1,9 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
-public record TeacherDto(
+public record StudentViewDto(
         Long id,
         String firstName,
         String lastName,
-        String departmentName
-) {}
+        String groupName) {
+
+}

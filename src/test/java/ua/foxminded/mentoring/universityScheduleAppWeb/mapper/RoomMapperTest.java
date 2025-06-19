@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.RoomTestDataFactory;
 
@@ -28,7 +28,7 @@ class RoomMapperTest {
     void toDto_WithValidRoom_ShouldMapFieldsCorrectly() {
         Room room = RoomTestDataFactory.createDefaultRoom();
         room.setId(10L);
-        RoomDto dto = mapper.toDto(room);
+        RoomViewDto dto = mapper.toDto(room);
         assertThat(dto.id()).isEqualTo(10L);
         assertThat(dto.roomName()).isEqualTo("Computer Science Room");
         assertThat(dto.roomNumber()).isEqualTo(1234L);
@@ -42,15 +42,15 @@ class RoomMapperTest {
         Room r2 = RoomTestDataFactory.createDefaultRoom();
         r2.setId(2L);
         List<Room> rooms = Arrays.asList(r1, r2);
-        List<RoomDto> dtos = mapper.toDtoList(rooms);
+        List<RoomViewDto> dtos = mapper.toDtoList(rooms);
         assertThat(dtos).hasSize(2);
-        assertThat(dtos).extracting(RoomDto::id).containsExactly(1L, 2L);
-        assertThat(dtos).extracting(RoomDto::roomName).allMatch(name -> name.equals("Computer Science Room"));
+        assertThat(dtos).extracting(RoomViewDto::id).containsExactly(1L, 2L);
+        assertThat(dtos).extracting(RoomViewDto::roomName).allMatch(name -> name.equals("Computer Science Room"));
     }
 
     @Test
     void toDtoList_WithEmptyList_ShouldReturnEmptyList() {
-        List<RoomDto> dtos = mapper.toDtoList(Collections.emptyList());
+        List<RoomViewDto> dtos = mapper.toDtoList(Collections.emptyList());
         assertThat(dtos).isEmpty();
     }
 
@@ -59,10 +59,10 @@ class RoomMapperTest {
         Room room = RoomTestDataFactory.createDefaultRoom();
         room.setId(5L);
         Page<Room> page = new PageImpl<>(Collections.singletonList(room));
-        Page<RoomDto> dtoPage = mapper.toDtoPage(page);
+        Page<RoomViewDto> dtoPage = mapper.toDtoPage(page);
         assertThat(dtoPage).isNotNull();
         assertThat(dtoPage.getContent()).hasSize(1);
-        RoomDto dto = dtoPage.getContent().get(0);
+        RoomViewDto dto = dtoPage.getContent().get(0);
         assertThat(dto.id()).isEqualTo(5L);
         assertThat(dto.roomName()).isEqualTo("Computer Science Room");
     }

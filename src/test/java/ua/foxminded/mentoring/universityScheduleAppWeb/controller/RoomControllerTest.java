@@ -9,7 +9,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.RoomMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.RoomService;
@@ -37,7 +37,7 @@ public class RoomControllerTest {
     private RoomMapper roomMapper;
 
     private Room room;
-    private RoomDto dto;
+    private RoomViewDto dto;
     private Page<Room> roomPage;
 
     @BeforeEach
@@ -45,7 +45,7 @@ public class RoomControllerTest {
         room = RoomTestDataFactory.createDefaultRoom();
         room.setId(1L);
 
-        dto = new RoomDto(room.getId(),
+        dto = new RoomViewDto(room.getId(),
                 room.getRoomNumber(),
                 room.getRoomName(),
                 room.getRoomDescription());

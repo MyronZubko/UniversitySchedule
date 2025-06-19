@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 
@@ -37,7 +37,7 @@ class TeacherMapperTest {
                 .lastName("Smith")
                 .department(dept)
                 .build();
-        TeacherDto dto = mapper.toDto(teacher);
+        TeacherViewDto dto = mapper.toDto(teacher);
         assertThat(dto.id()).isEqualTo(7L);
         assertThat(dto.firstName()).isEqualTo("Jane");
         assertThat(dto.lastName()).isEqualTo("Smith");
@@ -64,16 +64,16 @@ class TeacherMapperTest {
                 .department(dept)
                 .build();
         List<Teacher> teachers = Arrays.asList(t1, t2);
-        List<TeacherDto> dtos = mapper.toDtoList(teachers);
+        List<TeacherViewDto> dtos = mapper.toDtoList(teachers);
         assertThat(dtos).hasSize(2);
-        assertThat(dtos).extracting(TeacherDto::id).containsExactly(1L, 2L);
-        assertThat(dtos).extracting(TeacherDto::departmentName)
+        assertThat(dtos).extracting(TeacherViewDto::id).containsExactly(1L, 2L);
+        assertThat(dtos).extracting(TeacherViewDto::departmentName)
                 .allMatch(name -> name.equals("Math"));
     }
 
     @Test
     void toDtoList_WithEmptyList_ShouldReturnEmptyList() {
-        List<TeacherDto> dtos = mapper.toDtoList(Collections.emptyList());
+        List<TeacherViewDto> dtos = mapper.toDtoList(Collections.emptyList());
         assertThat(dtos).isEmpty();
     }
 
@@ -91,9 +91,9 @@ class TeacherMapperTest {
                 .department(dept)
                 .build();
         Page<Teacher> page = new PageImpl<>(Collections.singletonList(teacher));
-        Page<TeacherDto> dtoPage = mapper.toDtoPage(page);
+        Page<TeacherViewDto> dtoPage = mapper.toDtoPage(page);
         assertThat(dtoPage.getContent()).hasSize(1);
-        TeacherDto dto = dtoPage.getContent().get(0);
+        TeacherViewDto dto = dtoPage.getContent().get(0);
         assertThat(dto.id()).isEqualTo(5L);
         assertThat(dto.departmentName()).isEqualTo("Chemistry");
     }

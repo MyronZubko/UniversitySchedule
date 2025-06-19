@@ -11,7 +11,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.CourseService;
@@ -39,7 +39,7 @@ class CourseControllerTest {
     private CourseMapper courseMapper;
 
     private Course course;
-    private CourseDto dto;
+    private CourseViewDto dto;
     private Page<Course> coursePage;
 
     @BeforeEach
@@ -47,7 +47,7 @@ class CourseControllerTest {
         course = CourseTestDataFactory.createDefaultCourse();
         course.setId(7L);
 
-        dto = new CourseDto(
+        dto = new CourseViewDto(
                 7L,
                 course.getCourseName(),
                 course.getCourseDescription()
