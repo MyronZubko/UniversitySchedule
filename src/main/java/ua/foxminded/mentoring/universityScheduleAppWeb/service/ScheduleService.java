@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFormDto;
@@ -72,6 +73,7 @@ public class ScheduleService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public Schedule createSchedule(Schedule schedule) {
 
         try {
@@ -87,6 +89,7 @@ public class ScheduleService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public Schedule updateSchedule(Long id, Schedule updatedSchedule) {
         Schedule existing = scheduleRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Schedule with ID " + id + " not found"));
@@ -103,6 +106,7 @@ public class ScheduleService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public void deleteSchedule(Long id) {
 
         try {

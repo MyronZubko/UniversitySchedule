@@ -7,6 +7,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentFormDto;
@@ -68,6 +69,7 @@ public class DepartmentService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public Department createDepartment(Department department) {
 
         try {
@@ -82,6 +84,7 @@ public class DepartmentService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public Department updateDepartment(Long id, Department updatedDepartment) {
         Department existing = departmentRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Department with ID " + id + " not found"));
@@ -92,6 +95,7 @@ public class DepartmentService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public void deleteDepartment(Long id) {
 
         try {

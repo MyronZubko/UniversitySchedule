@@ -7,6 +7,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
@@ -83,6 +84,7 @@ public class CourseService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public Course createCourse(Course course) {
 
         try {
@@ -98,6 +100,7 @@ public class CourseService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public void deleteCourseById(Long courseId) {
 
         try {
@@ -112,6 +115,7 @@ public class CourseService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public Course updateCourse(Long id, Course updateCourse) {
         Course existing = courseRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
@@ -138,6 +142,7 @@ public class CourseService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public void removeStudentFromCourse(Long studentId, Long courseId) {
 
         Student student = studentRepository.getReferenceById(studentId);

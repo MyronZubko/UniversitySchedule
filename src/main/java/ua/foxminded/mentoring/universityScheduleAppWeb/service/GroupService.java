@@ -7,6 +7,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupFormDto;
@@ -69,6 +70,7 @@ public class GroupService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public Group createGroup(Group group) {
 
         try {
@@ -84,6 +86,7 @@ public class GroupService {
 
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public void deleteGroup(Long id) {
 
         try {
@@ -98,15 +101,14 @@ public class GroupService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public Group updateGroup(Long id, Group updatedGroup) {
         Group existing = groupRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Group with ID " + id + " not found"));
         existing.setGroupName(updatedGroup.getGroupName());
         existing.setAcademicAdvisor(updatedGroup.getAcademicAdvisor());
         existing.setDepartment(updatedGroup.getDepartment());
-
         return existing;
-
     }
 
     public Group registerGroup(GroupFormDto dto){

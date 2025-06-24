@@ -7,6 +7,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,6 +49,7 @@ public class UserService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public User createUser(User user) {
         try {
             user.setPassword(passwordEncoder.encode(user.getPassword()));
@@ -61,6 +63,7 @@ public class UserService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public void deleteById(Long id) {
         try {
             userRepository.deleteById(id);
@@ -74,6 +77,7 @@ public class UserService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public User updateUser(Long id, User updatedUser) {
         User existingUser = userRepository.findById(updatedUser.getId())
                 .orElseThrow(() -> new EntityNotFoundException("User with ID " + updatedUser.getId() + " not found"));

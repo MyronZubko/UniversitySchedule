@@ -7,6 +7,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -98,6 +99,7 @@ public class TeacherService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public void deleteById(Long id) {
 
         try {
@@ -112,6 +114,7 @@ public class TeacherService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public Teacher createTeacher(Teacher teacher) {
 
         Role studentRole = roleService.getByName("TEACHER");
@@ -129,6 +132,7 @@ public class TeacherService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public Teacher updateTeacher(Long id, Teacher updatedTeacher) {
         Teacher existing = teacherRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Teacher with ID " + id + " not found"));

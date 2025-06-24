@@ -7,6 +7,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomFormDto;
@@ -54,6 +55,7 @@ public class RoomService {
 
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public Room createRoom(Room room) {
 
         try {
@@ -68,6 +70,7 @@ public class RoomService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public Room updateRoom(Long id, Room room) {
         Room existingRoom = roomRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Room with ID " + id + "not found"));
@@ -80,6 +83,7 @@ public class RoomService {
     }
 
     @Transactional
+    @Secured("ROLE_ADMIN")
     public void deleteRoom(Long id) {
         try {
             roomRepository.deleteById(id);
