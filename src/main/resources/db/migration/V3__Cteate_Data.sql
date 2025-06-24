@@ -2,17 +2,13 @@ INSERT INTO departments (id, department_name, department_description)
 VALUES
     (1, 'Computer science', 'Study computer science'),
     (2, 'Mechanical engineering', 'Study Mechanical engineering'),
-    (3, 'Electrical engenire', 'Study Electrical engineering');
-
-
-
-
+    (3, 'Electrical engineering', 'Study Electrical engineering');
 
 INSERT INTO roles (id, name)
 VALUES
     (1, 'TEACHER'),
     (2, 'STUDENT'),
-    (3, 'ADMINISTRATOR');
+    (3, 'ADMIN');
 
 
 INSERT INTO rooms (room_number, room_name, room_description, department_id)
@@ -77,4 +73,11 @@ VALUES
     (4, 2),
     (5, 2),
     (6, 2);
+
+SELECT setval('user_sequence', (SELECT MAX(id) FROM users));
+SELECT setval('role_sequence', (SELECT MAX(id) FROM roles));
+SELECT setval('department_sequence', (SELECT MAX(id) FROM departments));
+SELECT setval('group_sequence', (SELECT MAX(id) FROM groups));
+SELECT setval('course_sequence', (SELECT MAX(id) FROM courses));
+SELECT setval('room_sequence', (SELECT MAX(id) FROM courses));
 

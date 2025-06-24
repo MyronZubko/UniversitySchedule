@@ -117,7 +117,6 @@ public class TeacherService {
         Role studentRole = roleService.getByName("TEACHER");
         teacher.setRoles(Set.of(studentRole));
         teacher.setPassword(passwordEncoder.encode(teacher.getPassword()));
-
         try {
             Teacher savedTeacher = teacherRepository.save(teacher);
             logger.info("Teacher with username {} successfully create.", savedTeacher.getUserName());

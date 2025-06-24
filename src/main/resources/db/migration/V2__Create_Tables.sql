@@ -12,8 +12,12 @@ CREATE TABLE IF NOT EXISTS roles (
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT PRIMARY KEY DEFAULT nextval('user_sequence'),
     user_name VARCHAR(255) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    role VARCHAR(255)
+    password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS admins (
+    id BIGINT PRIMARY KEY,
+    CONSTRAINT fk_admin_user FOREIGN KEY (id) REFERENCES users(id) ON DELETE CASCADE
 );
 
 

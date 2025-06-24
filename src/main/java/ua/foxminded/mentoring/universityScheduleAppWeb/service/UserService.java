@@ -49,7 +49,6 @@ public class UserService {
 
     @Transactional
     public User createUser(User user) {
-
         try {
             user.setPassword(passwordEncoder.encode(user.getPassword()));
             User userSaved = userRepository.save(user);
@@ -63,7 +62,6 @@ public class UserService {
 
     @Transactional
     public void deleteById(Long id) {
-
         try {
             userRepository.deleteById(id);
             logger.info("User with ID {} successfully deleted.", id);
