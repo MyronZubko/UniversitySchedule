@@ -8,8 +8,12 @@ import org.mockito.*;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.CourseRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.CourseTestDataFactory;
@@ -32,6 +36,10 @@ class CourseServiceTest {
     private AuditLogService auditLogService;
     @Mock
     private StudentRepository studentRepository;
+    @Mock
+    private DepartmentService departmentService;
+    @Mock
+    private CourseMapper courseMapper;
     @InjectMocks
     private CourseService courseService;
 
@@ -283,6 +291,23 @@ class CourseServiceTest {
         verify(courseRepository).existsByIdAndStudentsId(courseId, studentId);
     }
 
+    @Test
+    void registerCourse_ShouldReturnMappedCourse() {
+        Long departmentId = 1L;
+        Set<Teacher> instructor = Set.of(new Teacher());
+        CourseFormDto dto = new CourseFormDto(null,"Math", "Basic math", departmentId, instructor);
 
+        Department department = new Department();
+        Course expectedCourse = new Course();
+
+        when(departmentService.getReferenceById(departmentId)).thenReturn(department);
+        when(courseMapper.toEntity(dto, department)).thenReturn(expectedCourse);
+
+        Course actualCourse = courseService.registerCourse(dto);
+
+        assertEquals(expectedCourse, actualCourse);
+        verify(departmentService).getReferenceById(departmentId);
+        verify(courseMapper).toEntity(dto, department);
+    }
 
 }

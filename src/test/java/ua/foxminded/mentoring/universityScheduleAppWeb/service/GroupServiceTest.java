@@ -8,9 +8,11 @@ import org.mockito.*;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.GroupRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.GroupTestDataFactory;
 
@@ -26,6 +28,13 @@ class GroupServiceTest {
     private GroupRepository groupRepository;
     @Mock
     private AuditLogService auditLogService;
+
+    @Mock
+    private DepartmentService departmentService;
+    @Mock
+    private TeacherService teacherService;
+    @Mock
+    private GroupMapper groupMapper;
     @InjectMocks
     private GroupService groupService;
     private Group inputGroup;
@@ -185,5 +194,30 @@ class GroupServiceTest {
         assertTrue(ex.getMessage().contains("Group with ID " + id + " not found"));
         verify(groupRepository).findById(id);
         verifyNoMoreInteractions(groupRepository);
+    }
+
+    @Test
+    void registerGroup_ShouldReturnMappedGroup(){
+        Long departmentId = 1L;
+        Long teacherId = 4L;
+
+        GroupFormDto dto = new GroupFormDto("FF-11", departmentId, teacherId);
+
+        Department department = new Department();
+        Teacher teacher = new Teacher();
+
+        Group expectedGroup = new Group();
+
+        when(departmentService.getReferenceById(departmentId)).thenReturn(department);
+        when(teacherService.getReferenceById(teacherId)).thenReturn(teacher);
+        when(groupMapper.toEntity(dto, teacher, department)).thenReturn(expectedGroup);
+
+        Group actualGroup = groupService.registerGroup(dto);
+
+        assertEquals(expectedGroup, actualGroup);
+        verify(departmentService).getReferenceById(departmentId);
+        verify(teacherService).getReferenceById(teacherId);
+        verify(groupMapper).toEntity(dto, teacher, department);
+
     }
 }

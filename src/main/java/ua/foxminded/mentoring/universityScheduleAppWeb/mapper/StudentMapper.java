@@ -11,7 +11,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import java.util.List;
 
 @Mapper(componentModel = "spring")
-public interface  StudentMapper {
+public interface StudentMapper {
     @Mapping(source = "group.groupName", target = "groupName")
     StudentViewDto toDto(Student student);
 
@@ -20,7 +20,6 @@ public interface  StudentMapper {
     default Page<StudentViewDto> toDtoPage(Page<Student> page) {
         return page.map(this::toDto);
     }
-
 
     @Mapping(target = "id", ignore = true)
     Student toEntity(StudentFormDto dto, Group group);

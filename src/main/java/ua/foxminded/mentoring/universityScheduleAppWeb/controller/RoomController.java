@@ -11,7 +11,6 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.RoomMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.RoomService;
 
-
 @Controller
 public class RoomController {
 
@@ -34,5 +33,4 @@ public class RoomController {
 
         return "rooms";
     }
-
 }

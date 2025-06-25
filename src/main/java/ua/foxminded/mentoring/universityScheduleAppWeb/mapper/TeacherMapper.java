@@ -12,7 +12,6 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface TeacherMapper {
-
     @Mapping(source = "department.departmentName", target = "departmentName")
     TeacherViewDto toDto(Teacher teacher);
 
@@ -20,7 +19,6 @@ public interface TeacherMapper {
 
     default Page<TeacherViewDto> toDtoPage(Page<Teacher> page) {
         return page.map(this::toDto);
-
     }
 
     @Mapping(target = "id", ignore = true)

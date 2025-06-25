@@ -13,32 +13,29 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Schedule;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
-import ua.foxminded.mentoring.universityScheduleAppWeb.service.*;
+import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 
 @Controller
 public class AdminController {
-
     private final AdminService adminService;
 
-    public AdminController (AdminService adminService) {
-
+    public AdminController(AdminService adminService) {
         this.adminService = adminService;
     }
+
     @GetMapping("/admin/dashboard")
     public String getDashboard(
             @PageableDefault(size = 10, sort = "timestamp") Pageable pageable,
             Model model) {
-
         Page<AuditDto> logsPage = adminService.getHistory(pageable);
         model.addAttribute("logsPage", logsPage);
-
         return "admin/dashboard";
     }
 
     @GetMapping("/admin/create/create-student")
     public String showCreateStudentForm(Model model) {
-        model.addAttribute("studentDto", new StudentFormDto(null, null, null,
-                null, null));
+        model.addAttribute("studentDto", new StudentFormDto(null,
+                null, null, null, null));
         model.addAttribute("groupsPage",
                 adminService.findAllGroups(PageRequest.of(0, 10)));
         return "admin/create/create-student";
@@ -53,8 +50,8 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-teacher")
     public String showCreateTeacherForm(Model model) {
-        model.addAttribute("teacherCreationDto", new TeacherFormDto(null, null,
-                null, null, null));
+        model.addAttribute("teacherCreationDto", new TeacherFormDto(null,
+                null, null, null, null));
         model.addAttribute("departmentsPage",
                 adminService.findAllDepartments(PageRequest.of(0, 10)));
         return "admin/create/create-teacher";
@@ -69,8 +66,8 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-course")
     public String showCreateCourseForm(Model model) {
-        model.addAttribute("courseFormDto", new CourseFormDto(null, null, null,
-                null, null));
+        model.addAttribute("courseFormDto", new CourseFormDto(null,
+                null, null, null, null));
         model.addAttribute("departmentsPage",
                 adminService.findAllDepartments(PageRequest.of(0, 10)));
         return "admin/create/create-course";
@@ -95,10 +92,10 @@ public class AdminController {
         return "redirect:/admin/dashboard";
     }
 
-
     @GetMapping("/admin/create/create-group")
     public String showCreateGroupForm(Model model) {
-        model.addAttribute("groupFormDto", new GroupFormDto(null, null, null));
+        model.addAttribute("groupFormDto", new GroupFormDto(null,
+                null, null));
         model.addAttribute("departmentsPage",
                 adminService.findAllDepartments(PageRequest.of(0, 10)));
         model.addAttribute("teachersPage",
@@ -114,7 +111,8 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-room")
     public String showCreateRoomForm(Model model) {
-        model.addAttribute("roomFormDto", new RoomFormDto(null, null, null));
+        model.addAttribute("roomFormDto", new RoomFormDto(null,
+                null, null));
         return "admin/create/create-room";
     }
 
@@ -126,14 +124,14 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-schedule")
     public String showCreateScheduleForm(Model model) {
-        model.addAttribute("scheduleFormDto", new ScheduleFormDto(null, null, null,
-                null, null, null, null));
+        model.addAttribute("scheduleFormDto", new ScheduleFormDto(null, null,
+                null, null, null, null, null));
         model.addAttribute("groupsPage",
                 adminService.findAllGroups(PageRequest.of(0, 10)));
         model.addAttribute("coursesPage",
-                adminService.findAllCourses(PageRequest.of(0,10)));
+                adminService.findAllCourses(PageRequest.of(0, 10)));
         model.addAttribute("teachersPage",
-                adminService.findAllTeachers(PageRequest.of(0,10)));
+                adminService.findAllTeachers(PageRequest.of(0, 10)));
         model.addAttribute("roomsPage",
                 adminService.findAllRooms(PageRequest.of(0, 10)));
         return "admin/create/create-schedule";
@@ -145,6 +143,4 @@ public class AdminController {
         adminService.createSchedule(schedule);
         return "redirect:/admin/dashboard";
     }
-
-
 }

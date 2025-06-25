@@ -12,8 +12,11 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.StudentTestDataFactory;
 
@@ -36,6 +39,10 @@ class StudentServiceTest {
     private AuditLogService auditLogService;
     @Mock
     private PasswordEncoder passwordEncoder;
+    @Mock
+    private StudentMapper studentMapper;
+    @Mock
+    private GroupService groupService;
     @InjectMocks
     private StudentService studentService;
     private Role studentRole;
@@ -163,4 +170,41 @@ class StudentServiceTest {
         verifyNoMoreInteractions(studentRepository);
     }
 
+    @Test
+    void registerStudent_ShouldReturnMappedStudent() {
+        Long groupId = 4L;
+        String rawPass = "password";
+        String encodedPass = "encodedPass";
+
+        StudentFormDto inputDto = new StudentFormDto(
+                "Ihor",
+                "Vii",
+                groupId,
+                "ihor_vii",
+                rawPass
+        );
+
+        Group group = new Group();
+        Student expectedStudent = new Student();
+
+        StudentFormDto secretDto = new StudentFormDto(
+                "Ihor",
+                "Vii",
+                groupId,
+                "ihor_vii",
+                encodedPass
+        );
+
+        when(groupService.getReferenceById(groupId)).thenReturn(group);
+        when(passwordEncoder.encode(rawPass)).thenReturn(encodedPass);
+        when(studentMapper.toEntity(secretDto, group)).thenReturn(expectedStudent);
+
+        Student actualStudent = studentService.registerStudent(inputDto);
+
+        assertEquals(expectedStudent, actualStudent);
+
+        verify(groupService).getReferenceById(groupId);
+        verify(passwordEncoder).encode(rawPass);
+        verify(studentMapper).toEntity(secretDto, group);
+    }
 }

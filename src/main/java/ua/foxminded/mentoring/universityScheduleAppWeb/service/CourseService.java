@@ -175,7 +175,6 @@ public class CourseService {
         Department department = departmentService.getReferenceById(dto.departmentId());
 
         return courseMapper.toEntity(dto, department);
-
     }
 
 }

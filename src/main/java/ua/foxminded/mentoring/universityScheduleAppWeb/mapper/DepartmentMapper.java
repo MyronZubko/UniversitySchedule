@@ -10,7 +10,6 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface DepartmentMapper {
-
     DepartmentViewDto toDto(Department department);
 
     List<DepartmentViewDto> toDtoList(List<Department> departments);
@@ -18,6 +17,6 @@ public interface DepartmentMapper {
     default Page<DepartmentViewDto> toDtoPage(Page<Department> page) {
         return page.map(this::toDto);
     }
-    Department toEntity(DepartmentFormDto dto);
 
+    Department toEntity(DepartmentFormDto dto);
 }

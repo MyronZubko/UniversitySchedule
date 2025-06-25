@@ -10,7 +10,6 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface RoomMapper {
-
     RoomViewDto toDto(Room room);
 
     List<RoomViewDto> toDtoList(List<Room> rooms);
@@ -18,7 +17,6 @@ public interface RoomMapper {
     default Page<RoomViewDto> toDtoPage(Page<Room> page) {
         return page.map(this::toDto);
     }
-
 
     Room toEntity(RoomFormDto dto);
 }

@@ -10,8 +10,10 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface AuditMapper {
     AuditDto toDto(AuditLog auditLog);
+
     List<AuditDto> toDtoList(List<AuditLog> auditLogs);
-    default Page<AuditDto> toDtoPage(Page<AuditLog> page){
+
+    default Page<AuditDto> toDtoPage(Page<AuditLog> page) {
         return page.map(this::toDto);
     }
 }

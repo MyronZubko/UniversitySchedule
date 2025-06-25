@@ -32,5 +32,4 @@ public class StudentController {
         model.addAttribute("page", page);
         return "students";
     }
-
 }

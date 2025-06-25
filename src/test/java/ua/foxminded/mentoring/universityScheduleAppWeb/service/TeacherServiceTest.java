@@ -12,8 +12,11 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.TeacherRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.TeacherTestDataFactory;
 
@@ -36,6 +39,10 @@ class TeacherServiceTest {
     private AuditLogService auditLogService;
     @Mock
     private PasswordEncoder passwordEncoder;
+    @Mock
+    private TeacherMapper teacherMapper;
+    @Mock
+    private DepartmentService departmentService;
     @InjectMocks
     private TeacherService teacherService;
     private Role teacherRole;
@@ -212,6 +219,42 @@ class TeacherServiceTest {
         verifyNoMoreInteractions(teacherRepository);
     }
 
+    @Test
+    void registerTeacher_shouldReturnMappedTeacher() {
+        Long departmentId = 5L;
+        String rawPassword = "teach123";
+        String encodedPassword = "ENCODED_teach123";
+
+        TeacherFormDto inputDto = new TeacherFormDto(
+                "Anna",
+                "Smith",
+                departmentId,
+                "asmith",
+                rawPassword
+        );
+
+        Department department = new Department();
+        Teacher expectedTeacher = new Teacher();
+
+        TeacherFormDto secureDto = new TeacherFormDto(
+                "Anna",
+                "Smith",
+                departmentId,
+                "asmith",
+                encodedPassword
+        );
+
+        when(departmentService.getReferenceById(departmentId)).thenReturn(department);
+        when(passwordEncoder.encode(rawPassword)).thenReturn(encodedPassword);
+        when(teacherMapper.toEntity(secureDto, department)).thenReturn(expectedTeacher);
+
+        Teacher actualTeacher = teacherService.registerTeacher(inputDto);
+
+        assertEquals(expectedTeacher, actualTeacher);
+        verify(departmentService).getReferenceById(departmentId);
+        verify(passwordEncoder).encode(rawPassword);
+        verify(teacherMapper).toEntity(secureDto, department);
+    }
 
 }
 

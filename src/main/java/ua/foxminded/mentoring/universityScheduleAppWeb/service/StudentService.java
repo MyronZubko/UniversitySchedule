@@ -120,7 +120,6 @@ public class StudentService {
             throw ex;
         }
     }
-
     public Student registerStudent(StudentFormDto dto){
 
         Group group = groupService.getReferenceById(dto.groupId());

@@ -19,6 +19,7 @@ public interface CourseMapper {
     default Page<CourseViewDto> toDtoPage(Page<Course> page) {
         return page.map(this::toDto);
     }
+
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "teacherInstructor", ignore = true)
     Course toEntity(CourseFormDto dto, Department department);
