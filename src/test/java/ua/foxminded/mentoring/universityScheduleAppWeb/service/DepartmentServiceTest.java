@@ -23,6 +23,8 @@ class DepartmentServiceTest {
 
     @Mock
     private DepartmentRepository departmentRepository;
+    @Mock
+    private AuditLogService auditLogService;
     @InjectMocks
     private DepartmentService departmentService;
     private Department inputDepartment;

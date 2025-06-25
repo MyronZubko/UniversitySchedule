@@ -29,6 +29,8 @@ class CourseServiceTest {
     @Mock
     private CourseRepository courseRepository;
     @Mock
+    private AuditLogService auditLogService;
+    @Mock
     private StudentRepository studentRepository;
     @InjectMocks
     private CourseService courseService;

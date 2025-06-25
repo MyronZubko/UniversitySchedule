@@ -26,6 +26,8 @@ class ScheduleServiceTest {
 
     @Mock
     private ScheduleRepository scheduleRepository;
+    @Mock
+    private AuditLogService auditLogService;
     @InjectMocks
     private ScheduleService scheduleService;
     private Schedule defaultSchedule;

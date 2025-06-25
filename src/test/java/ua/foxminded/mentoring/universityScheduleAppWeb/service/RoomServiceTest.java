@@ -23,6 +23,8 @@ class RoomServiceTest {
 
     @Mock
     private RoomRepository roomRepository;
+    @Mock
+    private AuditLogService auditLogService;
     @InjectMocks
     private RoomService roomService;
     private Room inputRoom;

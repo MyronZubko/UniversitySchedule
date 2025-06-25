@@ -24,6 +24,8 @@ import static org.mockito.Mockito.*;
 class GroupServiceTest {
     @Mock
     private GroupRepository groupRepository;
+    @Mock
+    private AuditLogService auditLogService;
     @InjectMocks
     private GroupService groupService;
     private Group inputGroup;
