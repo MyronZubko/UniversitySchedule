@@ -14,7 +14,7 @@
 
         <label class="list-department">Department:</label>
         <select th:field="*{departmentId}">
-            <option th:each="department : ${departments}"
+            <option th:each="department : ${departmentsPage}"
                     th:value="${department.id}"
                     th:text="${department.departmentName}">
             </option>
@@ -22,7 +22,7 @@
 
         <label class="list-teacher">Academic Advisor:</label>
         <select th:field="*{teacherId}">
-            <option th:each="teacher : ${teachers}"
+            <option th:each="teacher : ${teachersPage}"
                     th:value="${teacher.id}"
                     th:text="${teacher.lastName}">
             </option>

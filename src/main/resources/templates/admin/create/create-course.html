@@ -17,7 +17,7 @@
 
         <label class="list-department">Department:</label>
         <select th:field="*{departmentId}">
-            <option th:each="department : ${departments}"
+            <option th:each="department : ${departmentsPage}"
                     th:value="${department.id}"
                     th:text="${department.departmentName}">
             </option>

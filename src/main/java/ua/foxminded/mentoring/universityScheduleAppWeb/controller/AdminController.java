@@ -1,6 +1,7 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.controller;
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
@@ -37,8 +38,9 @@ public class AdminController {
     @GetMapping("/admin/create/create-student")
     public String showCreateStudentForm(Model model) {
         model.addAttribute("studentDto", new StudentFormDto(null, null, null,
-                "", ""));
-        model.addAttribute("groups", adminService.findAllGroups());
+                null, null));
+        model.addAttribute("groupsPage",
+                adminService.findAllGroups(PageRequest.of(0, 10)));
         return "admin/create/create-student";
     }
 
@@ -53,7 +55,8 @@ public class AdminController {
     public String showCreateTeacherForm(Model model) {
         model.addAttribute("teacherCreationDto", new TeacherFormDto(null, null,
                 null, null, null));
-        model.addAttribute("departments", adminService.findAllDepartmentAsList());
+        model.addAttribute("departmentsPage",
+                adminService.findAllDepartments(PageRequest.of(0, 10)));
         return "admin/create/create-teacher";
     }
 
@@ -68,7 +71,8 @@ public class AdminController {
     public String showCreateCourseForm(Model model) {
         model.addAttribute("courseFormDto", new CourseFormDto(null, null, null,
                 null, null));
-        model.addAttribute("departments", adminService.findAllDepartmentAsList());
+        model.addAttribute("departmentsPage",
+                adminService.findAllDepartments(PageRequest.of(0, 10)));
         return "admin/create/create-course";
     }
 
@@ -80,7 +84,8 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-department")
     public String showCreateDepartmentForm(Model model) {
-        model.addAttribute("departmentFormDto", new DepartmentFormDto(null, null));
+        model.addAttribute("departmentFormDto",
+                new DepartmentFormDto(null, null));
         return "admin/create/create-department";
     }
 
@@ -94,8 +99,10 @@ public class AdminController {
     @GetMapping("/admin/create/create-group")
     public String showCreateGroupForm(Model model) {
         model.addAttribute("groupFormDto", new GroupFormDto(null, null, null));
-        model.addAttribute("departments", adminService.findAllDepartmentAsList());
-        model.addAttribute("teachers", adminService.findAllTeachersAsList());
+        model.addAttribute("departmentsPage",
+                adminService.findAllDepartments(PageRequest.of(0, 10)));
+        model.addAttribute("teachersPage",
+                adminService.findAllTeachers(PageRequest.of(0, 10)));
         return "admin/create/create-group";
     }
 
@@ -121,10 +128,14 @@ public class AdminController {
     public String showCreateScheduleForm(Model model) {
         model.addAttribute("scheduleFormDto", new ScheduleFormDto(null, null, null,
                 null, null, null, null));
-        model.addAttribute("groups", adminService.findAllGroups());
-        model.addAttribute("courses", adminService.findAllCourses());
-        model.addAttribute("teachers", adminService.findAllTeachersAsList());
-        model.addAttribute("rooms", adminService.findAllRoomsAsList());
+        model.addAttribute("groupsPage",
+                adminService.findAllGroups(PageRequest.of(0, 10)));
+        model.addAttribute("coursesPage",
+                adminService.findAllCourses(PageRequest.of(0,10)));
+        model.addAttribute("teachersPage",
+                adminService.findAllTeachers(PageRequest.of(0,10)));
+        model.addAttribute("roomsPage",
+                adminService.findAllRooms(PageRequest.of(0, 10)));
         return "admin/create/create-schedule";
     }
 

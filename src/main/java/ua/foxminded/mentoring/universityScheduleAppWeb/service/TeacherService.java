@@ -67,7 +67,6 @@ public class TeacherService {
     }
 
     public Page<Teacher> findAllTeacher(Pageable pageable) {
-
         return teacherRepository.findAll(pageable);
     }
     public List<Teacher> findAllTeachersAsList(){

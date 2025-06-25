@@ -5,6 +5,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.*;
 
 import java.util.List;
 @Service
@@ -20,6 +21,14 @@ public class AdminService {
 
     private final ScheduleService scheduleService;
 
+    private final GroupMapper groupMapper;
+
+    private final DepartmentMapper departmentMapper;
+    private final TeacherMapper teacherMapper;
+
+    private final CourseMapper courseMapper;
+    private final RoomMapper roomMapper;
+
     public AdminService (AuditLogService auditLogService,
                            StudentService studentService,
                            GroupService groupService,
@@ -27,7 +36,12 @@ public class AdminService {
                            TeacherService teacherService,
                            CourseService courseService,
                            RoomService roomService,
-                           ScheduleService scheduleService) {
+                           ScheduleService scheduleService,
+                         GroupMapper groupMapper,
+                         DepartmentMapper departmentMapper,
+                         TeacherMapper teacherMapper,
+                         CourseMapper courseMapper,
+                         RoomMapper roomMapper) {
         this.auditLogService = auditLogService;
         this.studentService = studentService;
         this.groupService = groupService;
@@ -36,14 +50,20 @@ public class AdminService {
         this.courseService = courseService;
         this.roomService = roomService;
         this.scheduleService = scheduleService;
+        this.groupMapper = groupMapper;
+        this.departmentMapper = departmentMapper;
+        this.teacherMapper = teacherMapper;
+        this.courseMapper = courseMapper;
+        this.roomMapper = roomMapper;
     }
 
     public Page<AuditDto> getHistory(Pageable pageable){
         return auditLogService.getHistory(pageable);
     }
 
-    public List<Group> findAllGroups(){
-        return groupService.findAllGroups();
+
+    public Page<GroupViewDto> findAllGroups(Pageable pageable){
+        return groupMapper.toDtoPage(groupService.findAllGroups(pageable));
     }
 
     public Student registerStudent(StudentFormDto dto){
@@ -54,8 +74,9 @@ public class AdminService {
         return studentService.createStudent(student);
     }
 
-    public List<Department> findAllDepartmentAsList(){
-        return departmentService.findAllDepartmentAsList();
+
+    public Page<DepartmentViewDto> findAllDepartments(Pageable pageable){
+        return departmentMapper.toDtoPage(departmentService.findAllDepartment(pageable));
     }
 
     public Teacher registerTeacher(TeacherFormDto dto){
@@ -82,8 +103,8 @@ public class AdminService {
         return departmentService.registerDepartment(dto);
    }
 
-   public List<Teacher> findAllTeachersAsList(){
-        return teacherService.findAllTeachersAsList();
+   public Page<TeacherViewDto> findAllTeachers(Pageable pageable){
+        return teacherMapper.toDtoPage(teacherService.findAllTeacher(pageable));
    }
 
    public Group createGroup(Group group){
@@ -102,12 +123,12 @@ public class AdminService {
         return roomService.registerRoom(dto);
    }
 
-   public List<Course> findAllCourses(){
-        return courseService.findAll();
+   public Page<CourseViewDto> findAllCourses(Pageable pageable){
+        return courseMapper.toDtoPage(courseService.findAll(pageable));
    }
 
-   public List<Room> findAllRoomsAsList(){
-        return roomService.findAllRoomsAsList();
+   public Page<RoomViewDto> findAllRooms(Pageable pageable){
+        return roomMapper.toDtoPage(roomService.findAllRooms(pageable));
    }
 
    public Schedule registerSchedule(ScheduleFormDto dto){

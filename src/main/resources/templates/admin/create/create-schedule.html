@@ -22,7 +22,7 @@
 
         <label class="list-courses">Course:</label>
         <select th:field="*{courseId}">
-            <option th:each="course : ${courses}"
+            <option th:each="course : ${coursesPage.content}"
                     th:value="${course.id}"
                     th:text="${course.courseName}">
             </option>
@@ -30,7 +30,7 @@
 
         <label class="list-groups">Group:</label>
         <select th:field="*{groupId}">
-            <option th:each="group : ${groups}"
+            <option th:each="group : ${groupsPage.content}"
                     th:value="${group.id}"
                     th:text="${group.groupName}">
             </option>
@@ -38,7 +38,7 @@
 
         <label class="list-teachers">Academic Advisor:</label>
         <select th:field="*{teacherId}">
-            <option th:each="teacher : ${teachers}"
+            <option th:each="teacher : ${teachersPage.content}"
                     th:value="${teacher.id}"
                     th:text="${teacher.lastName}">
             </option>
@@ -46,7 +46,7 @@
 
         <label class="list-rooms">Room number:</label>
         <select th:field="*{roomId}">
-            <option th:each="room : ${rooms}"
+            <option th:each="room : ${roomsPage.content}"
                     th:value="${room.id}"
                     th:text="${room.roomNumber}">
             </option>

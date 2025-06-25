@@ -48,8 +48,12 @@ public class GroupService {
 
     }
 
-    public List<Group> findAllGroups(){
+    public List<Group> findAllGroupsAsList(){
         return groupRepository.findAll();
+    }
+
+    public Page<Group> findAllGroups(Pageable pageable){
+        return groupRepository.findAll(pageable);
     }
 
     public Group findGroupById(Long groupId) {
