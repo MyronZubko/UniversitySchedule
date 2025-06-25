@@ -55,9 +55,6 @@ public class TeacherService {
                 orElseThrow(() -> new EntityNotFoundException("Teacher with ID " + id + " not found"));
     }
     public Teacher getReferenceById(Long teacherId) {
-        if (!teacherRepository.existsById(teacherId)) {
-            throw new EntityNotFoundException("Teacher with ID " + teacherId + " not found");
-        }
         return teacherRepository.getReferenceById(teacherId);
     }
 

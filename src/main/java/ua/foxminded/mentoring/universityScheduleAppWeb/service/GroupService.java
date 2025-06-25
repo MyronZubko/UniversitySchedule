@@ -63,9 +63,6 @@ public class GroupService {
     }
 
     public Group getReferenceById(Long groupId) {
-        if (!groupRepository.existsById(groupId)) {
-            throw new EntityNotFoundException("Group with ID " + groupId + " not found");
-        }
         return groupRepository.getReferenceById(groupId);
     }
 

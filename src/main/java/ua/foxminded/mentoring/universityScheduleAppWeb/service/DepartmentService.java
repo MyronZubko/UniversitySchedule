@@ -41,9 +41,6 @@ public class DepartmentService {
     }
 
     public Department getReferenceById(Long departmentId) {
-        if (!departmentRepository.existsById(departmentId)) {
-            throw new EntityNotFoundException("Department with ID " + departmentId + " not found");
-        }
         return departmentRepository.getReferenceById(departmentId);
     }
 

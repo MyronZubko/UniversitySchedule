@@ -68,7 +68,6 @@ public class StudentService {
     public List<Student> findByCoursesCourseName(String courseName) {
         return studentRepository.findByCoursesCourseName(courseName);
     }
-
     public boolean existsByStudentName(String firstName, String lastName) {
         return studentRepository.existsByFirstNameAndLastName(firstName, lastName);
     }

@@ -40,9 +40,6 @@ public class RoomService {
                 .orElseThrow(() -> new EntityNotFoundException("Room with ID " + id + " not found"));
     }
     public Room getReferenceById(Long roomId) {
-        if (!roomRepository.existsById(roomId)) {
-            throw new EntityNotFoundException("Room with ID " + roomId + " not found");
-        }
         return roomRepository.getReferenceById(roomId);
     }
 

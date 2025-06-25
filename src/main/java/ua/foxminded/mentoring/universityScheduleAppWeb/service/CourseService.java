@@ -59,10 +59,8 @@ public class CourseService {
         return courseRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
     }
+
     public Course getReferenceById(Long courseId) {
-        if (!courseRepository.existsById(courseId)) {
-            throw new EntityNotFoundException("Course with ID " + courseId + " not found");
-        }
         return courseRepository.getReferenceById(courseId);
     }
 
