@@ -36,7 +36,7 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-student")
     public String showCreateStudentForm(Model model) {
-        model.addAttribute("studentDto", new StudentFormDto("", "", null,
+        model.addAttribute("studentDto", new StudentFormDto(null, null, null,
                 "", ""));
         model.addAttribute("groups", adminService.findAllGroups());
         return "admin/create/create-student";
@@ -51,8 +51,8 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-teacher")
     public String showCreateTeacherForm(Model model) {
-        model.addAttribute("teacherCreationDto", new TeacherFormDto("", "",
-                null, "", ""));
+        model.addAttribute("teacherCreationDto", new TeacherFormDto(null, null,
+                null, null, null));
         model.addAttribute("departments", adminService.findAllDepartmentAsList());
         return "admin/create/create-teacher";
     }
@@ -66,7 +66,7 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-course")
     public String showCreateCourseForm(Model model) {
-        model.addAttribute("courseFormDto", new CourseFormDto(null, "", "",
+        model.addAttribute("courseFormDto", new CourseFormDto(null, null, null,
                 null, null));
         model.addAttribute("departments", adminService.findAllDepartmentAsList());
         return "admin/create/create-course";
@@ -80,7 +80,7 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-department")
     public String showCreateDepartmentForm(Model model) {
-        model.addAttribute("departmentFormDto", new DepartmentFormDto("", ""));
+        model.addAttribute("departmentFormDto", new DepartmentFormDto(null, null));
         return "admin/create/create-department";
     }
 
@@ -93,7 +93,7 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-group")
     public String showCreateGroupForm(Model model) {
-        model.addAttribute("groupFormDto", new GroupFormDto("", null, null));
+        model.addAttribute("groupFormDto", new GroupFormDto(null, null, null));
         model.addAttribute("departments", adminService.findAllDepartmentAsList());
         model.addAttribute("teachers", adminService.findAllTeachersAsList());
         return "admin/create/create-group";
@@ -107,7 +107,7 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-room")
     public String showCreateRoomForm(Model model) {
-        model.addAttribute("roomFormDto", new RoomFormDto(null, "", ""));
+        model.addAttribute("roomFormDto", new RoomFormDto(null, null, null));
         return "admin/create/create-room";
     }
 
