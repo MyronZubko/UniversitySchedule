@@ -106,11 +106,5 @@ public class DepartmentService {
         }
     }
 
-    public Department registerDepartment(DepartmentFormDto dto){
-        return departmentMapper.toEntity(dto);
-    }
-
-
-
 
 }

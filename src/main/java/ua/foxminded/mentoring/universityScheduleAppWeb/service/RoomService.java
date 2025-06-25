@@ -93,7 +93,4 @@ public class RoomService {
         }
     }
 
-    public Room registerRoom(RoomFormDto dto){
-        return roomMapper.toEntity(dto);
-    }
 }

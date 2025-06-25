@@ -91,7 +91,7 @@ public class AdminController {
 
     @PostMapping("/admin/create/create-department")
     public String createDepartment(@ModelAttribute("departmentFormDto") DepartmentFormDto dto) {
-        adminService.createDepartment(adminService.registerDepartment(dto));
+        adminService.createDepartment(adminService.DepartmentDtoToEntity(dto));
         return "redirect:/admin/dashboard";
     }
 
@@ -120,7 +120,7 @@ public class AdminController {
 
     @PostMapping("/admin/create/create-room")
     public String createRoom(@ModelAttribute("roomFormDto") RoomFormDto dto) {
-        adminService.createRoom(adminService.registerRoom(dto));
+        adminService.createRoom(adminService.RoomDtoToEntity(dto));
         return "redirect:/admin/dashboard";
     }
 

@@ -7,7 +7,6 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.*;
 
-import java.util.List;
 @Service
 public class AdminService {
 
@@ -99,8 +98,8 @@ public class AdminService {
         return departmentService.createDepartment(department);
    }
 
-   public Department registerDepartment(DepartmentFormDto dto){
-        return departmentService.registerDepartment(dto);
+   public Department DepartmentDtoToEntity(DepartmentFormDto dto){
+        return departmentMapper.toEntity(dto);
    }
 
    public Page<TeacherViewDto> findAllTeachers(Pageable pageable){
@@ -119,8 +118,8 @@ public class AdminService {
         return roomService.createRoom(room);
    }
 
-   public Room registerRoom(RoomFormDto dto){
-        return roomService.registerRoom(dto);
+   public Room RoomDtoToEntity(RoomFormDto dto){
+        return roomMapper.toEntity(dto);
    }
 
    public Page<CourseViewDto> findAllCourses(Pageable pageable){
