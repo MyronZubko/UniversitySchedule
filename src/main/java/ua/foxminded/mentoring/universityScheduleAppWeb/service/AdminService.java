@@ -60,7 +60,7 @@ public class AdminService {
         return groupMapper.toDtoPage(groupService.findAllGroups(pageable));
     }
 
-    public Student registerNewStudent(StudentFormDto dto) {
+    public StudentViewDto registerNewStudent(StudentFormDto dto) {
         return studentService.convertAndSaveStudent(dto);
     }
 
@@ -68,30 +68,32 @@ public class AdminService {
         return departmentMapper.toDtoPage(departmentService.findAllDepartment(pageable));
     }
 
-    public void registerNewTeacher(TeacherFormDto dto) {
-        teacherService.convertAndSaveTeacher(dto);
+    public TeacherViewDto registerNewTeacher(TeacherFormDto dto) {
+        return teacherService.convertAndSaveTeacher(dto);
     }
 
-    public Course registerNewCourse(CourseFormDto dto) {
+    public CourseViewDto registerNewCourse(CourseFormDto dto) {
         return courseService.convertAndSaveCourse(dto);
     }
 
-    public Department registerNewDepartment(DepartmentFormDto dto) {
+    public DepartmentViewDto registerNewDepartment(DepartmentFormDto dto) {
         Department department = departmentMapper.toEntity(dto);
-        return departmentService.createDepartment(department);
+        Department savedDepartment = departmentService.createDepartment(department);
+        return departmentMapper.toDto(savedDepartment);
     }
 
     public Page<TeacherViewDto> findAllTeachers(Pageable pageable) {
         return teacherMapper.toDtoPage(teacherService.findAllTeacher(pageable));
     }
 
-    public Group registerNewGroup(GroupFormDto dto) {
+    public GroupViewDto registerNewGroup(GroupFormDto dto) {
         return groupService.convertAndSaveGroup(dto);
     }
 
-    public Room registerNewRoom(RoomFormDto dto) {
+    public RoomViewDto registerNewRoom(RoomFormDto dto) {
         Room room = roomMapper.toEntity(dto);
-        return roomService.createRoom(room);
+        Room savedRoom = roomService.createRoom(room);
+        return roomMapper.toDto(savedRoom);
     }
 
     public Page<CourseViewDto> findAllCourses(Pageable pageable) {

@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
@@ -123,11 +124,12 @@ public class StudentService {
 
     @Transactional
     @Secured("ROLE_ADMIN")
-    public Student convertAndSaveStudent(StudentFormDto dto){
+    public StudentViewDto convertAndSaveStudent(StudentFormDto dto){
        Group group = groupService.getReferenceById(dto.groupId());
 
         Student student = studentMapper.toEntity(dto,group);
-        return createStudent(student);
+        Student savedStudent = createStudent(student);
+        return studentMapper.toDto(savedStudent);
     }
 
 }

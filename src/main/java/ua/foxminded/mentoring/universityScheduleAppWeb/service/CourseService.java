@@ -11,6 +11,7 @@ import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
@@ -170,11 +171,13 @@ public class CourseService {
     }
     @Transactional
     @Secured("ROLE_ADMIN")
-    public Course convertAndSaveCourse(CourseFormDto dto){
+    public CourseViewDto convertAndSaveCourse(CourseFormDto dto){
         Department department = departmentService.getReferenceById(dto.departmentId());
 
         Course course = courseMapper.toEntity(dto, department);
-        return createCourse(course);
+        Course savedCourse = createCourse(course);
+        return courseMapper.toDto(savedCourse);
+
     }
 
 }

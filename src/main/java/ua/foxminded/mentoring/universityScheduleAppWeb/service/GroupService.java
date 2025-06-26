@@ -11,6 +11,7 @@ import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
@@ -113,12 +114,11 @@ public class GroupService {
     }
     @Transactional
     @Secured("ROLE_ADMIN")
-    public Group convertAndSaveGroup(GroupFormDto dto){
+    public GroupViewDto convertAndSaveGroup(GroupFormDto dto){
         Department department = departmentService.getReferenceById(dto.departmentId());
         Teacher teacher = teacherService.getReferenceById(dto.teacherId());
-
         Group group = groupMapper.toEntity(dto, teacher, department);
-
-        return createGroup(group);
+        Group savedGroup = createGroup(group);
+        return groupMapper.toDto(savedGroup);
     }
 }
