@@ -70,7 +70,7 @@ public class GroupService {
         return groupRepository.existsById(groupId);
     }
 
-    @Transactional
+
     @Secured("ROLE_ADMIN")
     public Group createGroup(Group group) {
 
@@ -111,11 +111,14 @@ public class GroupService {
         existing.setDepartment(updatedGroup.getDepartment());
         return existing;
     }
-
-    public Group registerGroup(GroupFormDto dto){
+    @Transactional
+    @Secured("ROLE_ADMIN")
+    public Group convertAndSaveGroup(GroupFormDto dto){
         Department department = departmentService.getReferenceById(dto.departmentId());
         Teacher teacher = teacherService.getReferenceById(dto.teacherId());
 
-        return groupMapper.toEntity(dto, teacher, department);
+        Group group = groupMapper.toEntity(dto, teacher, department);
+
+        return createGroup(group);
     }
 }

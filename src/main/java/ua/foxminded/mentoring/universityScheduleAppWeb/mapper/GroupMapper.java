@@ -25,5 +25,6 @@ public interface GroupMapper {
 
     @Mapping(source = "teacher", target = "academicAdvisor")
     @Mapping(target = "id", ignore = true)
+    @Mapping(source = "department", target = "department")
     Group toEntity(GroupFormDto dto, Teacher teacher, Department department);
 }

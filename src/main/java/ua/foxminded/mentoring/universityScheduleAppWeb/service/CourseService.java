@@ -13,10 +13,8 @@ import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
-import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.CourseRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 
@@ -81,7 +79,7 @@ public class CourseService {
         return courseRepository.existsByIdAndStudentsId(courseId, studentId);
     }
 
-    @Transactional
+
     @Secured("ROLE_ADMIN")
     public Course createCourse(Course course) {
 
@@ -170,11 +168,13 @@ public class CourseService {
     public List<Course> findCoursesByTeacherInstructorId(Long teacherId) {
         return courseRepository.findByTeacherInstructorId(teacherId);
     }
-
-    public Course registerCourse(CourseFormDto dto){
+    @Transactional
+    @Secured("ROLE_ADMIN")
+    public Course convertAndSaveCourse(CourseFormDto dto){
         Department department = departmentService.getReferenceById(dto.departmentId());
 
-        return courseMapper.toEntity(dto, department);
+        Course course = courseMapper.toEntity(dto, department);
+        return createCourse(course);
     }
 
 }

@@ -10,8 +10,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomFormDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.RoomMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.RoomRepository;

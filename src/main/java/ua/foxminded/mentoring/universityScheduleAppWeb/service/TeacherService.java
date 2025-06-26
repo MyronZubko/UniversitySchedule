@@ -13,7 +13,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
@@ -109,12 +108,12 @@ public class TeacherService {
         }
     }
 
-    @Transactional
+
     @Secured("ROLE_ADMIN")
     public Teacher createTeacher(Teacher teacher) {
 
-        Role studentRole = roleService.getByName("TEACHER");
-        teacher.setRoles(Set.of(studentRole));
+        Role teacherRole = roleService.getByName("TEACHER");
+        teacher.setRoles(Set.of(teacherRole));
         teacher.setPassword(passwordEncoder.encode(teacher.getPassword()));
         try {
             Teacher savedTeacher = teacherRepository.save(teacher);
@@ -142,21 +141,15 @@ public class TeacherService {
         return existing;
 
     }
-
-    public Teacher registerTeacher(TeacherFormDto dto){
+    @Transactional
+    @Secured("ROLE_ADMIN")
+    public void convertAndSaveTeacher(TeacherFormDto dto){
 
         Department department = departmentService.getReferenceById(dto.departmentId());
 
-        String encodedPassword = passwordEncoder.encode(dto.password());
+        Teacher teacher = teacherMapper.toEntity(dto, department);
 
-        TeacherFormDto secureDto = new TeacherFormDto(
-                dto.firstName(),
-                dto.lastName(),
-                dto.departmentId(),
-                dto.userName(),
-                encodedPassword
-        );
-       return teacherMapper.toEntity(secureDto, department);
+        createTeacher(teacher);
     }
 
 

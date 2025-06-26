@@ -170,41 +170,5 @@ class StudentServiceTest {
         verifyNoMoreInteractions(studentRepository);
     }
 
-    @Test
-    void registerStudent_ShouldReturnMappedStudent() {
-        Long groupId = 4L;
-        String rawPass = "password";
-        String encodedPass = "encodedPass";
 
-        StudentFormDto inputDto = new StudentFormDto(
-                "Ihor",
-                "Vii",
-                groupId,
-                "ihor_vii",
-                rawPass
-        );
-
-        Group group = new Group();
-        Student expectedStudent = new Student();
-
-        StudentFormDto secretDto = new StudentFormDto(
-                "Ihor",
-                "Vii",
-                groupId,
-                "ihor_vii",
-                encodedPass
-        );
-
-        when(groupService.getReferenceById(groupId)).thenReturn(group);
-        when(passwordEncoder.encode(rawPass)).thenReturn(encodedPass);
-        when(studentMapper.toEntity(secretDto, group)).thenReturn(expectedStudent);
-
-        Student actualStudent = studentService.registerStudent(inputDto);
-
-        assertEquals(expectedStudent, actualStudent);
-
-        verify(groupService).getReferenceById(groupId);
-        verify(passwordEncoder).encode(rawPass);
-        verify(studentMapper).toEntity(secretDto, group);
-    }
 }

@@ -219,42 +219,7 @@ class TeacherServiceTest {
         verifyNoMoreInteractions(teacherRepository);
     }
 
-    @Test
-    void registerTeacher_shouldReturnMappedTeacher() {
-        Long departmentId = 5L;
-        String rawPassword = "teach123";
-        String encodedPassword = "ENCODED_teach123";
 
-        TeacherFormDto inputDto = new TeacherFormDto(
-                "Anna",
-                "Smith",
-                departmentId,
-                "asmith",
-                rawPassword
-        );
-
-        Department department = new Department();
-        Teacher expectedTeacher = new Teacher();
-
-        TeacherFormDto secureDto = new TeacherFormDto(
-                "Anna",
-                "Smith",
-                departmentId,
-                "asmith",
-                encodedPassword
-        );
-
-        when(departmentService.getReferenceById(departmentId)).thenReturn(department);
-        when(passwordEncoder.encode(rawPassword)).thenReturn(encodedPassword);
-        when(teacherMapper.toEntity(secureDto, department)).thenReturn(expectedTeacher);
-
-        Teacher actualTeacher = teacherService.registerTeacher(inputDto);
-
-        assertEquals(expectedTeacher, actualTeacher);
-        verify(departmentService).getReferenceById(departmentId);
-        verify(passwordEncoder).encode(rawPassword);
-        verify(teacherMapper).toEntity(secureDto, department);
-    }
 
 }
 

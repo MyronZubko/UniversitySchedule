@@ -17,30 +17,26 @@ public class AdminService {
     private final DepartmentService departmentService;
     private final CourseService courseService;
     private final RoomService roomService;
-
     private final ScheduleService scheduleService;
-
     private final GroupMapper groupMapper;
-
     private final DepartmentMapper departmentMapper;
     private final TeacherMapper teacherMapper;
-
     private final CourseMapper courseMapper;
     private final RoomMapper roomMapper;
 
-    public AdminService (AuditLogService auditLogService,
-                           StudentService studentService,
-                           GroupService groupService,
-                           DepartmentService departmentService,
-                           TeacherService teacherService,
-                           CourseService courseService,
-                           RoomService roomService,
-                           ScheduleService scheduleService,
-                         GroupMapper groupMapper,
-                         DepartmentMapper departmentMapper,
-                         TeacherMapper teacherMapper,
-                         CourseMapper courseMapper,
-                         RoomMapper roomMapper) {
+    public AdminService(AuditLogService auditLogService,
+                        StudentService studentService,
+                        GroupService groupService,
+                        DepartmentService departmentService,
+                        TeacherService teacherService,
+                        CourseService courseService,
+                        RoomService roomService,
+                        ScheduleService scheduleService,
+                        GroupMapper groupMapper,
+                        DepartmentMapper departmentMapper,
+                        TeacherMapper teacherMapper,
+                        CourseMapper courseMapper,
+                        RoomMapper roomMapper) {
         this.auditLogService = auditLogService;
         this.studentService = studentService;
         this.groupService = groupService;
@@ -56,86 +52,58 @@ public class AdminService {
         this.roomMapper = roomMapper;
     }
 
-    public Page<AuditDto> getHistory(Pageable pageable){
+    public Page<AuditDto> getHistory(Pageable pageable) {
         return auditLogService.getHistory(pageable);
     }
 
-
-    public Page<GroupViewDto> findAllGroups(Pageable pageable){
+    public Page<GroupViewDto> findAllGroups(Pageable pageable) {
         return groupMapper.toDtoPage(groupService.findAllGroups(pageable));
     }
 
-    public Student registerStudent(StudentFormDto dto){
-        return studentService.registerStudent(dto);
+    public Student registerNewStudent(StudentFormDto dto) {
+        return studentService.convertAndSaveStudent(dto);
     }
 
-    public Student createStudent(Student student){
-        return studentService.createStudent(student);
-    }
-
-
-    public Page<DepartmentViewDto> findAllDepartments(Pageable pageable){
+    public Page<DepartmentViewDto> findAllDepartments(Pageable pageable) {
         return departmentMapper.toDtoPage(departmentService.findAllDepartment(pageable));
     }
 
-    public Teacher registerTeacher(TeacherFormDto dto){
-        return teacherService.registerTeacher(dto);
+    public void registerNewTeacher(TeacherFormDto dto) {
+        teacherService.convertAndSaveTeacher(dto);
     }
 
-    public Teacher createTeacher(Teacher teacher){
-        return teacherService.createTeacher(teacher);
+    public Course registerNewCourse(CourseFormDto dto) {
+        return courseService.convertAndSaveCourse(dto);
     }
 
-   public Course createCourse(Course course){
-        return courseService.createCourse(course);
-   }
-
-   public Course registerCourse(CourseFormDto dto){
-        return courseService.registerCourse(dto);
-   }
-
-   public Department createDepartment(Department department){
+    public Department registerNewDepartment(DepartmentFormDto dto) {
+        Department department = departmentMapper.toEntity(dto);
         return departmentService.createDepartment(department);
-   }
+    }
 
-   public Department DepartmentDtoToEntity(DepartmentFormDto dto){
-        return departmentMapper.toEntity(dto);
-   }
-
-   public Page<TeacherViewDto> findAllTeachers(Pageable pageable){
+    public Page<TeacherViewDto> findAllTeachers(Pageable pageable) {
         return teacherMapper.toDtoPage(teacherService.findAllTeacher(pageable));
-   }
+    }
 
-   public Group createGroup(Group group){
-        return groupService.createGroup(group);
-   }
+    public Group registerNewGroup(GroupFormDto dto) {
+        return groupService.convertAndSaveGroup(dto);
+    }
 
-   public Group registerGroup(GroupFormDto dto){
-        return groupService.registerGroup(dto);
-   }
-
-   public Room createRoom (Room room){
+    public Room registerNewRoom(RoomFormDto dto) {
+        Room room = roomMapper.toEntity(dto);
         return roomService.createRoom(room);
-   }
+    }
 
-   public Room RoomDtoToEntity(RoomFormDto dto){
-        return roomMapper.toEntity(dto);
-   }
-
-   public Page<CourseViewDto> findAllCourses(Pageable pageable){
+    public Page<CourseViewDto> findAllCourses(Pageable pageable) {
         return courseMapper.toDtoPage(courseService.findAll(pageable));
-   }
+    }
 
-   public Page<RoomViewDto> findAllRooms(Pageable pageable){
+    public Page<RoomViewDto> findAllRooms(Pageable pageable) {
         return roomMapper.toDtoPage(roomService.findAllRooms(pageable));
-   }
+    }
 
-   public Schedule registerSchedule(ScheduleFormDto dto){
-        return scheduleService.registerSchedule(dto);
-   }
-
-   public Schedule createSchedule(Schedule schedule){
-        return scheduleService.createSchedule(schedule);
-   }
+    public Schedule registerNewSchedule(ScheduleFormDto dto) {
+        return scheduleService.convertAndSaveSchedule(dto);
+    }
 
 }

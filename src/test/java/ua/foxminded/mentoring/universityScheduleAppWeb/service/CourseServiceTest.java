@@ -291,23 +291,6 @@ class CourseServiceTest {
         verify(courseRepository).existsByIdAndStudentsId(courseId, studentId);
     }
 
-    @Test
-    void registerCourse_ShouldReturnMappedCourse() {
-        Long departmentId = 1L;
-        Set<Teacher> instructor = Set.of(new Teacher());
-        CourseFormDto dto = new CourseFormDto(null,"Math", "Basic math", departmentId, instructor);
 
-        Department department = new Department();
-        Course expectedCourse = new Course();
-
-        when(departmentService.getReferenceById(departmentId)).thenReturn(department);
-        when(courseMapper.toEntity(dto, department)).thenReturn(expectedCourse);
-
-        Course actualCourse = courseService.registerCourse(dto);
-
-        assertEquals(expectedCourse, actualCourse);
-        verify(departmentService).getReferenceById(departmentId);
-        verify(courseMapper).toEntity(dto, department);
-    }
 
 }

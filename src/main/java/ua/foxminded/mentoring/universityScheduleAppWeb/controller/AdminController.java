@@ -10,9 +10,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Schedule;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 
 @Controller
@@ -43,9 +40,8 @@ public class AdminController {
 
     @PostMapping("/admin/create/create-student")
     public String createStudent(@ModelAttribute("studentDto") StudentFormDto dto) {
-        Student student = adminService.registerStudent(dto);
-        adminService.createStudent(student);
-        return "redirect:/create/dashboard";
+        adminService.registerNewStudent(dto);
+        return "redirect:/admin/dashboard";
     }
 
     @GetMapping("/admin/create/create-teacher")
@@ -59,8 +55,7 @@ public class AdminController {
 
     @PostMapping("/admin/create/create-teacher")
     public String createTeacher(@ModelAttribute("teacherCreationDto") TeacherFormDto dto) {
-        Teacher teacher = adminService.registerTeacher(dto);
-        adminService.createTeacher(teacher);
+        adminService.registerNewTeacher(dto);
         return "redirect:/admin/dashboard";
     }
 
@@ -75,7 +70,7 @@ public class AdminController {
 
     @PostMapping("/admin/create/create-course")
     public String createCourse(@ModelAttribute("courseFormDto") CourseFormDto dto) {
-        adminService.createCourse(adminService.registerCourse(dto));
+        adminService.registerNewCourse(dto);
         return "redirect:/admin/dashboard";
     }
 
@@ -88,7 +83,7 @@ public class AdminController {
 
     @PostMapping("/admin/create/create-department")
     public String createDepartment(@ModelAttribute("departmentFormDto") DepartmentFormDto dto) {
-        adminService.createDepartment(adminService.DepartmentDtoToEntity(dto));
+        adminService.registerNewDepartment(dto);
         return "redirect:/admin/dashboard";
     }
 
@@ -105,7 +100,7 @@ public class AdminController {
 
     @PostMapping("/admin/create/create-group")
     public String createGroup(@ModelAttribute("groupFormDto") GroupFormDto dto) {
-        adminService.createGroup(adminService.registerGroup(dto));
+        adminService.registerNewGroup(dto);
         return "redirect:/admin/dashboard";
     }
 
@@ -118,7 +113,7 @@ public class AdminController {
 
     @PostMapping("/admin/create/create-room")
     public String createRoom(@ModelAttribute("roomFormDto") RoomFormDto dto) {
-        adminService.createRoom(adminService.RoomDtoToEntity(dto));
+        adminService.registerNewRoom(dto);
         return "redirect:/admin/dashboard";
     }
 
@@ -139,8 +134,7 @@ public class AdminController {
 
     @PostMapping("/admin/create/create-schedule")
     public String createSchedule(@ModelAttribute("scheduleFormDto") ScheduleFormDto dto) {
-        Schedule schedule = adminService.registerSchedule(dto);
-        adminService.createSchedule(schedule);
+        adminService.registerNewSchedule(dto);
         return "redirect:/admin/dashboard";
     }
 }

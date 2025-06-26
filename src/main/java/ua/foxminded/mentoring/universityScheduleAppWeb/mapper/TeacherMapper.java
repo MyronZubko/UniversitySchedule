@@ -22,5 +22,6 @@ public interface TeacherMapper {
     }
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "department", source = "department")
     Teacher toEntity(TeacherFormDto dto, Department department);
 }

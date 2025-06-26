@@ -21,13 +21,14 @@
         <label>Password:</label>
         <input type="password" th:field="*{password}" required/><br/>
 
-        <select name="list-groups">
-            <th:block th:each="group : ${groupsPage.content}">
-                <option th:value="${group.id}"
-                        th:text="${group.groupName}"></option>
-            </th:block>
-
+       <label class="list-group">Group</label>
+        <select th:field="*{groupId}">
+            <option th:each="group : ${groupsPage.content}"
+                    th:value="${group.id}"
+                    th:utext="${group.groupName}">
+            </option>
         </select>
+
 
         <button type="submit">Create</button>
     </form>

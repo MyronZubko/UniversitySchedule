@@ -120,13 +120,15 @@ public class ScheduleService {
         }
     }
 
-    public Schedule registerSchedule(ScheduleFormDto dto){
+    public Schedule convertAndSaveSchedule(ScheduleFormDto dto){
         Group group = groupService.getReferenceById(dto.groupId());
         Course course = courseService.getReferenceById(dto.courseId());
         Teacher teacher = teacherService.getReferenceById(dto.teacherId());
         Room room = roomService.getReferenceById(dto.roomId());
 
-        return  scheduleMapper.toEntity(dto, course, group, teacher, room);
+        Schedule schedule =  scheduleMapper.toEntity(dto, course, group, teacher, room);
+
+        return createSchedule(schedule);
     }
 
 }

@@ -76,7 +76,7 @@ public class StudentService {
         return studentRepository.existsById(id);
     }
 
-    @Transactional
+
     @Secured("ROLE_ADMIN")
     public Student createStudent(Student student) {
 
@@ -120,21 +120,14 @@ public class StudentService {
             throw ex;
         }
     }
-    public Student registerStudent(StudentFormDto dto){
 
-        Group group = groupService.getReferenceById(dto.groupId());
+    @Transactional
+    @Secured("ROLE_ADMIN")
+    public Student convertAndSaveStudent(StudentFormDto dto){
+       Group group = groupService.getReferenceById(dto.groupId());
 
-        String encodedPassword = passwordEncoder.encode(dto.password());
-
-        StudentFormDto secureDto = new StudentFormDto(
-                dto.firstName(),
-                dto.lastName(),
-                dto.groupId(),
-                dto.userName(),
-                encodedPassword
-        );
-
-         return studentMapper.toEntity(secureDto,group);
+        Student student = studentMapper.toEntity(dto,group);
+        return createStudent(student);
     }
 
 }

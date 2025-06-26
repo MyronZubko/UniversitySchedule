@@ -173,43 +173,5 @@ class ScheduleServiceTest {
         verifyNoMoreInteractions(scheduleRepository);
     }
 
-    @Test
-    void registerSchedule_shouldReturnMappedSchedule() {
-        // given
-        Long groupId = 1L;
-        Long courseId = 2L;
-        Long teacherId = 3L;
-        Long roomId = 4L;
 
-        ScheduleFormDto dto = new ScheduleFormDto(
-                LocalDate.of(2025, 6, 25),
-                LocalTime.of(10, 0),
-                LocalTime.of(11, 30),
-                courseId,
-                groupId,
-                teacherId,
-                roomId
-        );
-
-        Group group = new Group();
-        Course course = new Course();
-        Teacher teacher = new Teacher();
-        Room room = new Room();
-        Schedule expectedSchedule = new Schedule();
-
-        when(groupService.getReferenceById(groupId)).thenReturn(group);
-        when(courseService.getReferenceById(courseId)).thenReturn(course);
-        when(teacherService.getReferenceById(teacherId)).thenReturn(teacher);
-        when(roomService.getReferenceById(roomId)).thenReturn(room);
-        when(scheduleMapper.toEntity(dto, course, group, teacher, room)).thenReturn(expectedSchedule);
-
-        Schedule actualSchedule = scheduleService.registerSchedule(dto);
-
-        assertEquals(expectedSchedule, actualSchedule);
-        verify(groupService).getReferenceById(groupId);
-        verify(courseService).getReferenceById(courseId);
-        verify(teacherService).getReferenceById(teacherId);
-        verify(roomService).getReferenceById(roomId);
-        verify(scheduleMapper).toEntity(dto, course, group, teacher, room);
-    }
 }

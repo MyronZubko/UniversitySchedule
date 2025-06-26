@@ -22,6 +22,7 @@ public interface StudentMapper {
     }
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "group", source = "group")
     Student toEntity(StudentFormDto dto, Group group);
 
 

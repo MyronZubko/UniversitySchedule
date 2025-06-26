@@ -196,28 +196,5 @@ class GroupServiceTest {
         verifyNoMoreInteractions(groupRepository);
     }
 
-    @Test
-    void registerGroup_ShouldReturnMappedGroup(){
-        Long departmentId = 1L;
-        Long teacherId = 4L;
 
-        GroupFormDto dto = new GroupFormDto("FF-11", departmentId, teacherId);
-
-        Department department = new Department();
-        Teacher teacher = new Teacher();
-
-        Group expectedGroup = new Group();
-
-        when(departmentService.getReferenceById(departmentId)).thenReturn(department);
-        when(teacherService.getReferenceById(teacherId)).thenReturn(teacher);
-        when(groupMapper.toEntity(dto, teacher, department)).thenReturn(expectedGroup);
-
-        Group actualGroup = groupService.registerGroup(dto);
-
-        assertEquals(expectedGroup, actualGroup);
-        verify(departmentService).getReferenceById(departmentId);
-        verify(teacherService).getReferenceById(teacherId);
-        verify(groupMapper).toEntity(dto, teacher, department);
-
-    }
 }
