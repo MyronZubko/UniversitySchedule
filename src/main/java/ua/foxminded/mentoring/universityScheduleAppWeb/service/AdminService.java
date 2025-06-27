@@ -104,7 +104,7 @@ public class AdminService {
         return roomMapper.toDtoPage(roomService.findAllRooms(pageable));
     }
 
-    public Schedule registerNewSchedule(ScheduleFormDto dto) {
+    public ScheduleFormDto registerNewSchedule(ScheduleFormDto dto) {
         return scheduleService.convertAndSaveSchedule(dto);
     }
 
