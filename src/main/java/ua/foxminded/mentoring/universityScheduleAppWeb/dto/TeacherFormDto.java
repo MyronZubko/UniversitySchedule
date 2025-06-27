@@ -8,11 +8,11 @@ public record TeacherFormDto(
         String password
 ) {
 
-    public static Builder builder(){
+    public static Builder builder() {
         return new Builder();
     }
 
-    public static class Builder{
+    public static class Builder {
         private String firstName;
         private String lastName;
         private Long departmentId;
@@ -24,26 +24,27 @@ public record TeacherFormDto(
             return this;
         }
 
-        public Builder lastName(String lastName){
+        public Builder lastName(String lastName) {
             this.lastName = lastName;
             return this;
         }
 
-        public Builder departmentId(Long departmentId){
+        public Builder departmentId(Long departmentId) {
             this.departmentId = departmentId;
             return this;
         }
-        public Builder userName(String userName){
+
+        public Builder userName(String userName) {
             this.userName = userName;
             return this;
         }
 
-        public Builder password(String password){
+        public Builder password(String password) {
             this.password = password;
             return this;
         }
 
-        public TeacherFormDto build(){
+        public TeacherFormDto build() {
             return new TeacherFormDto(
                     firstName,
                     lastName,

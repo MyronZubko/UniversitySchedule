@@ -6,7 +6,7 @@ public record RoomFormDto(
         String roomDescription
 ) {
 
-    public static Builder builder(){
+    public static Builder builder() {
         return new Builder();
     }
 
