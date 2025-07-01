@@ -6,9 +6,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 
@@ -69,6 +67,12 @@ public class AdminController {
     public String createCourse(@ModelAttribute("courseFormDto") CourseFormDto dto) {
         adminService.registerNewCourse(dto);
         return "redirect:/admin/dashboard";
+    }
+
+    @PostMapping("/courses/{id}/delete")
+    public String deleteCourse(@PathVariable("id") Long id){
+        adminService.deleteCourseById(id);
+        return "redirect:/courses";
     }
 
     @GetMapping("/admin/create/create-department")
