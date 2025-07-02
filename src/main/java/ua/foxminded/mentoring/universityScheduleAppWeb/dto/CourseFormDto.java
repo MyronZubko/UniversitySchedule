@@ -1,7 +1,5 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
-
 import java.util.Set;
 
 public record CourseFormDto(
@@ -9,7 +7,7 @@ public record CourseFormDto(
         String courseName,
         String courseDescription,
         Long departmentId,
-        Set<Teacher> teacherInstructor
+        Set<Long> teacherInstructorId
 
 
 ) {
@@ -22,7 +20,7 @@ public record CourseFormDto(
         private String courseName;
         private String courseDescription;
         private Long departmentId;
-        private Set<Teacher> teacherInstructor;
+        private Set<Long> teacherInstructorId;
 
 
         public Builder id(Long id) {
@@ -45,8 +43,8 @@ public record CourseFormDto(
             return this;
         }
 
-        public Builder teacherInstructor(Set<Teacher> teacherInstructor) {
-            this.teacherInstructor = teacherInstructor;
+        public Builder teacherInstructorId(Set<Long> teacherInstructorId) {
+            this.teacherInstructorId = teacherInstructorId;
             return this;
         }
 
@@ -56,7 +54,7 @@ public record CourseFormDto(
                     courseName,
                     courseDescription,
                     departmentId,
-                    teacherInstructor
+                    teacherInstructorId
             );
         }
     }

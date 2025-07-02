@@ -12,13 +12,21 @@
     <p><strong>ID:</strong><span th:text="${course.id}"></span></p>
     <p><strong>Description:</strong></p>
     <p th:text="${course.courseDescription}">Course description here</p>
+    <p><strong>Department Id:</strong></p>
+    <p th:text="${course.departmentId}"> Department id here</p>
+    <p><strong>Teacher:</strong></p>
+    <ul>
+        <li th:each="teacher : ${course.teacherInstructorId}"
+            th:text="${teacherId}">Teacher Name</li>
+    </ul>
+
 </div>
 
 <a th:href="@{/courses}" class="btn-secondary">Back to Courses</a>
 
-<div th:replace="fragments/delete-btn :: delete-btn(@{/courses/{id}/delete(id=${course.id})}, 'course')">
+<div th:replace="fragments/delete-btn :: delete-btn(@{/courses/{id}/delete(id=${course.id})}, 'course')"></div>
 
-</div>
+<div th:replace="fragments/edit-btn :: edit-btn(@{/admin/edit/edit-course/{id}(id=${course.id})}, 'course')"></div>
 
 </body>
 </html>

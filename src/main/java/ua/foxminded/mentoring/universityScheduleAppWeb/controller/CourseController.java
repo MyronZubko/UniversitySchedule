@@ -1,13 +1,13 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.controller;
 
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
@@ -34,7 +34,6 @@ public class CourseController {
             Model model) {
         Page<CourseViewDto> page = adminService.
                 findAllCourses(pageable);
-
         model.addAttribute("courses", page.getContent());
         model.addAttribute("page", page);
         return "courses";
@@ -42,7 +41,7 @@ public class CourseController {
 
     @GetMapping("/course-page/{id}")
     public String viewCourse(@PathVariable("id") Long id, Model model){
-        CourseViewDto dto = adminService.findById(id);
+        CourseFormDto dto = adminService.findCourseById(id);
         model.addAttribute("course", dto);
         return "course-page";
     }

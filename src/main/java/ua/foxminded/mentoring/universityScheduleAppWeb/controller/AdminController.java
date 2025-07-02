@@ -69,6 +69,20 @@ public class AdminController {
         return "redirect:/admin/dashboard";
     }
 
+    @GetMapping("/admin/edit/edit-course/{id}")
+    public String showUpdateFormCourse(@PathVariable("id") Long id, Model model, Pageable pageable){
+        model.addAttribute("course", adminService.findCourseById(id));
+        model.addAttribute("departments", adminService.findAllDepartments(pageable));
+        model.addAttribute("teachers", adminService.findAllTeachers(pageable));
+        return "admin/edit/edit-course";
+    }
+
+    @PostMapping("admin/edit/edit-course/{id}")
+    public String updateCourse(@PathVariable("id") Long id, @ModelAttribute("courseUpdateDto") CourseFormDto dto){
+        adminService.updateCourseById(id, dto);
+        return "redirect:/admin/dashboard";
+    }
+
     @PostMapping("/courses/{id}/delete")
     public String deleteCourse(@PathVariable("id") Long id){
         adminService.deleteCourseById(id);
