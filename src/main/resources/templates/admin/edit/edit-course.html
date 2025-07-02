@@ -7,7 +7,7 @@
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 
 <div class="edit-course">
-    <form th:action="@{/admin/edit/edit-course/{id}(id=${courseFormDto.id})}" th:object="${courseFormDto}" method="post">
+    <form th:action="@{/admin/edit/edit-course/{id}(id=${courseUpdateDto.id})}" th:object="${courseUpdateDto}" method="post">
         <div th:replace="fragments/csrf :: csrf-token"></div>
 
         <label>ID</label>
