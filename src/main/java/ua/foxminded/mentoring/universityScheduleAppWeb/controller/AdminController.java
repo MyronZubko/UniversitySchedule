@@ -27,6 +27,20 @@ public class AdminController {
         return "admin/dashboard";
     }
 
+    @GetMapping("/admin/create/create-user")
+    public String showCreateUserForm(Model model, Pageable pageable){
+        model.addAttribute("userCreateDto", new UserCreateDto.Builder().build());
+        model.addAttribute("rolesPage",
+                adminService.findAllRoles(pageable));
+        return "admin/create/create-user";
+    }
+
+    @PostMapping("/admin/create/create-user")
+    public String createUser(@ModelAttribute("UserCreateDto") UserCreateDto dto){
+        adminService.registerNewUser(dto);
+        return "redirect:/admin/dashboard";
+    }
+
     @GetMapping("/admin/create/create-student")
     public String showCreateStudentForm(Model model) {
         model.addAttribute("studentDto", new StudentFormDto.Builder().build());
