@@ -7,7 +7,7 @@ public record CourseFormDto(
         String courseName,
         String courseDescription,
         Long departmentId,
-        Set<Long> teacherInstructorId
+        Set<TeacherViewDto> teacherInstructor
 
 
 ) {
@@ -20,7 +20,7 @@ public record CourseFormDto(
         private String courseName;
         private String courseDescription;
         private Long departmentId;
-        private Set<Long> teacherInstructorId;
+        private Set<TeacherViewDto> teacherInstructor;
 
 
         public Builder id(Long id) {
@@ -43,8 +43,8 @@ public record CourseFormDto(
             return this;
         }
 
-        public Builder teacherInstructorId(Set<Long> teacherInstructorId) {
-            this.teacherInstructorId = teacherInstructorId;
+        public Builder teacherInstructor(Set<TeacherViewDto> teacherInstructor) {
+            this.teacherInstructor = teacherInstructor;
             return this;
         }
 
@@ -54,7 +54,7 @@ public record CourseFormDto(
                     courseName,
                     courseDescription,
                     departmentId,
-                    teacherInstructorId
+                    teacherInstructor
             );
         }
     }

@@ -48,8 +48,8 @@ public record CourseUpdateDto(
             return this;
         }
 
-        public CourseFormDto build() {
-            return new CourseFormDto(
+        public CourseUpdateDto build() {
+            return new CourseUpdateDto(
                     id,
                     courseName,
                     courseDescription,
