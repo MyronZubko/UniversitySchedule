@@ -30,7 +30,7 @@ class CourseMapperTest {
         Course course = CourseTestDataFactory.createDefaultCourse();
         course.setId(123L);
 
-        CourseViewDto dto = mapper.toDto(course);
+        CourseViewDto dto = mapper.toViewDto(course);
 
         assertThat(dto).isNotNull();
         assertThat(dto.id()).isEqualTo(123L);
