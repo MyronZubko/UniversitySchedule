@@ -28,9 +28,5 @@
 
 <div th:replace="fragments/edit-btn :: edit-btn(@{/admin/edit/edit-course/{id}(id=${course.id})}, 'course')"></div>
 
-<div th:replace="fragments/assign-student-to-course-btn :: assign-student-to-course-btn(course=${course})"></div>
-
-<div th:replace="fragments/reassign-student-from-course-btn :: reassign-student-from-course-btn(course=${course})"></div>
-
 </body>
 </html>
