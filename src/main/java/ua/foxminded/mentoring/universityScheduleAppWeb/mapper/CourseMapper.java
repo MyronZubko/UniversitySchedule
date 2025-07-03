@@ -8,7 +8,6 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 
 import java.util.List;
@@ -17,9 +16,8 @@ import java.util.List;
 public interface CourseMapper {
 
     @Mapping(source = "department.id", target = "departmentId")
-    @Mapping(source = "teacherInstructor", target = "teacherInstructor")
+    @Mapping(source = "teacherInstructor", target = "teacherInstructorId", qualifiedByName = "teacherToId")
     CourseFormDto toFormDto(Course course);
-
     @Mapping(source = "department.id", target = "departmentId")
     @Mapping(source = "teacherInstructor", target = "teacherInstructorId", qualifiedByName = "teacherToId")
     CourseUpdateDto toUpdateDto(Course course);
@@ -38,7 +36,4 @@ public interface CourseMapper {
     }
 
 
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "teacherInstructor", ignore = true)
-    Course toEntity(CourseFormDto dto, Department department);
 }

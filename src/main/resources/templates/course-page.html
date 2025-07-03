@@ -16,8 +16,8 @@
     <p th:text="${course.departmentId}"> Department id here</p>
     <p><strong>Teacher:</strong></p>
     <ul>
-        <li th:each="teacher : ${course.teacherInstructor}"
-            th:text="${teacher.firstName + ' ' + teacher.lastName}">Teacher Name</li>
+        <li th:each="teacher : ${course.teacherInstructorId}"
+            th:text="${teacherId}">Teacher Name</li>
     </ul>
 
 </div>

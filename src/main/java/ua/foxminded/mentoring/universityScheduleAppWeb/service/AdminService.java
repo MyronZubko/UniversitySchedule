@@ -114,10 +114,6 @@ public class AdminService {
         Course course = courseService.findByIdWithTeacher(id);
         return courseMapper.toFormDto(course);
     }
-    public CourseUpdateDto findCourseByIdUpdate(Long id){
-        Course course = courseService.findByIdWithTeacher(id);
-        return courseMapper.toUpdateDto(course);
-    }
 
     public CourseUpdateDto updateCourseById(Long id, CourseUpdateDto dto){
         Department department = departmentService.getReferenceById(dto.departmentId());
