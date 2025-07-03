@@ -4,15 +4,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 
@@ -76,7 +70,6 @@ public class AdminController {
     }
 
     @GetMapping("/admin/create/create-course")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     public String showCreateCourseForm(Model model) {
         model.addAttribute("courseFormDto", new CourseFormDto.Builder().build());
         model.addAttribute("departmentsPage",
@@ -85,23 +78,12 @@ public class AdminController {
     }
 
     @PostMapping("/admin/create/create-course")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     public String createCourse(@ModelAttribute("courseFormDto") CourseFormDto dto) {
         adminService.registerNewCourse(dto);
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        boolean isAdmin = authentication.getAuthorities().stream()
-                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
-
-        if (isAdmin){
-            return "redirect:/admin/dashboard";
-        } else {
-            return "redirect:/staff/staff-home";
-        }
-
+        return "redirect:/admin/dashboard";
     }
 
     @GetMapping("/admin/edit/edit-course/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     public String showUpdateFormCourse(@PathVariable("id") Long id, Model model, Pageable pageable){
         model.addAttribute("courseUpdateDto", adminService.findCourseByIdUpdate(id));
         model.addAttribute("departments", adminService.findAllDepartments(pageable));
@@ -112,15 +94,7 @@ public class AdminController {
     @PostMapping("admin/edit/edit-course/{id}")
     public String updateCourse(@PathVariable("id") Long id, @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
         adminService.updateCourseById(id, dto);
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        boolean isAdmin = authentication.getAuthorities().stream()
-                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
-
-        if (isAdmin){
-            return "redirect:/admin/dashboard";
-        } else {
-            return "redirect:/staff/staff-home";
-        }
+        return "redirect:/admin/dashboard";
     }
 
     @PostMapping("/courses/{id}/delete")

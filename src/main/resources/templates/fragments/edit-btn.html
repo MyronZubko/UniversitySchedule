@@ -3,9 +3,7 @@
      th:fragment="edit-btn(editUrl, entityName)"
      class="edit-btn">
 
-    <a sec:authorize="hasAnyRole('ADMIN', 'STAFF')"
+    <a sec:authorize="hasRole('ADMIN')"
           th:href="${editUrl}"
           class="btn btn-edit">Edit [[${entityName}]]</a>
-
-
 </div>

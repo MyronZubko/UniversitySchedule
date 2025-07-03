@@ -91,7 +91,7 @@ public class CourseService {
     }
 
 
-    @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
+    @Secured("ROLE_ADMIN")
     public Course createCourse(Course course) {
 
         try {
@@ -123,7 +123,7 @@ public class CourseService {
     }
 
     @Transactional
-    @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
+    @Secured("ROLE_ADMIN")
     public Course updateCourse(Long id, Course updateCourse) {
         Course existing = courseRepository.findByIdWithTeachers(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
@@ -201,7 +201,7 @@ public class CourseService {
         return courseRepository.findByTeacherInstructorId(teacherId);
     }
     @Transactional
-    @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
+    @Secured("ROLE_ADMIN")
     public CourseViewDto convertAndSaveCourse(CourseFormDto dto){
         Department department = departmentService.getReferenceById(dto.departmentId());
 

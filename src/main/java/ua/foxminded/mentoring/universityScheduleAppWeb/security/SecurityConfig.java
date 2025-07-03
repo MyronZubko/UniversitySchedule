@@ -36,14 +36,9 @@ public class SecurityConfig {
                         .requestMatchers("/", "/index", "/index.html", "/login", "/perform_login",
                                 "/webjars/**", "/css/**"
                         ).permitAll()
-                        .requestMatchers(
-                                "/admin/create/create-course", "/admin/edit/edit-course/*"
-                                ).hasAnyRole("ADMIN", "STAFF")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/student/**").hasRole("STUDENT")
                         .requestMatchers("/teacher/**").hasRole("TEACHER")
-                        .requestMatchers(
-                                "/staff/**").hasRole("STAFF")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -80,8 +75,8 @@ public class SecurityConfig {
             } else if (isTeacher){
                 redirectURL += "/teacher/teacher-home";
             } else if (isStaff) {
-                redirectURL += "/staff/staff-home";
-            }  else {
+                redirectURL += "/staff/home";
+            } else {
                 redirectURL += "/";
             }
 
