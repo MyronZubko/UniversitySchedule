@@ -11,13 +11,17 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
+import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.CourseService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.CourseTestDataFactory;
 
 import java.util.List;
+import java.util.Set;
 
 import static org.hamcrest.Matchers.contains;
 import static org.mockito.ArgumentMatchers.any;
@@ -38,36 +42,59 @@ class CourseControllerTest {
     @MockitoBean
     private CourseMapper courseMapper;
 
-    private Course course;
-    private CourseViewDto dto;
-    private Page<Course> coursePage;
+    @MockitoBean
+    private AdminService adminService;
 
-    @BeforeEach
-    void setUp() {
-        course = CourseTestDataFactory.createDefaultCourse();
+
+    @Test
+    void listCourses_ShouldReturnViewWithModelAttributes() throws Exception {
+        Course course = CourseTestDataFactory.createDefaultCourse();
         course.setId(7L);
-
-        dto = new CourseViewDto(
+        CourseViewDto dto = new CourseViewDto(
                 7L,
                 course.getCourseName(),
                 course.getCourseDescription()
         );
+        Page<Course> coursePage = new PageImpl<>(List.of(course));
 
-        coursePage = new PageImpl<>(List.of(course));
+        Page<CourseViewDto> dtoPage = new PageImpl<>(List.of(dto));
+        when(adminService.findAllCourses(any(Pageable.class))).thenReturn(dtoPage);
 
-        when(courseService.findAll(any(Pageable.class))).thenReturn(coursePage);
-        when(courseMapper.toViewDto(course)).thenReturn(dto);
-    }
-
-    @Test
-    void listCourses_ShouldReturnViewWithModelAttributes() throws Exception {
         mockMvc.perform(get("/courses"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("courses"))
                 .andExpect(model().attributeExists("courses", "page"))
                 .andExpect(model().attribute("courses", contains(dto)));
 
-        verify(courseService).findAll(any(Pageable.class));
-        verify(courseMapper).toViewDto(course);
+        verify(adminService).findAllCourses(any(Pageable.class));
+    }
+
+    @Test
+    void viewCourse_ShouldReturnViewWithModelAttribute() throws Exception{
+
+         TeacherViewDto teacherDto = new TeacherViewDto(
+                1L,
+                "Igor",
+                "Lytvyn",
+                "Grifindor"
+        );
+
+         CourseFormDto dto =  CourseFormDto.builder()
+                        .id(1L)
+                        .courseName("Math")
+                        .courseDescription("Math description")
+                        .departmentId(3L)
+                        .teacherInstructor(Set.of(teacherDto))
+                        .build();
+
+        when(adminService.findCourseById(any(Long.class))).thenReturn(dto);
+        mockMvc.perform(get("/course-page/1"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("course-page"))
+                .andExpect(model().attributeExists("course"))
+                .andExpect(model().attribute("course", dto));
+
+        verify(adminService).findCourseById(any(Long.class));
+
     }
 }
