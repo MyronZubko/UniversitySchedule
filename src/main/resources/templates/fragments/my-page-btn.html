@@ -7,7 +7,11 @@
        class="btn-home">My Page
     </a>
     <a sec:authorize="hasRole('STUDENT')"
-       th:href="@{/student/home}"
+       th:href="@{/student/student-home}"
+       class="btn-home">My Page
+    </a>
+    <a sec:authorize="hasRole('TEACHER')"
+       th:href="@{/teacher/teacher-home}"
        class="btn-home">My Page
     </a>
 
