@@ -5,7 +5,6 @@ import org.mapstruct.Mapping;
 import org.mapstruct.Named;
 import org.springframework.data.domain.Page;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
@@ -18,9 +17,6 @@ public interface CourseMapper {
     @Mapping(source = "department.id", target = "departmentId")
     @Mapping(source = "teacherInstructor", target = "teacherInstructorId", qualifiedByName = "teacherToId")
     CourseFormDto toFormDto(Course course);
-    @Mapping(source = "department.id", target = "departmentId")
-    @Mapping(source = "teacherInstructor", target = "teacherInstructorId", qualifiedByName = "teacherToId")
-    CourseUpdateDto toUpdateDto(Course course);
 
     CourseViewDto toViewDto(Course course);
 

@@ -115,11 +115,11 @@ public class AdminService {
         return courseMapper.toFormDto(course);
     }
 
-    public CourseUpdateDto updateCourseById(Long id, CourseUpdateDto dto){
+    public CourseFormDto updateCourseById(Long id, CourseFormDto dto){
         Department department = departmentService.getReferenceById(dto.departmentId());
         Course course = courseManualMapper.toEntityManual(dto, department);
         Course updateCourse = courseService.updateCourse(id, course);
-        return courseMapper.toUpdateDto(updateCourse);
+        return courseMapper.toFormDto(updateCourse);
     }
 
     public Page<RoomViewDto> findAllRooms(Pageable pageable) {
