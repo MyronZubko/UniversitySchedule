@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <div th:replace="fragments/head :: head('Course view')"></div>
 <body class="course-page">
 
@@ -18,8 +17,7 @@
     <p><strong>Teacher:</strong></p>
     <ul>
         <li th:each="teacher : ${course.teacherInstructor}"
-            th:text="${teacher.firstName + ' ' + teacher.lastName}">Teacher Name
-        </li>
+            th:text="${teacher.firstName + ' ' + teacher.lastName}">Teacher Name</li>
     </ul>
 
 </div>
@@ -30,10 +28,9 @@
 
 <div th:replace="fragments/edit-btn :: edit-btn(@{/admin/edit/edit-course/{id}(id=${course.id})}, 'course')"></div>
 
-<sec:authorize access="hasRole('ROLE_STAFF')">
-    <div th:replace="fragments/assign-student-to-course-btn :: assign-student-to-course-btn(course=${course})"></div>
+<div th:replace="fragments/assign-student-to-course-btn :: assign-student-to-course-btn(course=${course})"></div>
 
-    <div th:replace="fragments/reassign-student-from-course-btn :: reassign-student-from-course-btn(course=${course})"></div>
-</sec:authorize>
+<div th:replace="fragments/reassign-student-from-course-btn :: reassign-student-from-course-btn(course=${course})"></div>
+
 </body>
 </html>
