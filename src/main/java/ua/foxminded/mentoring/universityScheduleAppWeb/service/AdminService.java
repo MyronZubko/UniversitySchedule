@@ -100,16 +100,6 @@ public class AdminService {
         return courseMapper.toDtoPage(courseService.findAll(pageable));
     }
 
-    public void deleteCourseById(Long id){
-        courseService.deleteCourseById(id);
-    }
-
-    public CourseViewDto  findById(Long id){
-        Course course = courseService.findById(id);
-        return courseMapper.toDto(course);
-    }
-
-
     public Page<RoomViewDto> findAllRooms(Pageable pageable) {
         return roomMapper.toDtoPage(roomService.findAllRooms(pageable));
     }

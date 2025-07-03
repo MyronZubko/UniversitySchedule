@@ -83,7 +83,6 @@ public class StudentService {
 
         Role studentRole = roleService.getByName("STUDENT");
         student.setRoles(Set.of(studentRole));
-        student.setPassword(passwordEncoder.encode(student.getPassword()));
 
         try {
             Student savedStudent = studentRepository.save(student);
@@ -126,7 +125,7 @@ public class StudentService {
     @Transactional
     @Secured("ROLE_ADMIN")
     public StudentViewDto convertAndSaveStudent(StudentFormDto dto){
-        Group group = groupService.getReferenceById(dto.groupId());
+       Group group = groupService.getReferenceById(dto.groupId());
 
         Student student = studentMapper.toEntity(dto,group);
         Student savedStudent = createStudent(student);

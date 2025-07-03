@@ -37,8 +37,6 @@ public class SecurityConfig {
                                 "/webjars/**", "/css/**"
                         ).permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/student/**").hasRole("STUDENT")
-                        .requestMatchers("/teacher/**").hasRole("TEACHER")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -63,19 +61,11 @@ public class SecurityConfig {
                     .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
             boolean isStudent = authentication.getAuthorities().stream()
                     .anyMatch(a -> a.getAuthority().equals("ROLE_STUDENT"));
-            boolean isTeacher = authentication.getAuthorities().stream()
-                    .anyMatch(a -> a.getAuthority().equals("ROLE_TEACHER"));
-            boolean isStaff = authentication.getAuthorities().stream()
-                    .anyMatch(a -> a.getAuthority().equals("ROLE_STAFF"));
 
             if (isAdmin) {
                 redirectURL += "/admin/dashboard";
             } else if (isStudent) {
-                redirectURL += "/student/student-home";
-            } else if (isTeacher){
-                redirectURL += "/teacher/teacher-home";
-            } else if (isStaff) {
-                redirectURL += "/staff/home";
+                redirectURL += "/student/home";
             } else {
                 redirectURL += "/";
             }

@@ -6,7 +6,6 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StudentService;
@@ -32,10 +31,5 @@ public class StudentController {
         model.addAttribute("students", page.getContent());
         model.addAttribute("page", page);
         return "students";
-    }
-
-    @GetMapping("/student/student-home")
-    public String studentHome(){
-        return "student/student-home";
     }
 }
