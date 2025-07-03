@@ -127,7 +127,7 @@ position: fixed;
 
 .edit-btn{
 position: fixed;
-    top: 450px;
+    top: 500px;
     right: 30px;
     width: 100px;
     background: rgba(128,128,128,0.8);
@@ -145,9 +145,45 @@ position: fixed;
         color: #fff;
 }
 
+.assign-student-to-course-btn{
+    position: fixed;
+    top: 320px;
+    right: 30px;
+    width: 100px;
+    background: rgba(128,128,128,0.8);
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    font: inherit;
+}
+
+.reassign-student-from-course-btn{
+    position: fixed;
+    top: 400px;
+    right: 30px;
+    width: 100px;
+    background: rgba(128,128,128,0.8);
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    font: inherit;
+}
+
+.assign-student-to-course-btn:hover,
+.reassign-student-from-course-btn:hover{
+ background: rgba(100,100,100,0.9);
+        color: #fff;
+}
+
 .delete-btn{
 position: fixed;
-    top: 600px;
+    top: 650px;
     right: 30px;
     width: 100px;
 }
@@ -430,11 +466,7 @@ position: fixed;
 
 .list-groups{
     margin-top: 20px;
-
 }
-
-
-
 
 .create-teacher,
 .create-room,
@@ -443,7 +475,8 @@ position: fixed;
 .create-department,
 .create-schedule,
 .edit-course,
-.create-user
+.create-user,
+.assign-student
 {
     max-width: 400px;
     margin: 150px auto;
@@ -467,7 +500,8 @@ position: fixed;
 .edit-course input[type="number"],
 .edit-course input[type="text"],
 .create-user input[type="text"],
-.create-user input[type="password"]
+.create-user input[type="password"],
+.assign-student input[type="number"]
 {
     width: 100%;
     font-size: 1rem;
@@ -483,7 +517,8 @@ position: fixed;
 .create-department button,
 .create-schedule button,
 .edit-course button,
-.create-user button
+.create-user button,
+.assign-student button
  {
     padding: 10 px;
     margin-top: 30px;
@@ -505,7 +540,8 @@ position: fixed;
 .create-department button:hover,
 .create-schedule button:hover,
 .edit-course button:hover,
-.create-user button:hover
+.create-user button:hover,
+.assign-student button:hover
 {
     background: rgba(100,100,100,0.9);
 }

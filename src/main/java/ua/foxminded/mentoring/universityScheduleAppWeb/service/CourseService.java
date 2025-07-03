@@ -170,7 +170,7 @@ public class CourseService {
     }
 
     @Transactional
-    @Secured("ROLE_ADMIN")
+    @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
     public void removeStudentFromCourse(Long studentId, Long courseId) {
 
         Student student = studentRepository.getReferenceById(studentId);
