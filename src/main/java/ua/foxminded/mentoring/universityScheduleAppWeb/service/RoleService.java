@@ -1,5 +1,7 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
@@ -19,5 +21,8 @@ public class RoleService {
                 .orElseThrow(() -> new IllegalArgumentException("Role with name " + name + " not found"));
     }
 
+    public Page<Role> findAll(Pageable pageable){
+        return roleRepository.findAll(pageable);
+    }
 
 }
