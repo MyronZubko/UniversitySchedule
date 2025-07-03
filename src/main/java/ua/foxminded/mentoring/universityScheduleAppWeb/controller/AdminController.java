@@ -71,7 +71,7 @@ public class AdminController {
 
     @GetMapping("/admin/edit/edit-course/{id}")
     public String showUpdateFormCourse(@PathVariable("id") Long id, Model model, Pageable pageable){
-        model.addAttribute("courseUpdateDto", adminService.findCourseById(id));
+        model.addAttribute("courseUpdateDto", adminService.findCourseByIdUpdate(id));
         model.addAttribute("departments", adminService.findAllDepartments(pageable));
         model.addAttribute("teachers", adminService.findAllTeachers(pageable));
         return "admin/edit/edit-course";

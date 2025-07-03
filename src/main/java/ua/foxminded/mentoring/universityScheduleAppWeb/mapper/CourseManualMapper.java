@@ -37,20 +37,4 @@ public class CourseManualMapper {
         return course;
     }
 
-    public Course toEntityManual(CourseFormDto dto, Department department) {
-        Course course = new Course();
-        course.setId(dto.id());
-        course.setCourseName(dto.courseName());
-        course.setCourseDescription(dto.courseDescription());
-        course.setDepartment(department);
-
-        if (dto.teacherInstructorId() != null) {
-            Set<Teacher> teachers = dto.teacherInstructorId().stream()
-                    .map(teacherService::getReferenceById)
-                    .collect(Collectors.toSet());
-            course.setTeacherInstructor(teachers);
-        }
-
-        return course;
-    }
 }
