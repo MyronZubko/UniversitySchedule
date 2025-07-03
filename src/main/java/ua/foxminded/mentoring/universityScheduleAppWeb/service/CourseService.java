@@ -15,14 +15,11 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.CourseRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 
 import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 @Service
 @Transactional(readOnly = true)
@@ -32,7 +29,6 @@ public class CourseService {
     private final StudentRepository studentRepository;
     private final DepartmentService departmentService;
     private final CourseMapper courseMapper;
-    private final TeacherService teacherService;
     private final AuditLogService auditLogService;
 
     private static final Logger logger = LoggerFactory.getLogger(CourseService.class);
@@ -41,15 +37,13 @@ public class CourseService {
                          StudentRepository studentRepository,
                          DepartmentService departmentService,
                          CourseMapper courseMapper,
-                         AuditLogService auditLogService,
-                         TeacherService teacherService) {
+                         AuditLogService auditLogService) {
 
         this.courseRepository = courseRepository;
         this.studentRepository = studentRepository;
         this.departmentService = departmentService;
         this.courseMapper = courseMapper;
         this.auditLogService = auditLogService;
-        this.teacherService = teacherService;
     }
 
 
@@ -130,25 +124,8 @@ public class CourseService {
         existing.setCourseName(updateCourse.getCourseName());
         existing.setCourseDescription(updateCourse.getCourseDescription());
         existing.setDepartment(updateCourse.getDepartment());
-
-        for (Teacher teacher : existing.getTeacherInstructor()){
-            teacher.getCourses().remove(existing);
-        }
-
-        existing.getTeacherInstructor().clear();
-
-        Set<Long> teachersIds = updateCourse.getTeacherInstructor().stream()
-                .map(Teacher::getId)
-                .collect(Collectors.toSet());
-
-        Set<Teacher> teachers = teacherService.findTeachersWithCourse(teachersIds);
-
-        for (Teacher teacher : teachers){
-            teacher.getCourses().add(existing);
-            existing.getTeacherInstructor().add(teacher);
-        }
+        existing.setTeacherInstructor(updateCourse.getTeacherInstructor());
         auditLogService.log("UPDATE", "Course");
-        courseRepository.save(existing);
         return existing;
     }
 

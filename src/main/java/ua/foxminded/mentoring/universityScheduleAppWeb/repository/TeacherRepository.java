@@ -1,13 +1,10 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 public interface TeacherRepository extends JpaRepository<Teacher, Long> {
 
@@ -18,7 +15,6 @@ public interface TeacherRepository extends JpaRepository<Teacher, Long> {
     Optional<Teacher> findByFirstNameAndLastName(String firstName, String lastName);
     boolean existsByFirstNameAndLastName(String firstName, String lastName);
     boolean existsByUserName(String userName);
-    @Query("SELECT t FROM Teacher t LEFT JOIN FETCH t.courses WHERE t.id IN :ids")
-    Set<Teacher> findByIdsWithCourses(@Param("ids") Set<Long> ids);
+
 
 }
