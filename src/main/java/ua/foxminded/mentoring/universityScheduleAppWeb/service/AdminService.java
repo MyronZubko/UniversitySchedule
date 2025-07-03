@@ -7,9 +7,6 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.*;
 
-import java.util.Set;
-import java.util.stream.Collectors;
-
 @Service
 public class AdminService {
 
@@ -26,7 +23,6 @@ public class AdminService {
     private final TeacherMapper teacherMapper;
     private final CourseMapper courseMapper;
     private final RoomMapper roomMapper;
-    private final CourseManualMapper courseManualMapper;
 
     public AdminService(AuditLogService auditLogService,
                         StudentService studentService,
@@ -40,8 +36,7 @@ public class AdminService {
                         DepartmentMapper departmentMapper,
                         TeacherMapper teacherMapper,
                         CourseMapper courseMapper,
-                        RoomMapper roomMapper,
-                        CourseManualMapper courseManualMapper) {
+                        RoomMapper roomMapper) {
         this.auditLogService = auditLogService;
         this.studentService = studentService;
         this.groupService = groupService;
@@ -55,7 +50,6 @@ public class AdminService {
         this.teacherMapper = teacherMapper;
         this.courseMapper = courseMapper;
         this.roomMapper = roomMapper;
-        this.courseManualMapper = courseManualMapper;
     }
 
     public Page<AuditDto> getHistory(Pageable pageable) {
@@ -110,17 +104,11 @@ public class AdminService {
         courseService.deleteCourseById(id);
     }
 
-    public CourseFormDto findCourseById(Long id){
-        Course course = courseService.findByIdWithTeacher(id);
-        return courseMapper.toFormDto(course);
+    public CourseViewDto  findById(Long id){
+        Course course = courseService.findById(id);
+        return courseMapper.toDto(course);
     }
 
-    public CourseFormDto updateCourseById(Long id, CourseFormDto dto){
-        Department department = departmentService.getReferenceById(dto.departmentId());
-        Course course = courseManualMapper.toEntityManual(dto, department);
-        Course updateCourse = courseService.updateCourse(id, course);
-        return courseMapper.toFormDto(updateCourse);
-    }
 
     public Page<RoomViewDto> findAllRooms(Pageable pageable) {
         return roomMapper.toDtoPage(roomService.findAllRooms(pageable));

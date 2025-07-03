@@ -15,7 +15,6 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
-import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseManualMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.CourseRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
@@ -30,7 +29,6 @@ public class CourseService {
     private final StudentRepository studentRepository;
     private final DepartmentService departmentService;
     private final CourseMapper courseMapper;
-    private final CourseManualMapper courseManualMapper;
     private final AuditLogService auditLogService;
 
     private static final Logger logger = LoggerFactory.getLogger(CourseService.class);
@@ -39,15 +37,13 @@ public class CourseService {
                          StudentRepository studentRepository,
                          DepartmentService departmentService,
                          CourseMapper courseMapper,
-                         AuditLogService auditLogService,
-                         CourseManualMapper courseManualMapper) {
+                         AuditLogService auditLogService) {
 
         this.courseRepository = courseRepository;
         this.studentRepository = studentRepository;
         this.departmentService = departmentService;
         this.courseMapper = courseMapper;
         this.auditLogService = auditLogService;
-        this.courseManualMapper = courseManualMapper;
     }
 
 
@@ -60,10 +56,6 @@ public class CourseService {
 
     public Course findById(Long id) {
         return courseRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
-    }
-    public Course findByIdWithTeacher(Long id) {
-        return courseRepository.findByIdWithTeachers(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
     }
 
@@ -111,7 +103,6 @@ public class CourseService {
         try {
             courseRepository.deleteById(courseId);
             logger.info("Course with ID {} successfully deleted.", courseId);
-            auditLogService.log("DELETE", "Course");
         } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("Course with ID " + courseId + " not found", ex);
         } catch (DataIntegrityViolationException ex) {
@@ -123,13 +114,10 @@ public class CourseService {
     @Transactional
     @Secured("ROLE_ADMIN")
     public Course updateCourse(Long id, Course updateCourse) {
-        Course existing = courseRepository.findByIdWithTeachers(id)
+        Course existing = courseRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
         existing.setCourseName(updateCourse.getCourseName());
         existing.setCourseDescription(updateCourse.getCourseDescription());
-        existing.setDepartment(updateCourse.getDepartment());
-        existing.setTeacherInstructor(updateCourse.getTeacherInstructor());
-        auditLogService.log("UPDATE", "Course");
         return existing;
     }
 
@@ -186,9 +174,9 @@ public class CourseService {
     public CourseViewDto convertAndSaveCourse(CourseFormDto dto){
         Department department = departmentService.getReferenceById(dto.departmentId());
 
-        Course course = courseManualMapper.toEntityManual(dto, department);
+        Course course = courseMapper.toEntity(dto, department);
         Course savedCourse = createCourse(course);
-        return courseMapper.toViewDto(savedCourse);
+        return courseMapper.toDto(savedCourse);
 
     }
 

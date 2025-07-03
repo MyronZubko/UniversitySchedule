@@ -56,7 +56,7 @@ class CourseControllerTest {
         coursePage = new PageImpl<>(List.of(course));
 
         when(courseService.findAll(any(Pageable.class))).thenReturn(coursePage);
-        when(courseMapper.toViewDto(course)).thenReturn(dto);
+        when(courseMapper.toDto(course)).thenReturn(dto);
     }
 
     @Test
@@ -68,6 +68,6 @@ class CourseControllerTest {
                 .andExpect(model().attribute("courses", contains(dto)));
 
         verify(courseService).findAll(any(Pageable.class));
-        verify(courseMapper).toViewDto(course);
+        verify(courseMapper).toDto(course);
     }
 }

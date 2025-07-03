@@ -103,7 +103,8 @@ table {
     color: #fff;
 }
 
-
+.btn-secondary{
+}
 
 .btn-secondary{
 position: fixed;
@@ -123,26 +124,6 @@ position: fixed;
 .btn-secondary:hover{
  background: rgba(100,100,100,0.9);
     color: #fff;
-}
-
-.edit-btn{
-position: fixed;
-    top: 450px;
-    right: 30px;
-    width: 100px;
-    background: rgba(128,128,128,0.8);
-    margin-bottom: 8px;
-    padding: 10px;
-    border-radius: 5px;
-    text-align: center;
-    text-decoration: none;
-    color: inherit;
-    font: inherit;
-}
-
-.edit-btn:hover{
-     background: rgba(100,100,100,0.9);
-        color: #fff;
 }
 
 .delete-btn{
@@ -441,8 +422,7 @@ position: fixed;
 .create-course,
 .create-group,
 .create-department,
-.create-schedule,
-.edit-course
+.create-schedule
 {
     max-width: 400px;
     margin: 150px auto;
@@ -462,9 +442,7 @@ position: fixed;
 .create-department input[type="text"],
 .create-schedule input[type="date"],
 .create-schedule input[type="time"],
-.create-schedule input[type="number"],
-.edit-course input[type="number"],
-.edit-course input[type="text"]
+.create-schedule input[type="number"]
 {
     width: 100%;
     font-size: 1rem;
@@ -478,8 +456,7 @@ position: fixed;
 .create-course button,
 .create-group button,
 .create-department button,
-.create-schedule button,
-.edit-course button
+.create-schedule button
  {
     padding: 10 px;
     margin-top: 30px;
@@ -499,8 +476,7 @@ position: fixed;
 .create-course button:hover,
 .create-group button:hover,
 .create-department button:hover,
-.create-schedule button:hover,
-.edit-course button:hover
+.create-schedule button:hover
 {
     background: rgba(100,100,100,0.9);
 }
