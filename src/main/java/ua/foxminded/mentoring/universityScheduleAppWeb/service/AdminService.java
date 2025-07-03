@@ -27,12 +27,6 @@ public class AdminService {
     private final CourseMapper courseMapper;
     private final RoomMapper roomMapper;
     private final CourseManualMapper courseManualMapper;
-    private final RoleService roleService;
-    private final RoleMapper roleMapper;
-    private final UserService userService;
-    private final UserMapper userMapper;
-
-    private final UserManualMapper userManualMapper;
 
     public AdminService(AuditLogService auditLogService,
                         StudentService studentService,
@@ -47,12 +41,7 @@ public class AdminService {
                         TeacherMapper teacherMapper,
                         CourseMapper courseMapper,
                         RoomMapper roomMapper,
-                        CourseManualMapper courseManualMapper,
-                        RoleService roleService,
-                        RoleMapper roleMapper,
-                        UserMapper userMapper,
-                        UserService userService,
-                        UserManualMapper userManualMapper) {
+                        CourseManualMapper courseManualMapper) {
         this.auditLogService = auditLogService;
         this.studentService = studentService;
         this.groupService = groupService;
@@ -67,11 +56,6 @@ public class AdminService {
         this.courseMapper = courseMapper;
         this.roomMapper = roomMapper;
         this.courseManualMapper = courseManualMapper;
-        this.roleService = roleService;
-        this.roleMapper = roleMapper;
-        this.userMapper = userMapper;
-        this.userService = userService;
-        this.userManualMapper = userManualMapper;
     }
 
     public Page<AuditDto> getHistory(Pageable pageable) {
@@ -150,13 +134,4 @@ public class AdminService {
         return scheduleService.convertAndSaveSchedule(dto);
     }
 
-    public Page<RoleFormDto> findAllRoles(Pageable pageable) {
-        return roleMapper.toDtoPage(roleService.findAll(pageable));
-    }
-
-    public UserCreateDto registerNewUser(UserCreateDto dto) {
-        User user = userManualMapper.toEntity(dto);
-        User userSaved = userService.createUser(user);
-        return userMapper.toCreateDto(userSaved);
-    }
 }

@@ -442,8 +442,7 @@ position: fixed;
 .create-group,
 .create-department,
 .create-schedule,
-.edit-course,
-.create-user
+.edit-course
 {
     max-width: 400px;
     margin: 150px auto;
@@ -465,9 +464,7 @@ position: fixed;
 .create-schedule input[type="time"],
 .create-schedule input[type="number"],
 .edit-course input[type="number"],
-.edit-course input[type="text"],
-.create-user input[type="text"],
-.create-user input[type="password"]
+.edit-course input[type="text"]
 {
     width: 100%;
     font-size: 1rem;
@@ -482,8 +479,7 @@ position: fixed;
 .create-group button,
 .create-department button,
 .create-schedule button,
-.edit-course button,
-.create-user button
+.edit-course button
  {
     padding: 10 px;
     margin-top: 30px;
@@ -504,8 +500,7 @@ position: fixed;
 .create-group button:hover,
 .create-department button:hover,
 .create-schedule button:hover,
-.edit-course button:hover,
-.create-user button:hover
+.edit-course button:hover
 {
     background: rgba(100,100,100,0.9);
 }
