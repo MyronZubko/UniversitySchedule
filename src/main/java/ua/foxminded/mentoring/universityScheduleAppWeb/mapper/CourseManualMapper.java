@@ -28,9 +28,7 @@ public class CourseManualMapper {
         course.setDepartment(department);
 
         if (dto.teacherInstructorId() != null) {
-            Set<Teacher> teachers = dto.teacherInstructorId().stream()
-                    .map(teacherService::getReferenceById)
-                    .collect(Collectors.toSet());
+            Set<Teacher> teachers = teacherService.findTeachersWithCourse(dto.teacherInstructorId());
             course.setTeacherInstructor(teachers);
         }
 

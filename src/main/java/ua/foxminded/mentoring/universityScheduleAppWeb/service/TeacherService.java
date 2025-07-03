@@ -58,6 +58,11 @@ public class TeacherService {
         return teacherRepository.getReferenceById(teacherId);
     }
 
+    public Set<Teacher> findTeachersWithCourse(Set<Long> ids){
+        return teacherRepository.findByIdsWithCourses(ids);
+
+    }
+
     public Teacher findByFirstNameAndLastName(String firstName, String lastName) {
         return teacherRepository.findByFirstNameAndLastName(firstName, lastName)
                 .orElseThrow(() -> new EntityNotFoundException("Teacher with Name " + firstName + lastName + "not found"));
