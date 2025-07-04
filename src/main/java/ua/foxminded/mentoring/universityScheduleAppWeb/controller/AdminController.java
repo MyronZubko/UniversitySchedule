@@ -77,10 +77,10 @@ public class AdminController {
 
     @GetMapping("/admin/create/create-course")
     @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
-    public String showCreateCourseForm(Model model) {
+    public String showCreateCourseForm(Model model, Pageable pageable) {
         model.addAttribute("courseFormDto", new CourseFormDto.Builder().build());
         model.addAttribute("departmentsPage",
-                adminService.findAllDepartments(PageRequest.of(0, 10)));
+                adminService.findAllDepartments(pageable));
         return "admin/create/create-course";
     }
 
@@ -109,7 +109,8 @@ public class AdminController {
         return "admin/edit/edit-course";
     }
 
-    @PostMapping("admin/edit/edit-course/{id}")
+    @PostMapping("/admin/edit/edit-course/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     public String updateCourse(@PathVariable("id") Long id, @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
         adminService.updateCourseById(id, dto);
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();

@@ -202,12 +202,12 @@ public class CourseService {
     }
     @Transactional
     @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
-    public CourseViewDto convertAndSaveCourse(CourseFormDto dto){
+    public CourseFormDto convertAndSaveCourse(CourseFormDto dto){
         Department department = departmentService.getReferenceById(dto.departmentId());
 
         Course course = courseMapper.toEntity(dto, department);
         Course savedCourse = createCourse(course);
-        return courseMapper.toViewDto(savedCourse);
+        return courseMapper.toFormDto(savedCourse);
 
     }
 

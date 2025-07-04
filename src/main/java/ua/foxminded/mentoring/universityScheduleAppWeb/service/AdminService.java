@@ -94,7 +94,7 @@ public class AdminService {
         return teacherService.convertAndSaveTeacher(dto);
     }
 
-    public CourseViewDto registerNewCourse(CourseFormDto dto) {
+    public CourseFormDto registerNewCourse(CourseFormDto dto) {
         return courseService.convertAndSaveCourse(dto);
     }
 
