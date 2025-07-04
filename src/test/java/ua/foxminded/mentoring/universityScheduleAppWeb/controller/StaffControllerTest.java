@@ -31,15 +31,14 @@ class StaffControllerTest {
     private StaffService staffService;
 
     @Test
-    @DisplayName("GET /staff/staff-home should return staff-home view with logsPage")
     void showStaffHome_ShouldReturnLogsPage() throws Exception {
-        var auditDto = new AuditDto(1L,
+        AuditDto auditDto = new AuditDto(1L,
                 LocalDateTime.of(2025, 7, 4, 10, 0),
                 "testUser",
                 "ASSIGNED_STUDENT",
                 "Course"
         );
-        var page = new PageImpl<>(List.of(auditDto));
+        PageImpl<AuditDto> page = new PageImpl<>(List.of(auditDto));
 
         Mockito.when(staffService.getHistory(any(Pageable.class))).thenReturn(page);
 
@@ -50,7 +49,6 @@ class StaffControllerTest {
     }
 
     @Test
-    @DisplayName("GET /staff/edit/assign-student-to-course/{id} should return correct view and model")
     void showAssignStudent_ShouldReturnViewModelAttributes() throws Exception {
         Long id = 3L;
 
@@ -61,7 +59,6 @@ class StaffControllerTest {
     }
 
     @Test
-    @DisplayName("GET /staff/edit/reassign-student-from-course/{id} should return correct view and model")
     void showReassignStudent_ShouldReturnViewModelAttributes() throws Exception {
         Long id = 5L;
         mockMvc.perform(get("/staff/edit/reassign-student-from-course/{id}", id))
@@ -71,7 +68,6 @@ class StaffControllerTest {
     }
 
     @Test
-    @DisplayName("POST /staff/edit/assign-student-to-course/{id} should call service and redirect")
     void assignStudent_ShouldCallServiceAndRedirect() throws Exception {
         Long courseId = 1L;
         Long studentId = 10L;
@@ -85,7 +81,6 @@ class StaffControllerTest {
     }
 
     @Test
-    @DisplayName("POST /staff/edit/reassign-student-from-course/{id} should call service and redirect")
     void reassignStudent_ShouldCallServiceAndRedirect() throws Exception {
         Long courseId = 2L;
         Long studentId = 20L;
