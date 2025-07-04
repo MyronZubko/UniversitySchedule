@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-<div th:replace="fragments/head :: head('Assign student')"></div>
+<head th:replace="fragments/head :: head('Assign student')"></head>
 <body class="course-page">
 
 <div th:replace="~{fragments/header :: siteHeader('Assign student')}"></div>
@@ -11,7 +11,7 @@
 <div class="assign-student">
 
   <form th:action="@{/staff/edit/assign-student-to-course/{id}(id=${courseId})}" method="post">
-      <div th:replace="fragments/csrf :: csrf-token"></div>
+      <div th:if="${_csrf != null}" th:replace="fragments/csrf :: csrf-token"></div>
 
       <label>Student ID:</label>
       <input type="number" class="studentId" name="studentId" required/><br/>

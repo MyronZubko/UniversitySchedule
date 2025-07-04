@@ -40,6 +40,9 @@ class CourseServiceTest {
     private DepartmentService departmentService;
     @Mock
     private CourseMapper courseMapper;
+
+    @Mock
+    private TeacherService teacherService;
     @InjectMocks
     private CourseService courseService;
 
@@ -139,35 +142,79 @@ class CourseServiceTest {
     @Test
     void updateCourse_WhenFound_ShouldReturnUpdatedCourse() {
         Long id = 11L;
+       Department oldDepartment = Department.builder()
+               .id(1L)
+               .departmentName("Old Department")
+               .build();
+
+       Teacher oldTeacher = Teacher.builder()
+               .id(1L)
+               .firstName("Old Name")
+               .lastName("Old Last Name")
+               .build();
+
         Course existing = Course.builder()
                 .id(id)
                 .courseName("OldName")
                 .courseDescription("OldDesc")
+                .department(oldDepartment)
+                .teacherInstructor(new HashSet<>(Set.of(oldTeacher)))
                 .build();
-        Course updatedData = Course.builder()
-                .courseName("NewName")
-                .courseDescription("NewDesc")
+
+        oldTeacher.setCourses(new HashSet<>(Set.of(existing)));
+
+        Department newDepartment = Department.builder()
+                .id(2L)
+                .departmentName("New Name")
                 .build();
-        when(courseRepository.findById(id)).thenReturn(Optional.of(existing));
-        Course result = courseService.updateCourse(id, updatedData);
+
+        Teacher newTeacher = Teacher.builder()
+                .id(2L)
+                .firstName("New Name")
+                .lastName("New Last Name")
+                .build();
+
+
+        Course updatedCourse = Course.builder()
+                .courseName("New Name")
+                .courseDescription("New Description")
+                .department(newDepartment)
+                .teacherInstructor(Set.of(newTeacher))
+                .build();
+
+        newTeacher.setCourses(new HashSet<>());
+
+
+        when(courseRepository.findByIdWithTeachers(id)).thenReturn(Optional.of(existing));
+        when(teacherService.findTeachersWithCourse(Set.of(2L)))
+                .thenReturn(Set.of(newTeacher));
+
+        Course result = courseService.updateCourse(id, updatedCourse);
         assertNotNull(result);
         assertEquals(id, result.getId());
-        assertEquals("NewName", result.getCourseName());
-        assertEquals("NewDesc", result.getCourseDescription());
-        verify(courseRepository).findById(id);
-        verifyNoMoreInteractions(courseRepository);
+        assertEquals("New Name", result.getCourseName());
+        assertEquals("New Description", result.getCourseDescription());
+        assertEquals(newDepartment, result.getDepartment());
+        assertTrue(result.getTeacherInstructor().contains(newTeacher));
+        assertFalse(result.getTeacherInstructor().contains(oldTeacher));
+
+        verify(courseRepository).findByIdWithTeachers(id);
+        verify(teacherService).findTeachersWithCourse(Set.of(2L));
+        verify(auditLogService).log("UPDATE", "Course");
+        verify(courseRepository).save(existing);
+        verifyNoMoreInteractions(courseRepository, teacherService, auditLogService);
     }
 
     @Test
     void updateCourse_WhenNotFound_ShouldThrowEntityNotFoundException() {
         Long id = 13L;
-        when(courseRepository.findById(id)).thenReturn(Optional.empty());
+        when(courseRepository.findByIdWithTeachers(id)).thenReturn(Optional.empty());
         EntityNotFoundException ex = assertThrows(
                 EntityNotFoundException.class,
                 () -> courseService.updateCourse(id, inputCourse)
         );
         assertTrue(ex.getMessage().contains("Course with ID " + id + " not found"));
-        verify(courseRepository).findById(id);
+        verify(courseRepository).findByIdWithTeachers(id);
         verifyNoMoreInteractions(courseRepository);
     }
 
