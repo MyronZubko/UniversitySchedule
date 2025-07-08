@@ -34,7 +34,8 @@ public class StaffService {
                         DepartmentService departmentService,
                         CourseMapper courseMapper,
                         TeacherService teacherService,
-                        TeacherMapper teacherMapper) {
+                        TeacherMapper teacherMapper,
+                        CourseManualMapper courseManualMapper) {
         this.auditLogService = auditLogService;
         this.courseService = courseService;
         this.departmentMapper = departmentMapper;
@@ -42,6 +43,7 @@ public class StaffService {
         this.courseMapper = courseMapper;
         this.teacherService = teacherService;
         this.teacherMapper = teacherMapper;
+        this.courseManualMapper = courseManualMapper;
     }
 
     public Page<AuditDto> getHistory(Pageable pageable) {
