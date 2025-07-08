@@ -3,10 +3,13 @@ package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.AuditDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseManualMapper;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 
 @Service
 public class StaffService {
@@ -18,14 +21,27 @@ public class StaffService {
     private DepartmentMapper departmentMapper;
     private DepartmentService departmentService;
 
+    private CourseMapper courseMapper;
+
+    private TeacherService teacherService;
+    private TeacherMapper teacherMapper;
+
+    private CourseManualMapper courseManualMapper;
+
     public StaffService(AuditLogService auditLogService,
                         CourseService courseService,
                         DepartmentMapper departmentMapper,
-                        DepartmentService departmentService) {
+                        DepartmentService departmentService,
+                        CourseMapper courseMapper,
+                        TeacherService teacherService,
+                        TeacherMapper teacherMapper) {
         this.auditLogService = auditLogService;
         this.courseService = courseService;
         this.departmentMapper = departmentMapper;
         this.departmentService = departmentService;
+        this.courseMapper = courseMapper;
+        this.teacherService = teacherService;
+        this.teacherMapper = teacherMapper;
     }
 
     public Page<AuditDto> getHistory(Pageable pageable) {
@@ -47,4 +63,23 @@ public class StaffService {
     public CourseFormDto registerNewCourse(CourseFormDto dto) {
         return courseService.convertAndSaveCourse(dto);
     }
+
+    public CourseUpdateDto findCourseByIdUpdate(Long id){
+        Course course = courseService.findByIdWithTeacher(id);
+        return courseMapper.toUpdateDto(course);
+    }
+
+
+    public Page<TeacherViewDto> findAllTeachers(Pageable pageable) {
+        return teacherMapper.toDtoPage(teacherService.findAllTeacher(pageable));
+    }
+
+    public CourseUpdateDto updateCourseById(Long id, CourseUpdateDto dto){
+        Department department = departmentService.getReferenceById(dto.departmentId());
+        Course course = courseManualMapper.toEntityManual(dto, department);
+        Course updateCourse = courseService.updateCourse(id, course);
+        return courseMapper.toUpdateDto(updateCourse);
+    }
+
+
 }

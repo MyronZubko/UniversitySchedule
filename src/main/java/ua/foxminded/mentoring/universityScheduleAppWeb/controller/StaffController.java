@@ -11,6 +11,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.AuditDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StaffService;
 @Controller
 public class StaffController {
@@ -47,43 +48,22 @@ public class StaffController {
 
     }
 
-/*
-    @GetMapping("/admin/edit/edit-course/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
+
+    @GetMapping("/staff/edit/edit-course/{id}")
+    @PreAuthorize("hasRole('STAFF')")
     public String showUpdateFormCourse(@PathVariable("id") Long id, Model model, Pageable pageable){
-        model.addAttribute("courseUpdateDto", adminService.findCourseByIdUpdate(id));
-        model.addAttribute("departments", adminService.findAllDepartments(pageable));
-        model.addAttribute("teachers", adminService.findAllTeachers(pageable));
-        return "admin/edit/edit-course";
-    }*/
-/*
-    @PostMapping("/admin/edit/edit-course/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
-    public String updateCourse(@PathVariable("id") Long id, @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
-        adminService.updateCourseById(id, dto);
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        boolean isAdmin = authentication.getAuthorities().stream()
-                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
-
-        if (isAdmin){
-            return "redirect:/admin/dashboard";
-        } else {
-
-            return "redirect:/staff/staff-home";
-        }
-    }*/
-/*
-    @PostMapping("/courses/{id}/delete")
-    public String deleteCourse(@PathVariable("id") Long id){
-        adminService.deleteCourseById(id);
-        return "redirect:/courses";
+        model.addAttribute("courseUpdateDto", staffService.findCourseByIdUpdate(id));
+        model.addAttribute("departments", staffService.findAllDepartments(pageable));
+        model.addAttribute("teachers", staffService.findAllTeachers(pageable));
+        return "staff/edit/edit-course";
     }
 
-*/
-
-
-
-
+    @PostMapping("/staff/edit/edit-course/{id}")
+    @PreAuthorize("hasAnyRole('STAFF')")
+    public String updateCourse(@PathVariable("id") Long id, @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
+        staffService.updateCourseById(id, dto);
+         return "redirect:/staff/staff-home";
+    }
 
 
 

@@ -28,7 +28,7 @@
 
 <div th:replace="fragments/delete-btn :: delete-btn(@{/courses/{id}/delete(id=${course.id})}, 'course')"></div>
 
-<div th:replace="fragments/edit-btn :: edit-btn(@{/admin/edit/edit-course/{id}(id=${course.id})}, 'course')"></div>
+<div th:replace="fragments/edit-btn :: edit-btn('course')"></div>
 
 <sec:authorize access="hasRole('ROLE_STAFF')">
     <div th:replace="fragments/assign-student-to-course-btn :: assign-student-to-course-btn(course=${course})"></div>
