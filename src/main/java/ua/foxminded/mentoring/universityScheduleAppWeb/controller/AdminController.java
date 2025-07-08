@@ -58,7 +58,7 @@ public class AdminController {
     @PostMapping("/admin/create/create-student")
     public String createStudent(@ModelAttribute("studentDto") StudentFormDto dto) {
         adminService.registerNewStudent(dto);
-        return "redirect:/admin/dashboard";
+        return "redirect: admin/dashboard";
     }
 
     @GetMapping("/admin/create/create-teacher")
@@ -76,7 +76,7 @@ public class AdminController {
     }
 
     @GetMapping("/admin/create/create-course")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
+    @PreAuthorize("hasRole('ADMIN')")
     public String showCreateCourseForm(Model model, Pageable pageable) {
         model.addAttribute("courseFormDto", new CourseFormDto.Builder().build());
         model.addAttribute("departmentsPage",
@@ -85,23 +85,14 @@ public class AdminController {
     }
 
     @PostMapping("/admin/create/create-course")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
+    @PreAuthorize("hasRole('ADMIN')")
     public String createCourse(@ModelAttribute("courseFormDto") CourseFormDto dto) {
         adminService.registerNewCourse(dto);
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        boolean isAdmin = authentication.getAuthorities().stream()
-                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
-
-        if (isAdmin){
-            return "redirect:/admin/dashboard";
-        } else {
-            return "redirect:/staff/staff-home";
-        }
-
+        return "redirect:/admin/dashboard";
     }
 
     @GetMapping("/admin/edit/edit-course/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
+    @PreAuthorize("hasRole('ADMIN')")
     public String showUpdateFormCourse(@PathVariable("id") Long id, Model model, Pageable pageable){
         model.addAttribute("courseUpdateDto", adminService.findCourseByIdUpdate(id));
         model.addAttribute("departments", adminService.findAllDepartments(pageable));
@@ -110,18 +101,10 @@ public class AdminController {
     }
 
     @PostMapping("/admin/edit/edit-course/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
+    @PreAuthorize("hasRole('ADMIN')")
     public String updateCourse(@PathVariable("id") Long id, @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
         adminService.updateCourseById(id, dto);
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        boolean isAdmin = authentication.getAuthorities().stream()
-                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
-
-        if (isAdmin){
-            return "redirect:/admin/dashboard";
-        } else {
-            return "redirect:/staff/staff-home";
-        }
+        return "redirect:/admin/dashboard";
     }
 
     @PostMapping("/courses/{id}/delete")
