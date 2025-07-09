@@ -84,10 +84,10 @@ CREATE TABLE IF NOT EXISTS students_courses (
 );
 
 CREATE TABLE IF NOT EXISTS teachers_courses (
-    teacher_id BIGINT NOT NULL,
     course_id BIGINT NOT NULL,
-    CONSTRAINT fk_teachers_courses_teacher FOREIGN KEY(teacher_id) REFERENCES teachers(id) ON DELETE CASCADE,
-    CONSTRAINT fk_teachers_courses_course FOREIGN KEY(course_id) REFERENCES courses(id) ON DELETE CASCADE
+    teacher_id BIGINT NOT NULL,
+    CONSTRAINT fk_teachers_courses_course FOREIGN KEY(course_id) REFERENCES courses(id) ON DELETE CASCADE,
+    CONSTRAINT fk_teachers_courses_teacher FOREIGN KEY(teacher_id) REFERENCES teachers(id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS user_roles (

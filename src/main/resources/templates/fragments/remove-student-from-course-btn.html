@@ -1,0 +1,11 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+     th:fragment="remove-student-from-course-btn (course)"
+     class="remove-student-from-course-btn">
+    <sec:authorize access="hasRole('ROLE_STAFF')">
+        <a class="remove-student-from-course-btn"
+           th:href="@{/staff/edit/remove-student-from-course/{id}(id=${course.id})}">
+            Remove student
+        </a>
+    </sec:authorize>
+</div>

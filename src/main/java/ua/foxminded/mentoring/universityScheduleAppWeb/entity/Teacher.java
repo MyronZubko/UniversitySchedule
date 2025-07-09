@@ -1,11 +1,15 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.util.HashSet;
 import java.util.Set;
+
 @Entity
 @Table(
         name = "teachers",
@@ -28,12 +32,7 @@ public class Teacher extends User {
     @Column(name = "last_name", nullable = false)
     private String lastName;
 
-    @ManyToMany
-    @JoinTable(
-            name = "teachers_courses",
-            joinColumns = @JoinColumn(name = "teacher_id"),
-            inverseJoinColumns = @JoinColumn(name = "course_id")
-    )
+    @ManyToMany(mappedBy = "teacherInstructor")
     private Set<Course> courses = new HashSet<>();
 
     @OneToOne(mappedBy = "academicAdvisor")

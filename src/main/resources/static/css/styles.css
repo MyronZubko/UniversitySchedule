@@ -160,7 +160,7 @@ position: fixed;
     font: inherit;
 }
 
-.reassign-student-from-course-btn{
+.remove-student-from-course-btn{
     position: fixed;
     top: 400px;
     right: 30px;
@@ -176,7 +176,7 @@ position: fixed;
 }
 
 .assign-student-to-course-btn:hover,
-.reassign-student-from-course-btn:hover{
+.remove-student-from-course-btn:hover{
  background: rgba(100,100,100,0.9);
         color: #fff;
 }

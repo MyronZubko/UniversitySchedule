@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-<div th:replace="fragments/head :: head('Reassign student')"></div>
+<head th:replace="fragments/head :: head('Remove student')"></head>
 <body class="course-page">
 
-<div th:replace="~{fragments/header :: siteHeader('Reassign student')}"></div>
+<div th:replace="~{fragments/header :: siteHeader('Remove student')}"></div>
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
@@ -18,7 +18,7 @@
         <label>Student ID:</label>
         <input type="number" class="studentId" name="studentId" required/><br/>
 
-        <button type="submit">Reassign</button>
+        <button type="submit">Remove student</button>
     </form>
 </div>
 

@@ -20,6 +20,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.CourseRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -56,7 +57,8 @@ public class CourseService {
     public Page<Course> findAll(Pageable pageable) {
         return courseRepository.findAll(pageable);
     }
-    public List<Course> findAll(){
+
+    public List<Course> findAll() {
         return courseRepository.findAll();
     }
 
@@ -64,6 +66,7 @@ public class CourseService {
         return courseRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
     }
+
     public Course findByIdWithTeacher(Long id) {
         return courseRepository.findByIdWithTeachers(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
@@ -125,28 +128,34 @@ public class CourseService {
     @Transactional
     @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
     public Course updateCourse(Long id, Course updateCourse) {
-        Course existing = courseRepository.findByIdWithTeachers(id)
+        Course existing = courseRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
         existing.setCourseName(updateCourse.getCourseName());
         existing.setCourseDescription(updateCourse.getCourseDescription());
         existing.setDepartment(updateCourse.getDepartment());
 
-        for (Teacher teacher : existing.getTeacherInstructor()){
-            teacher.getCourses().remove(existing);
-        }
-
-        existing.getTeacherInstructor().clear();
-
-        Set<Long> teachersIds = updateCourse.getTeacherInstructor().stream()
+        Set<Long> newTeachersIds = updateCourse.getTeacherInstructor().stream()
                 .map(Teacher::getId)
                 .collect(Collectors.toSet());
 
-        Set<Teacher> teachers = teacherService.findTeachersWithCourse(teachersIds);
+        for (Long teacherId : newTeachersIds) {
+            Teacher teacher = teacherService.getReferenceById(teacherId);
 
-        for (Teacher teacher : teachers){
-            teacher.getCourses().add(existing);
-            existing.getTeacherInstructor().add(teacher);
+            if (!existing.getTeacherInstructor().contains(teacher)) {
+                existing.getTeacherInstructor().add(teacher);
+                teacher.getCourses().add(existing);
+            }
         }
+
+        Iterator<Teacher> iterator = existing.getTeacherInstructor().iterator();
+        while (iterator.hasNext()) {
+            Teacher teacher = iterator.next();
+            if (!newTeachersIds.contains(teacher.getId())) {
+                teacher.getCourses().remove(existing);
+                iterator.remove();
+            }
+        }
+
         auditLogService.log("UPDATE", "Course");
         courseRepository.save(existing);
         return existing;
@@ -200,9 +209,10 @@ public class CourseService {
     public List<Course> findCoursesByTeacherInstructorId(Long teacherId) {
         return courseRepository.findByTeacherInstructorId(teacherId);
     }
+
     @Transactional
     @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
-    public CourseFormDto convertAndSaveCourse(CourseFormDto dto){
+    public CourseFormDto convertAndSaveCourse(CourseFormDto dto) {
         Department department = departmentService.getReferenceById(dto.departmentId());
 
         Course course = courseMapper.toEntity(dto, department);
