@@ -75,10 +75,10 @@ public class StaffController {
     }
 
 
-    @GetMapping("/staff/edit/reassign-student-from-course/{id}")
+    @GetMapping("/staff/edit/remove-student-from-course/{id}")
     public String showReassignStudent(@PathVariable("id") Long id, Model model){
         model.addAttribute("courseId", id);
-        return "staff/edit/reassign-student-from-course";
+        return "staff/edit/remove-student-from-course";
     }
 
     @PostMapping("/staff/edit/assign-student-to-course/{id}")
@@ -88,7 +88,7 @@ public class StaffController {
         return "redirect:/staff/staff-home";
     }
 
-    @PostMapping("/staff/edit/reassign-student-from-course/{id}")
+    @PostMapping("/staff/edit/remove-student-from-course/{id}")
     public String reassignStudent(@PathVariable("id") Long courseId,
                                   @RequestParam("studentId") Long studentId){
         staffService.removeStudentFromCourse(studentId, courseId);
