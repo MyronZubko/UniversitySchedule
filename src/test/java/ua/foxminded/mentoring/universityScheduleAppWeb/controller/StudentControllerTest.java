@@ -9,8 +9,8 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StudentService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.StudentTestDataFactory;
@@ -69,4 +69,6 @@ public class StudentControllerTest {
         verify(studentService).findAllStudent(any(Pageable.class));
         verify(studentMapper).toDto(student);
     }
+
+
 }

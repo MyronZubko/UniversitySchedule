@@ -45,4 +45,9 @@ public class CourseController {
         model.addAttribute("course", dto);
         return "course-page";
     }
+
+    @GetMapping("/test-exception")
+    public String throwException() {
+        throw new RuntimeException("Test exception occurred");
+    }
 }
