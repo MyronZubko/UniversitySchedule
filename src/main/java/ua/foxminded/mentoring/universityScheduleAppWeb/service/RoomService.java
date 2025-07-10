@@ -56,7 +56,8 @@ public class RoomService {
         try {
             Room savedRoom = roomRepository.save(room);
             logger.info("Room with name [{}] successfully created", savedRoom.getRoomName());
-            auditLogService.log("CREATE", "Room");
+            auditLogService.log("Create room", "Room: " + savedRoom.getRoomName(),
+                    "Successfully create");
             return savedRoom;
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create room with Name {}: {} ", room.getRoomName(), ex.getMessage());

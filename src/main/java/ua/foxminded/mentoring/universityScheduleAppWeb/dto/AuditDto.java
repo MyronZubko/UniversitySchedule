@@ -7,5 +7,6 @@ public record AuditDto(
         LocalDateTime timestamp,
         String userName,
         String userAction,
-        String entityName
+        String entityName,
+        String message
 ) {}

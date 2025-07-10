@@ -101,10 +101,12 @@ public class CourseService {
             Course addedCourse = courseRepository.save(course);
             logger.info("Course {} successfully added with description: {}", addedCourse.getCourseName(),
                     addedCourse.getCourseDescription());
-            auditLogService.log("CREATE", "Course");
+            auditLogService.log("Create course", "ID " + addedCourse.getId()
+                    + ", Name: " + addedCourse.getCourseName(), "Success");
             return addedCourse;
         } catch (DataIntegrityViolationException ex) {
             logger.warn("Failed to add course: {}. Error: {}", course.getCourseName(), ex.getMessage());
+            auditLogService.log("Create course", "Name: " + course.getCourseName(), "Failed");
             throw ex;
         }
     }
@@ -116,11 +118,12 @@ public class CourseService {
         try {
             courseRepository.deleteById(courseId);
             logger.info("Course with ID {} successfully deleted.", courseId);
-            auditLogService.log("DELETE", "Course");
+            auditLogService.log("Delete course", "ID " + courseId, "Success");
         } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("Course with ID " + courseId + " not found", ex);
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to delete course '{}': {}", courseId, ex.getMessage());
+            auditLogService.log("Failed to delete course", "ID: " + courseId, "Failed");
             throw ex;
         }
     }
@@ -151,7 +154,8 @@ public class CourseService {
             }
         }
 
-        auditLogService.log("UPDATE", "Course");
+        auditLogService.log("Update course", "ID " + existing.getId()
+                + ", Name: " + existing.getCourseName(), "Success");
         courseRepository.save(existing);
         return existing;
     }
@@ -161,6 +165,8 @@ public class CourseService {
 
         if (isStudentEnrolledInCourse(studentId, courseId)) {
             logger.warn("Student {} is already enrolled in course {}", studentId, courseId);
+            auditLogService.log("Student add to course", "Student ID " + studentId
+                    + ", Course ID " + courseId, "Student is already enrolled in course");
             return;
         }
         Student student = studentRepository.getReferenceById(studentId);
@@ -169,6 +175,8 @@ public class CourseService {
                 .ifPresent(course -> {
                     course.addStudent(student);
                     logger.info("Student {} successfully enrolled in course {}", studentId, courseId);
+                    auditLogService.log("Add student to course", "Student ID " + studentId
+                            + ", Course ID " + courseId, "Success");
                 });
 
     }
@@ -186,13 +194,19 @@ public class CourseService {
             try {
                 course.removeStudent(student);
                 logger.info("Student with ID {} removed from course with ID {}", studentId, courseId);
+                auditLogService.log("Remove student from course", "Student ID " + studentId
+                        + ", Course ID " + courseId, "Success");
             } catch (DataIntegrityViolationException ex) {
                 logger.error("Failed to remove student with ID {} from course with ID {}: {}",
                         studentId, courseId, ex.getMessage());
+                auditLogService.log("Remove student from course", "Student ID " + studentId
+                        + ", Course ID " + courseId, "Failed");
                 throw ex;
             }
         } else {
             logger.warn("Student with ID {} is not enrolled in course with ID {}", studentId, courseId);
+            auditLogService.log("Remove student from course", "Student ID " + studentId
+                    + ", Course ID " + courseId, "Student  is not enrolled in course");
             return;
         }
     }

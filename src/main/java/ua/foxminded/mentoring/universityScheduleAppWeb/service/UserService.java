@@ -22,12 +22,15 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
+    private final AuditLogService auditLogService;
     private final Logger logger = LoggerFactory.getLogger(UserService.class);
 
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder,
+                       AuditLogService auditLogService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.auditLogService = auditLogService;
     }
 
     public User findById(Long id) {
@@ -55,9 +58,13 @@ public class UserService {
             user.setPassword(passwordEncoder.encode(user.getPassword()));
             User userSaved = userRepository.save(user);
             logger.info("User with username {} successfully create.", userSaved.getUserName());
+            auditLogService.log("Create user", "ID " + userSaved.getId()
+                    + ", Name: " + userSaved.getUserName(), "Success");
             return userSaved;
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create User '{}': {}", user.getUserName(), ex.getMessage());
+            auditLogService.log("Create user", "ID " + user.getId()
+                    + ", Name: " + user.getUserName(), "Success");
             throw ex;
         }
     }

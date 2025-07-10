@@ -79,7 +79,8 @@ public class ScheduleService {
         try {
             Schedule savedSchedule = scheduleRepository.save(schedule);
             logger.info("Schedule with name '{}' successfully created", savedSchedule.getCourse().getCourseName());
-            auditLogService.log("CREATE", "Schedule");
+            auditLogService.log("Create schedule", "Schedule: " + savedSchedule.getId(),
+                    "Successfully create" );
             return savedSchedule;
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create schedule '{}': {}", schedule.getCourse().getCourseName(), ex.getMessage());

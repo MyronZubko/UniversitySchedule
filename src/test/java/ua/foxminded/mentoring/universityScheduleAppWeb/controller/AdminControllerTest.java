@@ -48,7 +48,8 @@ public class AdminControllerTest {
                 LocalDateTime.of(2025, 7, 5, 2,45),
                 "test",
                 "CREATE",
-                "course"
+                "course",
+                "message"
 
         );
         PageImpl<AuditDto> page = new PageImpl<>(List.of(auditDto));

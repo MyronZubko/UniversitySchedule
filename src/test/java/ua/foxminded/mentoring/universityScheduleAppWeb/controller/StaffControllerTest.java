@@ -38,7 +38,8 @@ class StaffControllerTest {
                 LocalDateTime.of(2025, 7, 4, 10, 0),
                 "testUser",
                 "ASSIGNED_STUDENT",
-                "Course"
+                "Course",
+                "message"
         );
         PageImpl<AuditDto> page = new PageImpl<>(List.of(auditDto));
 

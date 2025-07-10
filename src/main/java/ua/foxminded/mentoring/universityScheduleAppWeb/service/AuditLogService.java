@@ -25,12 +25,13 @@ public class AuditLogService {
         this.auditMapper = auditMapper;
     }
 
-    public void log(String action, String entityName) {
+    public void log(String action, String entityName, String message) {
         AuditLog entry = new AuditLog();
         entry.setTimestamp(LocalDateTime.now());
         entry.setUserName(auth.getUserName());
         entry.setUserAction(action);
         entry.setEntityName(entityName);
+        entry.setMessage(message);
         auditLogRepository.save(entry);
     }
 

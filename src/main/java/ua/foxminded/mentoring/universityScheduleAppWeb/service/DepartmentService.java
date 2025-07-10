@@ -72,7 +72,8 @@ public class DepartmentService {
         try {
             Department saved = departmentRepository.save(department);
             logger.info("Department with Name '{}' successfully created", saved.getDepartmentName());
-            auditLogService.log("CREATE", "Department");
+            auditLogService.log("Create department", "Department: " + saved.getDepartmentName(),
+                    "Successfully create");
             return saved;
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create department '{}': {}", department.getDepartmentName(), ex.getMessage());

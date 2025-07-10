@@ -124,7 +124,8 @@ public class TeacherService {
         try {
             Teacher savedTeacher = teacherRepository.save(teacher);
             logger.info("Teacher with username {} successfully create.", savedTeacher.getUserName());
-            auditLogService.log("CREATE", "Teacher");
+            auditLogService.log("Create Teacher", "Teacher: " + savedTeacher.getUserName()
+                    ,"Successfully create" );
             return savedTeacher;
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create Teacher '{}': {}", teacher.getUserName(), ex.getMessage());

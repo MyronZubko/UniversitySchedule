@@ -78,7 +78,8 @@ public class GroupService {
         try {
             Group savedGroup = groupRepository.save(group);
             logger.info("Group with Name {} successfully created", savedGroup.getGroupName());
-            auditLogService.log("CREATE", "Group");
+            auditLogService.log("Create group", "Group: " + savedGroup.getGroupName(),
+                    "Successfully create" );
             return savedGroup;
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create group with Name {} ", group.getGroupName());

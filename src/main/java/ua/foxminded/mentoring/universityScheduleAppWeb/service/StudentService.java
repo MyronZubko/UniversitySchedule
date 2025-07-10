@@ -88,7 +88,8 @@ public class StudentService {
         try {
             Student savedStudent = studentRepository.save(student);
             logger.info("Student [{}] successfully created.", student.getUserName());
-            auditLogService.log("CREATE", "Student");
+            auditLogService.log("Create student", "Student: "+ savedStudent.getUserName(),
+                    "Successfully create");
             return savedStudent;
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create group with Name {} ", student.getUserName());

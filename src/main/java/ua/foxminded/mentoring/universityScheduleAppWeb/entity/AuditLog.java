@@ -27,6 +27,8 @@ public class AuditLog {
     private String userAction;
     @Column(name = "entity_name", nullable = false)
     private String entityName;
+    @Column(name = "message", nullable = false)
+    private String message;
 
 }
 
