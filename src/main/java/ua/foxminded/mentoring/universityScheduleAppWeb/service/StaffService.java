@@ -6,7 +6,6 @@ import org.springframework.stereotype.Service;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
-import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseManualMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
@@ -29,7 +28,7 @@ public class StaffService {
     private TeacherService teacherService;
     private TeacherMapper teacherMapper;
 
-    private CourseManualMapper courseManualMapper;
+
 
     public StaffService(AuditLogService auditLogService,
                         CourseService courseService,
@@ -37,8 +36,7 @@ public class StaffService {
                         DepartmentService departmentService,
                         CourseMapper courseMapper,
                         TeacherService teacherService,
-                        TeacherMapper teacherMapper,
-                        CourseManualMapper courseManualMapper) {
+                        TeacherMapper teacherMapper) {
         this.auditLogService = auditLogService;
         this.courseService = courseService;
         this.departmentMapper = departmentMapper;
@@ -46,7 +44,6 @@ public class StaffService {
         this.courseMapper = courseMapper;
         this.teacherService = teacherService;
         this.teacherMapper = teacherMapper;
-        this.courseManualMapper = courseManualMapper;
     }
 
     public Page<AuditDto> getHistory(Pageable pageable) {

@@ -26,7 +26,6 @@ public class AdminService {
     private final TeacherMapper teacherMapper;
     private final CourseMapper courseMapper;
     private final RoomMapper roomMapper;
-    private final CourseManualMapper courseManualMapper;
     private final RoleService roleService;
     private final RoleMapper roleMapper;
     private final UserService userService;
@@ -47,7 +46,6 @@ public class AdminService {
                         TeacherMapper teacherMapper,
                         CourseMapper courseMapper,
                         RoomMapper roomMapper,
-                        CourseManualMapper courseManualMapper,
                         RoleService roleService,
                         RoleMapper roleMapper,
                         UserMapper userMapper,
@@ -66,7 +64,6 @@ public class AdminService {
         this.teacherMapper = teacherMapper;
         this.courseMapper = courseMapper;
         this.roomMapper = roomMapper;
-        this.courseManualMapper = courseManualMapper;
         this.roleService = roleService;
         this.roleMapper = roleMapper;
         this.userMapper = userMapper;
