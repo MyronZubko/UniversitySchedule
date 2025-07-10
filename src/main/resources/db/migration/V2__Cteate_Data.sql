@@ -8,7 +8,8 @@ INSERT INTO roles (id, name)
 VALUES
     (1, 'TEACHER'),
     (2, 'STUDENT'),
-    (3, 'ADMIN');
+    (3, 'ADMIN'),
+    (4, 'STAFF');
 
 
 INSERT INTO rooms (room_number, room_name, room_description, department_id)
