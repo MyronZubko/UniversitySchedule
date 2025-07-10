@@ -49,19 +49,20 @@ public class StaffController {
     }
 
 
-    @GetMapping("/staff/edit/edit-course/{id}")
+    @GetMapping("/staff/course/edit")
     @PreAuthorize("hasRole('STAFF')")
-    public String showUpdateFormCourse(@PathVariable("id") Long id, Model model, Pageable pageable){
-        model.addAttribute("courseUpdateDto", staffService.findCourseByIdUpdate(id));
+    public String showUpdateFormCourse(@RequestParam("courseId") Long courseId, Model model, Pageable pageable){
+        model.addAttribute("courseUpdateDto", staffService.findCourseByIdUpdate(courseId));
         model.addAttribute("departments", staffService.findAllDepartments(pageable));
         model.addAttribute("teachers", staffService.findAllTeachers(pageable));
-        return "staff/edit/edit-course";
+        return "staff/course/edit";
     }
 
-    @PostMapping("/staff/edit/edit-course/{id}")
+    @PostMapping("/staff/course/edit")
     @PreAuthorize("hasAnyRole('STAFF')")
-    public String updateCourse(@PathVariable("id") Long id, @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
-        staffService.updateCourseById(id, dto);
+    public String updateCourse(@RequestParam("courseId") Long courseId,
+                               @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
+        staffService.updateCourseById(courseId, dto);
          return "redirect:/staff/staff-home";
     }
 

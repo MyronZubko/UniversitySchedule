@@ -187,9 +187,10 @@ public class AdminControllerTest {
         when(adminService.findAllDepartments(any(Pageable.class))).thenReturn(pageDepartments);
         when(adminService.findAllTeachers(any(Pageable.class))).thenReturn(pageTeachers);
 
-        mockMvc.perform(get("/admin/edit/edit-course/{id}", id))
+        mockMvc.perform(get("/admin/course/edit")
+                        .param("courseId",id.toString()))
                 .andExpect(status().isOk())
-                .andExpect(view().name("admin/edit/edit-course"))
+                .andExpect(view().name("admin/course/edit"))
                 .andExpect(model().attributeExists("courseUpdateDto", "departments", "teachers"))
                 .andExpect(model().attribute("courseUpdateDto", updateDto))
                 .andExpect(model().attribute("departments", pageDepartments))
@@ -218,7 +219,8 @@ public class AdminControllerTest {
 
         when(adminService.updateCourseById(id, newUpdateDto)).thenReturn(newUpdateDto);
 
-        mockMvc.perform(post("/admin/edit/edit-course/{id}", id)
+        mockMvc.perform(post("/admin/course/edit").
+                        param("courseId", id.toString())
                 .param("courseName", "New Bla")
                 .param("courseDescription", "New Bla Dva")
                 .param("departmentId", "6")

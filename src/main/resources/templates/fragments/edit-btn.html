@@ -4,12 +4,12 @@
      class="edit-btn">
 
     <a sec:authorize="hasRole('ADMIN')"
-       th:href="@{/admin/edit/edit-course/{id}(id=${course.id})}"
+       th:href="@{/admin/course/edit(courseId=${course.id})}"
        class="btn btn-edit">Edit [[${entityName}]]</a>
 
 
     <a sec:authorize="hasRole('STAFF')"
-       th:href="@{/staff/edit/edit-course/{id}(id=${course.id})}"
+       th:href="@{/staff/course/edit(courseId=${course.id})}"
        class="btn btn-edit">Edit [[${entityName}]]</a>
 
 </div>

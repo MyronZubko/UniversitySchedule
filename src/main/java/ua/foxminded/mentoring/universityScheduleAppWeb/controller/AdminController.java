@@ -9,10 +9,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 
@@ -91,19 +88,20 @@ public class AdminController {
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/admin/edit/edit-course/{id}")
+    @GetMapping("/admin/course/edit")
     @PreAuthorize("hasRole('ADMIN')")
-    public String showUpdateFormCourse(@PathVariable("id") Long id, Model model, Pageable pageable){
-        model.addAttribute("courseUpdateDto", adminService.findCourseByIdUpdate(id));
+    public String showUpdateFormCourse(@RequestParam("courseId") Long courseId, Model model, Pageable pageable){
+        model.addAttribute("courseUpdateDto", adminService.findCourseByIdUpdate(courseId));
         model.addAttribute("departments", adminService.findAllDepartments(pageable));
         model.addAttribute("teachers", adminService.findAllTeachers(pageable));
-        return "admin/edit/edit-course";
+        return "admin/course/edit";
     }
 
-    @PostMapping("/admin/edit/edit-course/{id}")
+    @PostMapping("/admin/course/edit")
     @PreAuthorize("hasRole('ADMIN')")
-    public String updateCourse(@PathVariable("id") Long id, @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
-        adminService.updateCourseById(id, dto);
+    public String updateCourse(@RequestParam("courseId") Long courseId
+            , @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
+        adminService.updateCourseById(courseId, dto);
         return "redirect:/admin/dashboard";
     }
 
