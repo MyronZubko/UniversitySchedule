@@ -137,9 +137,16 @@ public class AdminService {
 
     public CourseUpdateDto updateCourseById(Long id, CourseUpdateDto dto){
         Department department = departmentService.getReferenceById(dto.departmentId());
-        Course course = courseManualMapper.toEntityManual(dto, department);
-        Course updateCourse = courseService.updateCourse(id, course);
+        Course course = courseMapper.updateDtoToEntity(dto, department);
+        Set<Long> newTeacherIds = toSetTeacherIds(dto);
+        Course updateCourse = courseService.updateCourse(id, course,newTeacherIds);
         return courseMapper.toUpdateDto(updateCourse);
+    }
+
+    public Set<Long> toSetTeacherIds (CourseUpdateDto dto){
+        Set<Long> newTeachersIds = dto.teacherInstructorId().stream()
+                .collect(Collectors.toSet());
+        return newTeachersIds;
     }
 
     public Page<RoomViewDto> findAllRooms(Pageable pageable) {

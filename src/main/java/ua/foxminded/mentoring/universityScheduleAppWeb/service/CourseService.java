@@ -127,16 +127,12 @@ public class CourseService {
 
     @Transactional
     @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
-    public Course updateCourse(Long id, Course updateCourse) {
+    public Course updateCourse(Long id, Course updateCourse, Set<Long> newTeachersIds) {
         Course existing = courseRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
         existing.setCourseName(updateCourse.getCourseName());
         existing.setCourseDescription(updateCourse.getCourseDescription());
         existing.setDepartment(updateCourse.getDepartment());
-
-        Set<Long> newTeachersIds = updateCourse.getTeacherInstructor().stream()
-                .map(Teacher::getId)
-                .collect(Collectors.toSet());
 
         for (Long teacherId : newTeachersIds) {
             Teacher teacher = teacherService.getReferenceById(teacherId);
@@ -146,7 +142,6 @@ public class CourseService {
                 teacher.getCourses().add(existing);
             }
         }
-
         Iterator<Teacher> iterator = existing.getTeacherInstructor().iterator();
         while (iterator.hasNext()) {
             Teacher teacher = iterator.next();

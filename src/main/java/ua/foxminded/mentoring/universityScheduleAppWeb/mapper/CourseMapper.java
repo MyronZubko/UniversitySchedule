@@ -41,4 +41,7 @@ public interface CourseMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "teacherInstructor", ignore = true)
     Course toEntity(CourseFormDto dto, Department department);
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "teacherInstructor", ignore = true)
+    Course updateDtoToEntity(CourseUpdateDto dto, Department department);
 }
