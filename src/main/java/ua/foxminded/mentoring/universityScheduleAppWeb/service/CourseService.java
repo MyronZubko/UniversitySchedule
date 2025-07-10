@@ -137,22 +137,11 @@ public class CourseService {
         existing.setCourseDescription(updateCourse.getCourseDescription());
         existing.setDepartment(updateCourse.getDepartment());
 
-        for (Long teacherId : newTeachersIds) {
-            Teacher teacher = teacherService.getReferenceById(teacherId);
+        Set<Teacher> teacherInstructor = newTeachersIds.stream()
+                        .map(teacherService::getReferenceById)
+                                .collect(Collectors.toSet());
 
-            if (!existing.getTeacherInstructor().contains(teacher)) {
-                existing.getTeacherInstructor().add(teacher);
-                teacher.getCourses().add(existing);
-            }
-        }
-        Iterator<Teacher> iterator = existing.getTeacherInstructor().iterator();
-        while (iterator.hasNext()) {
-            Teacher teacher = iterator.next();
-            if (!newTeachersIds.contains(teacher.getId())) {
-                teacher.getCourses().remove(existing);
-                iterator.remove();
-            }
-        }
+        existing.setTeacherInstructor(teacherInstructor);
 
         auditLogService.log("Update course", "ID " + existing.getId()
                 + ", Name: " + existing.getCourseName(), "Success");

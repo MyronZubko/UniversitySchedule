@@ -4,11 +4,12 @@ import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.*;
+import org.mockito.InOrder;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
@@ -21,7 +22,6 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.utils.CourseTestDataFacto
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
-
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -139,19 +139,22 @@ class CourseServiceTest {
         verifyNoMoreInteractions(courseRepository);
     }
 
-/*    @Test
+    @Test
     void updateCourse_WhenFound_ShouldReturnUpdatedCourse() {
-        Long id = 11L;
-       Department oldDepartment = Department.builder()
-               .id(1L)
-               .departmentName("Old Department")
-               .build();
 
-       Teacher oldTeacher = Teacher.builder()
-               .id(1L)
-               .firstName("Old Name")
-               .lastName("Old Last Name")
-               .build();
+        Long id = 11L;
+        Set<Long> teacherIds = Set.of(2L);
+
+        Department oldDepartment = Department.builder()
+                .id(1L)
+                .departmentName("Old Department")
+                .build();
+
+        Teacher oldTeacher = Teacher.builder()
+                .id(1L)
+                .firstName("Old Name")
+                .lastName("Old Last Name")
+                .build();
 
         Course existing = Course.builder()
                 .id(id)
@@ -161,11 +164,11 @@ class CourseServiceTest {
                 .teacherInstructor(new HashSet<>(Set.of(oldTeacher)))
                 .build();
 
-        oldTeacher.setCourses(new HashSet<>(Set.of(existing)));
+        oldTeacher.setCourses(Set.of(existing));
 
         Department newDepartment = Department.builder()
                 .id(2L)
-                .departmentName("New Name")
+                .departmentName("New Department")
                 .build();
 
         Teacher newTeacher = Teacher.builder()
@@ -174,22 +177,22 @@ class CourseServiceTest {
                 .lastName("New Last Name")
                 .build();
 
-
         Course updatedCourse = Course.builder()
                 .courseName("New Name")
                 .courseDescription("New Description")
                 .department(newDepartment)
-                .teacherInstructor(Set.of(newTeacher))
                 .build();
 
         newTeacher.setCourses(new HashSet<>());
 
+        when(courseRepository.findById(id)).thenReturn(Optional.of(existing));
 
-        when(courseRepository.findByIdWithTeachers(id)).thenReturn(Optional.of(existing));
-        when(teacherService.findTeachersWithCourse(Set.of(2L)))
-                .thenReturn(Set.of(newTeacher));
+        for (Long teacherId : teacherIds) {
+            when(teacherService.getReferenceById(teacherId)).thenReturn(newTeacher);
+        }
 
-        Course result = courseService.updateCourse(id, updatedCourse, );
+        Course result = courseService.updateCourse(id, updatedCourse, teacherIds);
+
         assertNotNull(result);
         assertEquals(id, result.getId());
         assertEquals("New Name", result.getCourseName());
@@ -198,25 +201,31 @@ class CourseServiceTest {
         assertTrue(result.getTeacherInstructor().contains(newTeacher));
         assertFalse(result.getTeacherInstructor().contains(oldTeacher));
 
-        verify(courseRepository).findByIdWithTeachers(id);
-        verify(teacherService).findTeachersWithCourse(Set.of(2L));
-        verify(auditLogService).log("UPDATE", "Course");
+        verify(courseRepository).findById(id);
+        for (Long teacherId : teacherIds) {
+            verify(teacherService).getReferenceById(teacherId);
+        }
+        verify(auditLogService).log(eq("Update course"), contains("ID " + id), eq("Success"));
         verify(courseRepository).save(existing);
         verifyNoMoreInteractions(courseRepository, teacherService, auditLogService);
     }
-
     @Test
     void updateCourse_WhenNotFound_ShouldThrowEntityNotFoundException() {
         Long id = 13L;
-        when(courseRepository.findByIdWithTeachers(id)).thenReturn(Optional.empty());
+        Set<Long> teacherIds = new HashSet<>();
+
+        when(courseRepository.findById(id)).thenReturn(Optional.empty());
+
         EntityNotFoundException ex = assertThrows(
                 EntityNotFoundException.class,
-                () -> courseService.updateCourse(id, inputCourse)
+                () -> courseService.updateCourse(id, inputCourse, teacherIds)
         );
+
         assertTrue(ex.getMessage().contains("Course with ID " + id + " not found"));
-        verify(courseRepository).findByIdWithTeachers(id);
+
+        verify(courseRepository).findById(id);
         verifyNoMoreInteractions(courseRepository);
-    }*/
+    }
 
 
     @Test
