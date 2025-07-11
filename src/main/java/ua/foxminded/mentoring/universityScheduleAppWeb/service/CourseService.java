@@ -89,7 +89,7 @@ public class CourseService {
         return courseRepository.existsByCourseName(courseName);
     }
 
-    public boolean isStudentEnrolledInCourse(Long courseId, Long studentId) {
+    private boolean isStudentEnrolledInCourse(Long courseId, Long studentId) {
         return courseRepository.existsByIdAndStudentsId(courseId, studentId);
     }
 

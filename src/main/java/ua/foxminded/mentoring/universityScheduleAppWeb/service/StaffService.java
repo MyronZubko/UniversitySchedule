@@ -84,7 +84,7 @@ public class StaffService {
         return courseMapper.toUpdateDto(updateCourse);
     }
 
-    public Set<Long> toSetTeacherIds (CourseUpdateDto dto){
+    private Set<Long> toSetTeacherIds (CourseUpdateDto dto){
         Set<Long> newTeachersIds = dto.teacherInstructorId().stream()
                 .collect(Collectors.toSet());
         return newTeachersIds;
