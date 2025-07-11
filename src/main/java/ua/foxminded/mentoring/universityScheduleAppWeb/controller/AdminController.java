@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Controller
 public class AdminController {
     private final AdminService adminService;
@@ -102,6 +105,24 @@ public class AdminController {
     public String updateCourse(@RequestParam("courseId") Long courseId
             , @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
         adminService.updateCourseById(courseId, dto);
+        return "redirect:/admin/dashboard";
+    }
+
+    @GetMapping("/admin/course/edit-teachers")
+    @PreAuthorize("hasRole('ADMIN')")
+    public String showUpdateTeachersInCourse(@RequestParam("courseId") Long courseId,
+                                             Model model, Pageable pageable){
+        model.addAttribute("courseId", courseId);
+        model.addAttribute("teacherInstructorIds", adminService.findCourseByIdUpdate(courseId).teacherInstructorId());
+        model.addAttribute("teachers", adminService.findAllTeachers(pageable));
+        return "admin/course/edit-teachers";
+    }
+
+    @PostMapping("/admin/course/edit-teachers")
+    public String updateTeacherInCourse(@RequestParam("courseId") Long courseId,
+                                        @RequestParam(value = "teacherInstructorIds", required = false) Set<Long> teacherInstructorIds){
+        adminService.updateTeachersInCourse(courseId, teacherInstructorIds);
+
         return "redirect:/admin/dashboard";
     }
 

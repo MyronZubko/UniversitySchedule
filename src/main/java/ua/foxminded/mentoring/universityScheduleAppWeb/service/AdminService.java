@@ -131,15 +131,20 @@ public class AdminService {
         Course course = courseService.findByIdWithTeacher(id);
         return courseMapper.toUpdateDto(course);
     }
-
+    // This method must be refractory
     public CourseUpdateDto updateCourseById(Long id, CourseUpdateDto dto){
         Department department = departmentService.getReferenceById(dto.departmentId());
+
         Course course = courseMapper.updateDtoToEntity(dto, department);
         Set<Long> newTeacherIds = toSetTeacherIds(dto);
         Course updateCourse = courseService.updateCourse(id, course,newTeacherIds);
         return courseMapper.toUpdateDto(updateCourse);
     }
 
+    public void updateTeachersInCourse (Long courseId, Set<Long> teachersInstructorIds){
+        courseService.updateTeachersInCourse(courseId, teachersInstructorIds);
+    }
+    //This method must be refractory
     private Set<Long> toSetTeacherIds (CourseUpdateDto dto){
         Set<Long> newTeachersIds = dto.teacherInstructorId().stream()
                 .collect(Collectors.toSet());

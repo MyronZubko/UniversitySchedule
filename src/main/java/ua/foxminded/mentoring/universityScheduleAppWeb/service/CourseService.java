@@ -11,7 +11,7 @@ import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
@@ -20,7 +20,6 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.CourseRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 
-import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -147,6 +146,20 @@ public class CourseService {
                 + ", Name: " + existing.getCourseName(), "Success");
         courseRepository.save(existing);
         return existing;
+    }
+    @Transactional
+    @Secured({"ROLE_STAFF", "ROLE_ADMIN"})
+    public void updateTeachersInCourse(Long courseId, Set<Long> teachersInstructorIds){
+        Set<Teacher> teacherInstructor = teachersInstructorIds.stream()
+                .map(teacherService::getReferenceById)
+                .collect(Collectors.toSet());
+        Course updateCourse = findById(courseId);
+        updateCourse.setTeacherInstructor(teacherInstructor);
+    }
+    private Set<Long> toSetTeacherIds (CourseUpdateDto dto){
+        Set<Long> newTeachersIds = dto.teacherInstructorId().stream()
+                .collect(Collectors.toSet());
+        return newTeachersIds;
     }
 
     @Transactional

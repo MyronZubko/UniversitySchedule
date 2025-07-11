@@ -1,0 +1,13 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+     th:fragment="btn-update-teachers(course)"
+     class="btn-update-teachers">
+
+    <a sec:authorize="hasRole('ADMIN')"
+       class="btn-update-teachers"
+       th:href="@{/admin/course/edit-teachers(courseId=${course.id})}">Edit Teachers</a>
+
+    <a sec:authorize="hasRole('STAFF')"
+       class="btn-update-teachers"
+       th:href="@{/staff/course/edit-teachers(courseId=${course.id})}">Edit Teachers</a>
+</div>
