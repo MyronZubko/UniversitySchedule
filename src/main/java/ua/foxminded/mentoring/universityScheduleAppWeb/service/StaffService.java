@@ -5,13 +5,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Service
 public class StaffService {
@@ -77,10 +75,7 @@ public class StaffService {
     }
 
     public void updateCourseById(Long id, CourseUpdateDto dto){
-        Department department = departmentService.getReferenceById(dto.departmentId());
-        Course course = courseMapper.updateDtoToEntity(dto, department);
-        courseService.updateCourse(id, course);
-
+        courseService.updateCourseDescription(id, dto);
     }
 
     public void updateTeachersInCourse (Long courseId, Set<Long> teachersInstructorIds){

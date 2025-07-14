@@ -129,12 +129,15 @@ public class CourseService {
 
     @Transactional
     @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
-    public void updateCourse(Long id, Course updateCourse) {
+    public void updateCourseDescription(Long id, CourseUpdateDto dto) {
         Course existing = courseRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
-        existing.setCourseName(updateCourse.getCourseName());
-        existing.setCourseDescription(updateCourse.getCourseDescription());
-        existing.setDepartment(updateCourse.getDepartment());
+
+        Department department = departmentService.getReferenceById(dto.departmentId());
+
+        existing.setCourseName(dto.courseName());
+        existing.setCourseDescription(dto.courseDescription());
+        existing.setDepartment(department);
 
         auditLogService.log("Update course description", "ID " + existing.getId()
                 + ", Name: " + existing.getCourseName(), "Success");

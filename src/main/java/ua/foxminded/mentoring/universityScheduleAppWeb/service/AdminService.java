@@ -132,10 +132,7 @@ public class AdminService {
     }
     // This method must be refractory
     public void updateCourseDescriptionById(Long id, CourseUpdateDto dto){
-        Department department = departmentService.getReferenceById(dto.departmentId());
-        Course course = courseMapper.updateDtoToEntity(dto, department);
-        courseService.updateCourse(id, course);
-
+        courseService.updateCourseDescription(id, dto);
     }
 
     public void updateTeachersInCourse (Long courseId, Set<Long> teachersInstructorIds){
