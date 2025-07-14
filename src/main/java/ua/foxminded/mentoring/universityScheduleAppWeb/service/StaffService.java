@@ -60,8 +60,8 @@ public class StaffService {
         return departmentMapper.toDtoPage(departmentService.findAllDepartment(pageable));
     }
 
-    public CourseFormDto registerNewCourse(CourseFormDto dto) {
-        return courseService.convertAndSaveCourse(dto);
+    public void createNewCourse(CourseFormDto dto) {
+        courseService.createCourse(dto);
     }
 
     public CourseUpdateDto findCourseByIdUpdate(Long id){

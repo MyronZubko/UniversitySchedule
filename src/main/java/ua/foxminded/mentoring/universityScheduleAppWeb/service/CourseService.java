@@ -94,7 +94,11 @@ public class CourseService {
 
 
     @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
-    public Course createCourse(Course course) {
+
+    public void createCourse(CourseFormDto dto) {
+
+        Department department = departmentService.getReferenceById(dto.departmentId());
+        Course course = courseMapper.toEntity(dto, department);
 
         try {
             Course addedCourse = courseRepository.save(course);
@@ -102,7 +106,7 @@ public class CourseService {
                     addedCourse.getCourseDescription());
             auditLogService.log("Create course", "ID " + addedCourse.getId()
                     + ", Name: " + addedCourse.getCourseName(), "Success");
-            return addedCourse;
+
         } catch (DataIntegrityViolationException ex) {
             logger.warn("Failed to add course: {}. Error: {}", course.getCourseName(), ex.getMessage());
             auditLogService.log("Create course", "Name: " + course.getCourseName(), "Failed");
@@ -151,8 +155,10 @@ public class CourseService {
             Set<Teacher> teacherInstructor = teachersInstructorIds.stream()
                     .map(teacherService::getReferenceById)
                     .collect(Collectors.toSet());
+
             Course updateCourse = findById(courseId);
             updateCourse.setTeacherInstructor(teacherInstructor);
+
             auditLogService.log("Update teachers in Course",
                     "Course ID: " + updateCourse.getCourseName(),
                     "Success");
@@ -216,17 +222,6 @@ public class CourseService {
 
     public List<Course> findCoursesByTeacherInstructorId(Long teacherId) {
         return courseRepository.findByTeacherInstructorId(teacherId);
-    }
-
-    @Transactional
-    @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
-    public CourseFormDto convertAndSaveCourse(CourseFormDto dto) {
-        Department department = departmentService.getReferenceById(dto.departmentId());
-
-        Course course = courseMapper.toEntity(dto, department);
-        Course savedCourse = createCourse(course);
-        return courseMapper.toFormDto(savedCourse);
-
     }
 
 }

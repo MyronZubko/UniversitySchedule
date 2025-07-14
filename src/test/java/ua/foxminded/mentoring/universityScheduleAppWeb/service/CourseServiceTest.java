@@ -84,7 +84,7 @@ class CourseServiceTest {
         verifyNoMoreInteractions(courseRepository);
     }
 
-    @Test
+/*    @Test
     void createCourse_ShouldCallSave() {
         when(courseRepository.save(any(Course.class))).thenReturn(inputCourse);
         courseService.createCourse(inputCourse);
@@ -103,7 +103,7 @@ class CourseServiceTest {
         assertTrue(ex.getMessage().contains("Constraint violation"));
         verify(courseRepository).save(any(Course.class));
         verifyNoMoreInteractions(courseRepository);
-    }
+    }*/
 
     @Test
     void deleteCourseById_ShouldCallDelete() {

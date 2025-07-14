@@ -90,8 +90,8 @@ public class AdminService {
         return teacherService.convertAndSaveTeacher(dto);
     }
 
-    public CourseFormDto registerNewCourse(CourseFormDto dto) {
-        return courseService.convertAndSaveCourse(dto);
+    public void createNewCourse(CourseFormDto dto) {
+        courseService.createCourse(dto);
     }
 
     public DepartmentViewDto registerNewDepartment(DepartmentFormDto dto) {
@@ -130,7 +130,7 @@ public class AdminService {
         Course course = courseService.findByIdWithTeacher(id);
         return courseMapper.toUpdateDto(course);
     }
-    // This method must be refractory
+
     public void updateCourseDescriptionById(Long id, CourseUpdateDto dto){
         courseService.updateCourseDescription(id, dto);
     }

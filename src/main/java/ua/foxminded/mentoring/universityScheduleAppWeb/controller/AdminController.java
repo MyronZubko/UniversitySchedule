@@ -84,7 +84,7 @@ public class AdminController {
     @PostMapping("/admin/create/create-course")
     @PreAuthorize("hasRole('ADMIN')")
     public String createCourse(@ModelAttribute("courseFormDto") CourseFormDto dto) {
-        adminService.registerNewCourse(dto);
+        adminService.createNewCourse(dto);
         return "redirect:/admin/dashboard";
     }
 
