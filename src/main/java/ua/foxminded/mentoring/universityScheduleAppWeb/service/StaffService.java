@@ -76,18 +76,15 @@ public class StaffService {
         return teacherMapper.toDtoPage(teacherService.findAllTeacher(pageable));
     }
 
-    public CourseUpdateDto updateCourseById(Long id, CourseUpdateDto dto){
+    public void updateCourseById(Long id, CourseUpdateDto dto){
         Department department = departmentService.getReferenceById(dto.departmentId());
         Course course = courseMapper.updateDtoToEntity(dto, department);
-        Set<Long> newTeacherIds = toSetTeacherIds(dto);
-        Course updateCourse = courseService.updateCourse(id, course, newTeacherIds);
-        return courseMapper.toUpdateDto(updateCourse);
+        courseService.updateCourse(id, course);
+
     }
 
-    private Set<Long> toSetTeacherIds (CourseUpdateDto dto){
-        Set<Long> newTeachersIds = dto.teacherInstructorId().stream()
-                .collect(Collectors.toSet());
-        return newTeachersIds;
+    public void updateTeachersInCourse (Long courseId, Set<Long> teachersInstructorIds){
+        courseService.updateTeachersInCourse(courseId, teachersInstructorIds);
     }
 
 

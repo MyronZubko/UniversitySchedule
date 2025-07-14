@@ -8,7 +8,6 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.*;
 
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Service
 public class AdminService {
@@ -132,24 +131,17 @@ public class AdminService {
         return courseMapper.toUpdateDto(course);
     }
     // This method must be refractory
-    public CourseUpdateDto updateCourseById(Long id, CourseUpdateDto dto){
+    public void updateCourseDescriptionById(Long id, CourseUpdateDto dto){
         Department department = departmentService.getReferenceById(dto.departmentId());
-
         Course course = courseMapper.updateDtoToEntity(dto, department);
-        Set<Long> newTeacherIds = toSetTeacherIds(dto);
-        Course updateCourse = courseService.updateCourse(id, course,newTeacherIds);
-        return courseMapper.toUpdateDto(updateCourse);
+        courseService.updateCourse(id, course);
+
     }
 
     public void updateTeachersInCourse (Long courseId, Set<Long> teachersInstructorIds){
         courseService.updateTeachersInCourse(courseId, teachersInstructorIds);
     }
-    //This method must be refractory
-    private Set<Long> toSetTeacherIds (CourseUpdateDto dto){
-        Set<Long> newTeachersIds = dto.teacherInstructorId().stream()
-                .collect(Collectors.toSet());
-        return newTeachersIds;
-    }
+
 
     public Page<RoomViewDto> findAllRooms(Pageable pageable) {
         return roomMapper.toDtoPage(roomService.findAllRooms(pageable));

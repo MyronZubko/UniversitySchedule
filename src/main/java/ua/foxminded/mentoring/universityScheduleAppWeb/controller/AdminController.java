@@ -5,15 +5,12 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 
-import java.util.HashSet;
 import java.util.Set;
 
 @Controller
@@ -91,20 +88,19 @@ public class AdminController {
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/admin/course/edit")
+    @GetMapping("/admin/course/edit-description")
     @PreAuthorize("hasRole('ADMIN')")
     public String showUpdateFormCourse(@RequestParam("courseId") Long courseId, Model model, Pageable pageable){
         model.addAttribute("courseUpdateDto", adminService.findCourseByIdUpdate(courseId));
         model.addAttribute("departments", adminService.findAllDepartments(pageable));
-        model.addAttribute("teachers", adminService.findAllTeachers(pageable));
-        return "admin/course/edit";
+        return "admin/course/edit-description";
     }
 
-    @PostMapping("/admin/course/edit")
+    @PostMapping("/admin/course/edit-description")
     @PreAuthorize("hasRole('ADMIN')")
-    public String updateCourse(@RequestParam("courseId") Long courseId
+    public String updateCourseDescription(@RequestParam("courseId") Long courseId
             , @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
-        adminService.updateCourseById(courseId, dto);
+        adminService.updateCourseDescriptionById(courseId, dto);
         return "redirect:/admin/dashboard";
     }
 
@@ -119,10 +115,10 @@ public class AdminController {
     }
 
     @PostMapping("/admin/course/edit-teachers")
+    @PreAuthorize("hasRole('ADMIN')")
     public String updateTeacherInCourse(@RequestParam("courseId") Long courseId,
                                         @RequestParam(value = "teacherInstructorIds", required = false) Set<Long> teacherInstructorIds){
         adminService.updateTeachersInCourse(courseId, teacherInstructorIds);
-
         return "redirect:/admin/dashboard";
     }
 

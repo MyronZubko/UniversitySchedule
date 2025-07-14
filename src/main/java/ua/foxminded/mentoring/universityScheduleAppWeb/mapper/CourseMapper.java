@@ -24,6 +24,7 @@ public interface CourseMapper {
     @Mapping(source = "teacherInstructor", target = "teacherInstructorId", qualifiedByName = "teacherToId")
     CourseUpdateDto toUpdateDto(Course course);
 
+
     CourseViewDto toViewDto(Course course);
 
     @Named("teacherToId")

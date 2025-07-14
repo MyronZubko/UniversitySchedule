@@ -13,6 +13,9 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.AuditDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StaffService;
+
+import java.util.Set;
+
 @Controller
 public class StaffController {
     
@@ -49,21 +52,39 @@ public class StaffController {
     }
 
 
-    @GetMapping("/staff/course/edit")
+    @GetMapping("/staff/course/edit-description")
     @PreAuthorize("hasRole('STAFF')")
     public String showUpdateFormCourse(@RequestParam("courseId") Long courseId, Model model, Pageable pageable){
         model.addAttribute("courseUpdateDto", staffService.findCourseByIdUpdate(courseId));
         model.addAttribute("departments", staffService.findAllDepartments(pageable));
         model.addAttribute("teachers", staffService.findAllTeachers(pageable));
-        return "staff/course/edit";
+        return "staff/course/edit-description";
     }
 
-    @PostMapping("/staff/course/edit")
+    @PostMapping("/staff/course/edit-description")
     @PreAuthorize("hasAnyRole('STAFF')")
     public String updateCourse(@RequestParam("courseId") Long courseId,
                                @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
         staffService.updateCourseById(courseId, dto);
          return "redirect:/staff/staff-home";
+    }
+
+    @GetMapping("/staff/course/edit-teachers")
+    @PreAuthorize("hasRole('STAFF')")
+    public String showUpdateTeachersInCourse(@RequestParam("courseId") Long courseId,
+                                             Model model, Pageable pageable){
+        model.addAttribute("courseId", courseId);
+        model.addAttribute("teacherInstructorIds", staffService.findCourseByIdUpdate(courseId).teacherInstructorId());
+        model.addAttribute("teachers", staffService.findAllTeachers(pageable));
+        return "staff/course/edit-teachers";
+    }
+
+    @PostMapping("/staff/course/edit-teachers")
+    @PreAuthorize("hasRole('STAFF')")
+    public String updateTeacherInCourse(@RequestParam("courseId") Long courseId,
+                                        @RequestParam(value = "teacherInstructorIds", required = false) Set<Long> teacherInstructorIds){
+        staffService.updateTeachersInCourse(courseId, teacherInstructorIds);
+        return "redirect:/staff/staff-home";
     }
 
 

@@ -129,38 +129,32 @@ public class CourseService {
 
     @Transactional
     @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
-    public Course updateCourse(Long id, Course updateCourse, Set<Long> newTeachersIds) {
+    public void updateCourse(Long id, Course updateCourse) {
         Course existing = courseRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
         existing.setCourseName(updateCourse.getCourseName());
         existing.setCourseDescription(updateCourse.getCourseDescription());
         existing.setDepartment(updateCourse.getDepartment());
 
-        Set<Teacher> teacherInstructor = newTeachersIds.stream()
-                        .map(teacherService::getReferenceById)
-                                .collect(Collectors.toSet());
-
-        existing.setTeacherInstructor(teacherInstructor);
-
-        auditLogService.log("Update course", "ID " + existing.getId()
+        auditLogService.log("Update course description", "ID " + existing.getId()
                 + ", Name: " + existing.getCourseName(), "Success");
-        courseRepository.save(existing);
-        return existing;
+
     }
+
     @Transactional
     @Secured({"ROLE_STAFF", "ROLE_ADMIN"})
-    public void updateTeachersInCourse(Long courseId, Set<Long> teachersInstructorIds){
-        Set<Teacher> teacherInstructor = teachersInstructorIds.stream()
-                .map(teacherService::getReferenceById)
-                .collect(Collectors.toSet());
-        Course updateCourse = findById(courseId);
-        updateCourse.setTeacherInstructor(teacherInstructor);
+     public void updateTeachersInCourse(Long courseId, Set<Long> teachersInstructorIds){
+
+            Set<Teacher> teacherInstructor = teachersInstructorIds.stream()
+                    .map(teacherService::getReferenceById)
+                    .collect(Collectors.toSet());
+            Course updateCourse = findById(courseId);
+            updateCourse.setTeacherInstructor(teacherInstructor);
+            auditLogService.log("Update teachers in Course",
+                    "Course ID: " + updateCourse.getCourseName(),
+                    "Success");
     }
-    private Set<Long> toSetTeacherIds (CourseUpdateDto dto){
-        Set<Long> newTeachersIds = dto.teacherInstructorId().stream()
-                .collect(Collectors.toSet());
-        return newTeachersIds;
-    }
+
 
     @Transactional
     public void addStudentToCourse(Long studentId, Long courseId) {

@@ -28,7 +28,7 @@
 
 <div th:replace="fragments/delete-btn :: delete-btn(@{/courses/{id}/delete(id=${course.id})}, 'course')"></div>
 
-<div th:replace="fragments/edit-btn :: edit-btn('course')"></div>
+<div th:replace="fragments/edit-btn :: edit-btn('course')">btn edit description</div>
 
 <div th:replace="fragments/btn-update-teachers :: btn-update-teachers(${course})">btn update teacher</div>
 
