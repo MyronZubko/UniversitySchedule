@@ -4,7 +4,7 @@
      class="remove-student-from-course-btn">
     <sec:authorize access="hasRole('ROLE_STAFF')">
         <a class="remove-student-from-course-btn"
-           th:href="@{/staff/edit/remove-student-from-course/{id}(id=${course.id})}">
+           th:href="@{/staff/course/remove-student-from-course/{id}(id=${course.id})}">
             Remove student
         </a>
     </sec:authorize>

@@ -4,7 +4,7 @@
      class="assign-student-to-course-btn">
     <sec:authorize access="hasRole('ROLE_STAFF')">
         <a class="assign-student-to-course-btn"
-           th:href="@{/staff/edit/assign-student-to-course/{id}(id=${course.id})}">
+           th:href="@{/staff/course/assign-student-to-course/{id}(id=${course.id})}">
             Assign student
         </a>
     </sec:authorize>

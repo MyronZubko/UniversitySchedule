@@ -10,7 +10,7 @@
 <a th:href="@{/course-page/{id}(id=${courseId})}" class="btn-secondary">Back to Course</a>
 <div class="assign-student">
 
-  <form th:action="@{/staff/edit/assign-student-to-course/{id}(id=${courseId})}" method="post">
+  <form th:action="@{/staff/course/assign-student-to-course/{id}(id=${courseId})}" method="post">
       <div th:if="${_csrf != null}" th:replace="fragments/csrf :: csrf-token"></div>
 
       <label>Student ID:</label>

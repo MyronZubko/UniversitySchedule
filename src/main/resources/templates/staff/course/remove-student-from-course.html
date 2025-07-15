@@ -12,7 +12,7 @@
 
 <div class="assign-student">
 
-    <form th:action="@{/staff/edit/remove-student-from-course/{id}(id=${courseId})}" method="post">
+    <form th:action="@{/staff/course/remove-student-from-course/{id}(id=${courseId})}" method="post">
         <div th:replace="fragments/csrf :: csrf-token"></div>
 
         <label>Student ID:</label>

@@ -92,9 +92,8 @@ public class CourseService {
         return courseRepository.existsByIdAndStudentsId(courseId, studentId);
     }
 
-
+    @Transactional
     @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
-
     public void createCourse(CourseFormDto dto) {
 
         Department department = departmentService.getReferenceById(dto.departmentId());

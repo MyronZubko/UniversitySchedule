@@ -55,9 +55,9 @@ class StaffControllerTest {
     void showAssignStudent_ShouldReturnViewModelAttributes() throws Exception {
         Long id = 3L;
 
-        mockMvc.perform(get("/staff/edit/assign-student-to-course/{id}", id))
+        mockMvc.perform(get("/staff/course/assign-student-to-course/{id}", id))
                 .andExpect(status().isOk())
-                .andExpect(view().name("staff/edit/assign-student-to-course"))
+                .andExpect(view().name("staff/course/assign-student-to-course"))
                 .andExpect(model().attribute("courseId", id));
     }
 
@@ -75,7 +75,7 @@ class StaffControllerTest {
         Long courseId = 1L;
         Long studentId = 10L;
 
-        mockMvc.perform(post("/staff/edit/assign-student-to-course/{id}", courseId)
+        mockMvc.perform(post("/staff/course/assign-student-to-course/{id}", courseId)
                         .param("studentId", studentId.toString()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/staff/staff-home"));

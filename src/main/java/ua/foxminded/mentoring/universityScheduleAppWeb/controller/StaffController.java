@@ -32,16 +32,16 @@ public class StaffController {
     }
 
 
-    @GetMapping("/staff/create/create-course")
+    @GetMapping("/staff/course/create-course")
     @PreAuthorize("hasRole('STAFF')")
     public String showCreateCourseForm(Model model, Pageable pageable) {
         model.addAttribute("courseFormDto", new CourseFormDto.Builder().build());
         model.addAttribute("departmentsPage",
                 staffService.findAllDepartments(pageable));
-        return "staff/create/create-course";
+        return "staff/course/create-course";
     }
 
-    @PostMapping("/staff/create/create-course")
+    @PostMapping("/staff/course/create-course")
     @PreAuthorize("hasRole('STAFF')")
     public String createCourse(@ModelAttribute("courseFormDto") CourseFormDto dto) {
         staffService.createNewCourse(dto);
@@ -88,27 +88,27 @@ public class StaffController {
 
 
 
-    @GetMapping("/staff/edit/assign-student-to-course/{id}")
+    @GetMapping("/staff/course/assign-student-to-course/{id}")
     public String showAssignStudent(@PathVariable("id") Long id, Model model){
         model.addAttribute("courseId", id);
-        return "staff/edit/assign-student-to-course";
+        return "staff/course/assign-student-to-course";
     }
 
 
-    @GetMapping("/staff/edit/remove-student-from-course/{id}")
+    @GetMapping("/staff/course/remove-student-from-course/{id}")
     public String showReassignStudent(@PathVariable("id") Long id, Model model){
         model.addAttribute("courseId", id);
-        return "staff/edit/remove-student-from-course";
+        return "staff/course/remove-student-from-course";
     }
 
-    @PostMapping("/staff/edit/assign-student-to-course/{id}")
+    @PostMapping("/staff/course/assign-student-to-course/{id}")
     public String assignStudent(@PathVariable("id") Long courseId,
                                 @RequestParam("studentId") Long studentId){
         staffService.addStudentToCourse(studentId, courseId);
         return "redirect:/staff/staff-home";
     }
 
-    @PostMapping("/staff/edit/remove-student-from-course/{id}")
+    @PostMapping("/staff/course/remove-student-from-course/{id}")
     public String reassignStudent(@PathVariable("id") Long courseId,
                                   @RequestParam("studentId") Long studentId){
         staffService.removeStudentFromCourse(studentId, courseId);

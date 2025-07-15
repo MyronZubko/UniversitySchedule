@@ -70,9 +70,9 @@ public class AdminControllerTest {
 
         when(adminService.findAllRoles(any(Pageable.class))).thenReturn(pageRole);
 
-        mockMvc.perform(get("/admin/create/create-user"))
+        mockMvc.perform(get("/admin/user/create-user"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("admin/create/create-user"))
+                .andExpect(view().name("admin/user/create-user"))
                 .andExpect(model().attributeExists( "userCreateDto","rolesPage"))
                 .andExpect(model().attribute("rolesPage", pageRole))
                 .andExpect(model().attribute("userCreateDto", dto ));
@@ -90,7 +90,7 @@ public class AdminControllerTest {
 
         when(adminService.registerNewUser(any(UserCreateDto.class))).thenReturn(dto);
 
-        mockMvc.perform(post("/admin/create/create-user")
+        mockMvc.perform(post("/admin/user/create-user")
                 .param("userName", "Tralalelo")
                 .param("password", "Trulala")
                         .param("roles", "STUDENT"))
@@ -113,9 +113,9 @@ public class AdminControllerTest {
 
         when(adminService.findAllDepartments(any(Pageable.class))).thenReturn(page);
 
-        mockMvc.perform(get("/admin/create/create-course"))
+        mockMvc.perform(get("/admin/course/create-course"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("admin/create/create-course"))
+                .andExpect(view().name("admin/course/create-course"))
                 .andExpect(model().attributeExists("courseFormDto", "departmentsPage"))
                 .andExpect(model().attribute("departmentsPage", page));
 
@@ -141,7 +141,7 @@ public class AdminControllerTest {
 
         when(adminService.createNewCourse(any(CourseFormDto.class))).thenReturn(courseFormDto);
 
-        mockMvc.perform(post("/admin/create/create-course")
+        mockMvc.perform(post("/admin/course/create-course")
                         .with(user("admin").roles("ADMIN"))
                         .param("courseName", "Drive")
                         .param("courseDescription", "Safety Drive")

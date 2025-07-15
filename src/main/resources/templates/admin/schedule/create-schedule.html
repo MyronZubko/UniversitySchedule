@@ -7,7 +7,7 @@
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 
 <div class="create-schedule">
-    <form th:action="@{/admin/create/create-schedule}" th:object="${scheduleFormDto}" method="post">
+    <form th:action="@{/admin/schedule/create-schedule}" th:object="${scheduleFormDto}" method="post">
         <div th:replace="~{fragments/csrf :: csrf-token}"></div>
 
         <label>Date:</label>
