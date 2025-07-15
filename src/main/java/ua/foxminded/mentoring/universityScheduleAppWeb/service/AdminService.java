@@ -30,7 +30,7 @@ public class AdminService {
     private final UserService userService;
     private final UserMapper userMapper;
 
-    private final UserManualMapper userManualMapper;
+    ;
 
     public AdminService(AuditLogService auditLogService,
                         StudentService studentService,
@@ -48,8 +48,7 @@ public class AdminService {
                         RoleService roleService,
                         RoleMapper roleMapper,
                         UserMapper userMapper,
-                        UserService userService,
-                        UserManualMapper userManualMapper) {
+                        UserService userService) {
         this.auditLogService = auditLogService;
         this.studentService = studentService;
         this.groupService = groupService;
@@ -67,7 +66,6 @@ public class AdminService {
         this.roleMapper = roleMapper;
         this.userMapper = userMapper;
         this.userService = userService;
-        this.userManualMapper = userManualMapper;
     }
 
     public Page<AuditDto> getHistory(Pageable pageable) {
@@ -152,9 +150,8 @@ public class AdminService {
         return roleMapper.toDtoPage(roleService.findAll(pageable));
     }
 
-    public UserCreateDto registerNewUser(UserCreateDto dto) {
-        User user = userManualMapper.toEntity(dto);
-        User userSaved = userService.createUser(user);
-        return userMapper.toCreateDto(userSaved);
+    public void createNewUser(UserCreateDto dto) {
+        userService.createUser(dto);
+
     }
 }

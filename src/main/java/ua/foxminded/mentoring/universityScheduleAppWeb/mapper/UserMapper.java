@@ -22,11 +22,13 @@ public interface UserMapper {
                 .map(Role::getName)
                 .collect(Collectors.toSet());
     }
-
     List<UserCreateDto> toDtoList(List<Teacher> teachers);
 
     default Page<UserCreateDto> toDtoPage(Page<User> page){
         return page.map(this::toCreateDto);
     }
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "roles", source = "roles")
+    User toEntity(UserCreateDto dto, Set<Role> roles);
 
 }

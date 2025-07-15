@@ -11,15 +11,22 @@ import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.UserCreateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.User;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.UserMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.UserRepository;
+
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional(readOnly = true)
 public class UserService {
 
     private final UserRepository userRepository;
+    private final RoleService roleService;
+    private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
 
     private final AuditLogService auditLogService;
@@ -27,10 +34,13 @@ public class UserService {
 
 
     public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder,
-                       AuditLogService auditLogService) {
+                       AuditLogService auditLogService, RoleService roleService,
+                       UserMapper userMapper) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.auditLogService = auditLogService;
+        this.roleService = roleService;
+        this.userMapper = userMapper;
     }
 
     public User findById(Long id) {
@@ -53,7 +63,10 @@ public class UserService {
 
     @Transactional
     @Secured("ROLE_ADMIN")
-    public User createUser(User user) {
+    public User createUser(UserCreateDto dto) {
+
+        Set<Role> roles =  getRoles(dto);
+        User user = userMapper.toEntity(dto, roles);
         try {
             user.setPassword(passwordEncoder.encode(user.getPassword()));
             User userSaved = userRepository.save(user);
@@ -67,6 +80,12 @@ public class UserService {
                     + ", Name: " + user.getUserName(), "Success");
             throw ex;
         }
+    }
+
+    private Set<Role> getRoles (UserCreateDto dto){
+        return dto.roles().stream()
+                .map(roleName -> roleService.getByName(roleName))
+                .collect(Collectors.toSet());
     }
 
     @Transactional

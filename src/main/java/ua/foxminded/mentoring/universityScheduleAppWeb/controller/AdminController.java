@@ -40,7 +40,7 @@ public class AdminController {
 
     @PostMapping("/admin/user/create-user")
     public String createUser(@ModelAttribute("userCreateDto") UserCreateDto dto){
-        adminService.registerNewUser(dto);
+        adminService.createNewUser(dto);
         return "redirect:/admin/dashboard";
     }
 
