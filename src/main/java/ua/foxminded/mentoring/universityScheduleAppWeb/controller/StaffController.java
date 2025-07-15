@@ -15,6 +15,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.service.StaffService;
 import java.util.Set;
 
 @Controller
+@RequestMapping("/staff")
 public class StaffController {
     
     private final StaffService staffService;
@@ -23,7 +24,7 @@ public class StaffController {
         this.staffService = staffService;
     }
 
-    @GetMapping("/staff/staff-home")
+    @GetMapping("/staff-home")
     public String showStaffHome(@PageableDefault(size = 10, sort = "timestamp")
                                 Pageable pageable, Model model){
         Page<AuditDto> logsPage =  staffService.getHistory(pageable);
@@ -32,7 +33,7 @@ public class StaffController {
     }
 
 
-    @GetMapping("/staff/course/create-course")
+    @GetMapping("/course/create-course")
     @PreAuthorize("hasRole('STAFF')")
     public String showCreateCourseForm(Model model, Pageable pageable) {
         model.addAttribute("courseFormDto", new CourseFormDto.Builder().build());
@@ -50,7 +51,7 @@ public class StaffController {
     }
 
 
-    @GetMapping("/staff/course/edit-description")
+    @GetMapping("/course/edit-description")
     @PreAuthorize("hasRole('STAFF')")
     public String showUpdateFormCourse(@RequestParam("courseId") Long courseId, Model model, Pageable pageable){
         model.addAttribute("courseUpdateDto", staffService.findCourseByIdUpdate(courseId));
@@ -59,7 +60,7 @@ public class StaffController {
         return "staff/course/edit-description";
     }
 
-    @PostMapping("/staff/course/edit-description")
+    @PostMapping("/course/edit-description")
     @PreAuthorize("hasAnyRole('STAFF')")
     public String updateCourse(@RequestParam("courseId") Long courseId,
                                @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
@@ -67,7 +68,7 @@ public class StaffController {
          return "redirect:/staff/staff-home";
     }
 
-    @GetMapping("/staff/course/edit-teachers")
+    @GetMapping("/course/edit-teachers")
     @PreAuthorize("hasRole('STAFF')")
     public String showUpdateTeachersInCourse(@RequestParam("courseId") Long courseId,
                                              Model model, Pageable pageable){
@@ -77,7 +78,7 @@ public class StaffController {
         return "staff/course/edit-teachers";
     }
 
-    @PostMapping("/staff/course/edit-teachers")
+    @PostMapping("/course/edit-teachers")
     @PreAuthorize("hasRole('STAFF')")
     public String updateTeacherInCourse(@RequestParam("courseId") Long courseId,
                                         @RequestParam(value = "teacherInstructorIds", required = false) Set<Long> teacherInstructorIds){
@@ -85,35 +86,31 @@ public class StaffController {
         return "redirect:/staff/staff-home";
     }
 
-
-
-
-    @GetMapping("/staff/course/assign-student-to-course/{id}")
+    @GetMapping("/course/assign-student-to-course/{id}")
     public String showAssignStudent(@PathVariable("id") Long id, Model model){
         model.addAttribute("courseId", id);
         return "staff/course/assign-student-to-course";
     }
 
 
-    @GetMapping("/staff/course/remove-student-from-course/{id}")
+    @GetMapping("/course/remove-student-from-course/{id}")
     public String showReassignStudent(@PathVariable("id") Long id, Model model){
         model.addAttribute("courseId", id);
         return "staff/course/remove-student-from-course";
     }
 
-    @PostMapping("/staff/course/assign-student-to-course/{id}")
+    @PostMapping("/course/assign-student-to-course/{id}")
     public String assignStudent(@PathVariable("id") Long courseId,
                                 @RequestParam("studentId") Long studentId){
         staffService.addStudentToCourse(studentId, courseId);
         return "redirect:/staff/staff-home";
     }
 
-    @PostMapping("/staff/course/remove-student-from-course/{id}")
+    @PostMapping("/course/remove-student-from-course/{id}")
     public String reassignStudent(@PathVariable("id") Long courseId,
                                   @RequestParam("studentId") Long studentId){
         staffService.removeStudentFromCourse(studentId, courseId);
         return "redirect:/staff/staff-home";
     }
-
 
 }

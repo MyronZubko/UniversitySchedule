@@ -14,6 +14,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 import java.util.Set;
 
 @Controller
+@RequestMapping("/admin")
 public class AdminController {
     private final AdminService adminService;
 
@@ -21,7 +22,7 @@ public class AdminController {
         this.adminService = adminService;
     }
 
-    @GetMapping("/admin/dashboard")
+    @GetMapping("/dashboard")
     public String getDashboard(
             @PageableDefault(size = 10, sort = "timestamp") Pageable pageable,
             Model model) {
@@ -30,7 +31,7 @@ public class AdminController {
         return "admin/dashboard";
     }
 
-    @GetMapping("/admin/user/create-user")
+    @GetMapping("/user/create-user")
     public String showCreateUserForm(Model model, Pageable pageable){
         model.addAttribute("userCreateDto", new UserCreateDto.Builder().build());
         model.addAttribute("rolesPage",
@@ -38,13 +39,13 @@ public class AdminController {
         return "admin/user/create-user";
     }
 
-    @PostMapping("/admin/user/create-user")
+    @PostMapping("/user/create-user")
     public String createUser(@ModelAttribute("userCreateDto") UserCreateDto dto){
         adminService.createNewUser(dto);
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/admin/student/create-student")
+    @GetMapping("/student/create-student")
     public String showCreateStudentForm(Model model) {
         model.addAttribute("studentDto", new StudentFormDto.Builder().build());
         model.addAttribute("groupsPage",
@@ -52,13 +53,13 @@ public class AdminController {
         return "admin/student/create-student";
     }
 
-    @PostMapping("/admin/student/create-student")
+    @PostMapping("/student/create-student")
     public String createStudent(@ModelAttribute("studentDto") StudentFormDto dto) {
         adminService.registerNewStudent(dto);
         return "redirect: admin/dashboard";
     }
 
-    @GetMapping("/admin/teacher/create-teacher")
+    @GetMapping("/teacher/create-teacher")
     public String showCreateTeacherForm(Model model) {
         model.addAttribute("teacherCreationDto", new TeacherFormDto.Builder().build());
         model.addAttribute("departmentsPage",
@@ -66,13 +67,13 @@ public class AdminController {
         return "admin/teacher/create-teacher";
     }
 
-    @PostMapping("/admin/teacher/create-teacher")
+    @PostMapping("/teacher/create-teacher")
     public String createTeacher(@ModelAttribute("teacherCreationDto") TeacherFormDto dto) {
         adminService.registerNewTeacher(dto);
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/admin/course/create-course")
+    @GetMapping("/course/create-course")
     @PreAuthorize("hasRole('ADMIN')")
     public String showCreateCourseForm(Model model, Pageable pageable) {
         model.addAttribute("courseFormDto", new CourseFormDto.Builder().build());
@@ -81,14 +82,14 @@ public class AdminController {
         return "admin/course/create-course";
     }
 
-    @PostMapping("/admin/course/create-course")
+    @PostMapping("/course/create-course")
     @PreAuthorize("hasRole('ADMIN')")
     public String createCourse(@ModelAttribute("courseFormDto") CourseFormDto dto) {
         adminService.createNewCourse(dto);
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/admin/course/edit-description")
+    @GetMapping("/course/edit-description")
     @PreAuthorize("hasRole('ADMIN')")
     public String showUpdateFormCourse(@RequestParam("courseId") Long courseId, Model model, Pageable pageable){
         model.addAttribute("courseUpdateDto", adminService.findCourseByIdUpdate(courseId));
@@ -96,7 +97,7 @@ public class AdminController {
         return "admin/course/edit-description";
     }
 
-    @PostMapping("/admin/course/edit-description")
+    @PostMapping("/course/edit-description")
     @PreAuthorize("hasRole('ADMIN')")
     public String updateCourseDescription(@RequestParam("courseId") Long courseId
             , @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
@@ -104,7 +105,7 @@ public class AdminController {
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/admin/course/edit-teachers")
+    @GetMapping("/course/edit-teachers")
     @PreAuthorize("hasRole('ADMIN')")
     public String showUpdateTeachersInCourse(@RequestParam("courseId") Long courseId,
                                              Model model, Pageable pageable){
@@ -114,7 +115,7 @@ public class AdminController {
         return "admin/course/edit-teachers";
     }
 
-    @PostMapping("/admin/course/edit-teachers")
+    @PostMapping("/course/edit-teachers")
     @PreAuthorize("hasRole('ADMIN')")
     public String updateTeacherInCourse(@RequestParam("courseId") Long courseId,
                                         @RequestParam(value = "teacherInstructorIds", required = false) Set<Long> teacherInstructorIds){
@@ -128,20 +129,20 @@ public class AdminController {
         return "redirect:/courses";
     }
 
-    @GetMapping("/admin/department/create-department")
+    @GetMapping("/department/create-department")
     public String showCreateDepartmentForm(Model model) {
         model.addAttribute("departmentFormDto",
                 new DepartmentFormDto.Builder().build());
         return "admin/department/create-department";
     }
 
-    @PostMapping("/admin/department/create-department")
+    @PostMapping("/department/create-department")
     public String createDepartment(@ModelAttribute("departmentFormDto") DepartmentFormDto dto) {
         adminService.registerNewDepartment(dto);
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/admin/group/create-group")
+    @GetMapping("/group/create-group")
     public String showCreateGroupForm(Model model) {
         model.addAttribute("groupFormDto", new GroupFormDto.Builder().build());
         model.addAttribute("departmentsPage",
@@ -151,25 +152,25 @@ public class AdminController {
         return "admin/group/create-group";
     }
 
-    @PostMapping("/admin/group/create-group")
+    @PostMapping("/group/create-group")
     public String createGroup(@ModelAttribute("groupFormDto") GroupFormDto dto) {
         adminService.registerNewGroup(dto);
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/admin/room/create-room")
+    @GetMapping("/room/create-room")
     public String showCreateRoomForm(Model model) {
         model.addAttribute("roomFormDto", new RoomFormDto.Builder().build());
         return "admin/room/create-room";
     }
 
-    @PostMapping("/admin/room/create-room")
+    @PostMapping("/room/create-room")
     public String createRoom(@ModelAttribute("roomFormDto") RoomFormDto dto) {
         adminService.registerNewRoom(dto);
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/admin/schedule/create-schedule")
+    @GetMapping("/schedule/create-schedule")
     public String showCreateScheduleForm(Model model) {
         model.addAttribute("scheduleFormDto", new ScheduleFormDto.Builder().build());
         model.addAttribute("groupsPage",
@@ -183,7 +184,7 @@ public class AdminController {
         return "admin/schedule/create-schedule";
     }
 
-    @PostMapping("/admin/schedule/create-schedule")
+    @PostMapping("/schedule/create-schedule")
     public String createSchedule(@ModelAttribute("scheduleFormDto") ScheduleFormDto dto) {
         adminService.registerNewSchedule(dto);
         return "redirect:/admin/dashboard";
