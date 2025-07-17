@@ -10,10 +10,11 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.CourseRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
@@ -84,26 +85,39 @@ class CourseServiceTest {
         verifyNoMoreInteractions(courseRepository);
     }
 
-/*    @Test
+    @Test
     void createCourse_ShouldCallSave() {
-        when(courseRepository.save(any(Course.class))).thenReturn(inputCourse);
-        courseService.createCourse(inputCourse);
+        TeacherViewDto teacherViewDto = new TeacherViewDto(
+                1L,
+                "Ivan",
+                "ZJukonu",
+                "Some Department");
+
+        CourseFormDto dto = CourseFormDto.builder()
+                .courseName("New course")
+                .courseDescription("Course Description")
+                .departmentId(1L)
+                .teacherInstructor(Set.of(teacherViewDto))
+                .build();
+
+        Department department = new Department();
+        department.setId(dto.departmentId());
+
+        Course addedCourse = new Course();
+        addedCourse.setId(10L);
+        addedCourse.setCourseName(dto.courseName());
+        addedCourse.setCourseDescription(dto.courseDescription());
+        addedCourse.setDepartment(department);
+
+
+        when(courseRepository.save(any(Course.class))).thenReturn(addedCourse);
+        when(courseMapper.toEntity(any(CourseFormDto.class),any(Department.class))).thenReturn(addedCourse);
+        when(departmentService.getReferenceById(1L)).thenReturn(department);
+
+        courseService.createCourse(dto);
         verify(courseRepository).save(any(Course.class));
         verifyNoMoreInteractions(courseRepository);
     }
-
-    @Test
-    void createCourse_WhenRepositoryThrowsDataException_ShouldPropagateException() {
-        when(courseRepository.save(any(Course.class)))
-                .thenThrow(new DataIntegrityViolationException("Constraint violation"));
-        DataIntegrityViolationException ex = assertThrows(
-                DataIntegrityViolationException.class,
-                () -> courseService.createCourse(inputCourse)
-        );
-        assertTrue(ex.getMessage().contains("Constraint violation"));
-        verify(courseRepository).save(any(Course.class));
-        verifyNoMoreInteractions(courseRepository);
-    }*/
 
     @Test
     void deleteCourseById_ShouldCallDelete() {

@@ -149,18 +149,18 @@ public class CourseService {
 
     @Transactional
     @Secured({"ROLE_STAFF", "ROLE_ADMIN"})
-     public void updateTeachersInCourse(Long courseId, Set<Long> teachersInstructorIds){
+    public void updateTeachersInCourse(Long courseId, Set<Long> teachersInstructorIds) {
 
-            Set<Teacher> teacherInstructor = teachersInstructorIds.stream()
-                    .map(teacherService::getReferenceById)
-                    .collect(Collectors.toSet());
+        Set<Teacher> teacherInstructor = teachersInstructorIds.stream()
+                .map(teacherService::getReferenceById)
+                .collect(Collectors.toSet());
 
-            Course updateCourse = findById(courseId);
-            updateCourse.setTeacherInstructor(teacherInstructor);
+        Course updateCourse = findById(courseId);
+        updateCourse.setTeacherInstructor(teacherInstructor);
 
-            auditLogService.log("Update teachers in Course",
-                    "Course ID: " + updateCourse.getCourseName(),
-                    "Success");
+        auditLogService.log("Update teachers in Course",
+                "Course ID: " + updateCourse.getCourseName(),
+                "Success");
     }
 
 

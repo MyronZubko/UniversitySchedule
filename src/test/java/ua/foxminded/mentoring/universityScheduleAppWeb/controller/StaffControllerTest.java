@@ -62,11 +62,11 @@ class StaffControllerTest {
     }
 
     @Test
-    void showReassignStudent_ShouldReturnViewModelAttributes() throws Exception {
+    void showRemoveStudent_ShouldReturnViewModelAttributes() throws Exception {
         Long id = 5L;
-        mockMvc.perform(get("/staff/edit/reassign-student-from-course/{id}", id))
+        mockMvc.perform(get("/staff/course/remove-student-from-course/{id}", id))
                 .andExpect(status().isOk())
-                .andExpect(view().name("staff/edit/reassign-student-from-course"))
+                .andExpect(view().name("staff/course/remove-student-from-course"))
                 .andExpect(model().attribute("courseId", id));
     }
 
@@ -84,11 +84,11 @@ class StaffControllerTest {
     }
 
     @Test
-    void reassignStudent_ShouldCallServiceAndRedirect() throws Exception {
+    void removeStudent_ShouldCallServiceAndRedirect() throws Exception {
         Long courseId = 2L;
         Long studentId = 20L;
 
-        mockMvc.perform(post("/staff/edit/reassign-student-from-course/{id}", courseId)
+        mockMvc.perform(post("/staff/course/remove-student-from-course/{id}", courseId)
                         .param("studentId", studentId.toString()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/staff/staff-home"));

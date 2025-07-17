@@ -4,7 +4,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.*;
 
 import java.util.Set;
@@ -116,24 +118,25 @@ public class AdminService {
         return courseMapper.toDtoPage(courseService.findAll(pageable));
     }
 
-    public void deleteCourseById(Long id){
+    public void deleteCourseById(Long id) {
         courseService.deleteCourseById(id);
     }
 
-    public CourseFormDto findCourseById(Long id){
+    public CourseFormDto findCourseById(Long id) {
         Course course = courseService.findByIdWithTeacher(id);
         return courseMapper.toFormDto(course);
     }
-    public CourseUpdateDto findCourseByIdUpdate(Long id){
+
+    public CourseUpdateDto findCourseByIdUpdate(Long id) {
         Course course = courseService.findByIdWithTeacher(id);
         return courseMapper.toUpdateDto(course);
     }
 
-    public void updateCourseDescriptionById(Long id, CourseUpdateDto dto){
+    public void updateCourseDescriptionById(Long id, CourseUpdateDto dto) {
         courseService.updateCourseDescription(id, dto);
     }
 
-    public void updateTeachersInCourse (Long courseId, Set<Long> teachersInstructorIds){
+    public void updateTeachersInCourse(Long courseId, Set<Long> teachersInstructorIds) {
         courseService.updateTeachersInCourse(courseId, teachersInstructorIds);
     }
 
@@ -152,6 +155,5 @@ public class AdminService {
 
     public void createNewUser(UserCreateDto dto) {
         userService.createUser(dto);
-
     }
 }

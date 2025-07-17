@@ -32,7 +32,7 @@ public class AdminController {
     }
 
     @GetMapping("/user/create-user")
-    public String showCreateUserForm(Model model, Pageable pageable){
+    public String showCreateUserForm(Model model, Pageable pageable) {
         model.addAttribute("userCreateDto", new UserCreateDto.Builder().build());
         model.addAttribute("rolesPage",
                 adminService.findAllRoles(pageable));
@@ -40,7 +40,7 @@ public class AdminController {
     }
 
     @PostMapping("/user/create-user")
-    public String createUser(@ModelAttribute("userCreateDto") UserCreateDto dto){
+    public String createUser(@ModelAttribute("userCreateDto") UserCreateDto dto) {
         adminService.createNewUser(dto);
         return "redirect:/admin/dashboard";
     }
@@ -91,7 +91,7 @@ public class AdminController {
 
     @GetMapping("/course/edit-description")
     @PreAuthorize("hasRole('ADMIN')")
-    public String showUpdateFormCourse(@RequestParam("courseId") Long courseId, Model model, Pageable pageable){
+    public String showUpdateFormCourse(@RequestParam("courseId") Long courseId, Model model, Pageable pageable) {
         model.addAttribute("courseUpdateDto", adminService.findCourseByIdUpdate(courseId));
         model.addAttribute("departments", adminService.findAllDepartments(pageable));
         return "admin/course/edit-description";
@@ -100,7 +100,7 @@ public class AdminController {
     @PostMapping("/course/edit-description")
     @PreAuthorize("hasRole('ADMIN')")
     public String updateCourseDescription(@RequestParam("courseId") Long courseId
-            , @ModelAttribute("courseUpdateDto") CourseUpdateDto dto){
+            , @ModelAttribute("courseUpdateDto") CourseUpdateDto dto) {
         adminService.updateCourseDescriptionById(courseId, dto);
         return "redirect:/admin/dashboard";
     }
@@ -108,7 +108,7 @@ public class AdminController {
     @GetMapping("/course/edit-teachers")
     @PreAuthorize("hasRole('ADMIN')")
     public String showUpdateTeachersInCourse(@RequestParam("courseId") Long courseId,
-                                             Model model, Pageable pageable){
+                                             Model model, Pageable pageable) {
         model.addAttribute("courseId", courseId);
         model.addAttribute("teacherInstructorIds", adminService.findCourseByIdUpdate(courseId).teacherInstructorId());
         model.addAttribute("teachers", adminService.findAllTeachers(pageable));
@@ -118,13 +118,13 @@ public class AdminController {
     @PostMapping("/course/edit-teachers")
     @PreAuthorize("hasRole('ADMIN')")
     public String updateTeacherInCourse(@RequestParam("courseId") Long courseId,
-                                        @RequestParam(value = "teacherInstructorIds", required = false) Set<Long> teacherInstructorIds){
+                                        @RequestParam(value = "teacherInstructorIds", required = false) Set<Long> teacherInstructorIds) {
         adminService.updateTeachersInCourse(courseId, teacherInstructorIds);
         return "redirect:/admin/dashboard";
     }
 
     @PostMapping("/courses/{id}/delete")
-    public String deleteCourse(@PathVariable("id") Long id){
+    public String deleteCourse(@PathVariable("id") Long id) {
         adminService.deleteCourseById(id);
         return "redirect:/courses";
     }

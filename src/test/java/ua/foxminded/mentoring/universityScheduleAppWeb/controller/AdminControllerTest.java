@@ -2,10 +2,12 @@ package ua.foxminded.mentoring.universityScheduleAppWeb.controller;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
@@ -13,15 +15,17 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
-import static org.junit.Assert.assertEquals;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -30,7 +34,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @ExtendWith(SpringExtension.class)
 @WebMvcTest(AdminController.class)
-public class AdminControllerTest {
+class AdminControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
@@ -77,8 +81,8 @@ public class AdminControllerTest {
 
     }
 
-    /*@Test
-    void createUser_ShouldReturnViewWithModelAttribute() throws Exception{
+    @Test
+    void createUser_ShouldReturnViewWithModelAttribute() throws Exception {
 
         UserCreateDto dto = UserCreateDto.builder()
                 .userName("Tralalelo")
@@ -86,22 +90,21 @@ public class AdminControllerTest {
                 .roles(Set.of("STUDENT"))
                 .build();
 
-        when(adminService.createNewUser(any(UserCreateDto.class))).thenReturn(dto);
 
         mockMvc.perform(post("/admin/user/create-user")
-                .param("userName", "Tralalelo")
-                .param("password", "Trulala")
+                        .with(csrf())
+                        .param("userName", "Tralalelo")
+                        .param("password", "Trulala")
                         .param("roles", "STUDENT"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/admin/dashboard"));
 
         verify(adminService).createNewUser(dto);
 
-    }*/
+    }
 
     @Test
     void showCreateCourseForm_ShouldReturnModelViewAttributes() throws Exception {
-
 
         DepartmentViewDto depDto = new DepartmentViewDto(
                 1L,
@@ -119,16 +122,11 @@ public class AdminControllerTest {
 
         verify(adminService).findAllDepartments(any(Pageable.class));
     }
-/*    @WithMockUser(username = "admin", roles = {"ADMIN"})
+
+    @WithMockUser(username = "admin", roles = {"ADMIN"})
     @Test
     void createCourse_ShouldReturnViewWithAttribute() throws Exception{
-       TeacherViewDto teacherDto = new TeacherViewDto(
-               1L,
-               "Shrek",
-               "Green",
-               "FarFarAway"
 
-       );
         CourseFormDto courseFormDto = CourseFormDto.builder()
                 .courseName("Drive")
                 .courseDescription("Safety Drive")
@@ -136,11 +134,8 @@ public class AdminControllerTest {
                 .teacherInstructor(Collections.emptySet())
                 .build();
 
-
-        when(adminService.createNewCourse(any(CourseFormDto.class))).thenReturn(courseFormDto);
-
         mockMvc.perform(post("/admin/course/create-course")
-                        .with(user("admin").roles("ADMIN"))
+                        .with(csrf())
                         .param("courseName", "Drive")
                         .param("courseDescription", "Safety Drive")
                         .param("departmentId", "3"))
@@ -150,7 +145,11 @@ public class AdminControllerTest {
 
         verify(adminService).createNewCourse(any(CourseFormDto.class));
 
-    }*/
+        ArgumentCaptor<CourseFormDto> captor = ArgumentCaptor.forClass(CourseFormDto.class);
+        verify(adminService).createNewCourse(captor.capture());
+        assertEquals("Drive", captor.getValue().courseName());
+
+    }
 
     @Test
     void showUpdateFormCourse() throws Exception {
@@ -171,72 +170,55 @@ public class AdminControllerTest {
 
         PageImpl<DepartmentViewDto> pageDepartments = new PageImpl<>(List.of(departmentViewDto));
 
-        TeacherViewDto teacherDto = new TeacherViewDto(
-                1L,
-                "Shrek",
-                "Green",
-                "FarFarAway"
-
-        );
-        PageImpl<TeacherViewDto> pageTeachers = new PageImpl<>(List.of(teacherDto));
-
 
         when(adminService.findCourseByIdUpdate(any(Long.class))).thenReturn(updateDto);
         when(adminService.findAllDepartments(any(Pageable.class))).thenReturn(pageDepartments);
-        when(adminService.findAllTeachers(any(Pageable.class))).thenReturn(pageTeachers);
 
-        mockMvc.perform(get("/admin/course/edit")
+
+        mockMvc.perform(get("/admin/course/edit-description")
                         .param("courseId",id.toString()))
                 .andExpect(status().isOk())
-                .andExpect(view().name("admin/course/edit"))
-                .andExpect(model().attributeExists("courseUpdateDto", "departments", "teachers"))
+                .andExpect(view().name("admin/course/edit-description"))
+                .andExpect(model().attributeExists("courseUpdateDto", "departments"))
                 .andExpect(model().attribute("courseUpdateDto", updateDto))
-                .andExpect(model().attribute("departments", pageDepartments))
-                .andExpect(model().attribute("teachers", pageTeachers));
+                .andExpect(model().attribute("departments", pageDepartments));
+
 
         verify(adminService).findCourseByIdUpdate(any(Long.class));
         verify(adminService).findAllDepartments(any(Pageable.class));
-        verify(adminService).findAllTeachers(any(Pageable.class));
+
 
     }
 
-    /*@WithMockUser(username = "admin", roles = {"ADMIN"})
+    @WithMockUser(username = "admin", roles = {"ADMIN"})
     @Test
-    void updateCourse_ShouldReturnViewModelAttribute() throws  Exception {
+    void updateCourseDescription_ShouldReturnViewModelAttribute() throws  Exception {
         Long id = 9L;
-
 
         CourseUpdateDto newUpdateDto = CourseUpdateDto.builder()
                 .id(id)
                 .courseName("New Bla")
                 .courseDescription("New Bla Dva")
                 .departmentId(6L)
-                .teacherInstructorId(Set.of(6L,7L,8L))
                 .build();
 
-
-
-        when(adminService.updateCourseDescriptionById(id, newUpdateDto)).thenReturn(newUpdateDto);
-
-        mockMvc.perform(post("/admin/course/edit").
+        mockMvc.perform(post("/admin/course/edit-description").
                         param("courseId", id.toString())
                 .param("courseName", "New Bla")
                 .param("courseDescription", "New Bla Dva")
-                .param("departmentId", "6")
-                .param("teacherInstructorId", "6", "7", "8"))
+                .param("departmentId", "6"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/admin/dashboard"));
 
 
-
         ArgumentCaptor<CourseUpdateDto> captor = ArgumentCaptor.forClass(CourseUpdateDto.class);
-
         verify(adminService).updateCourseDescriptionById(eq(id), captor.capture());
+
         CourseUpdateDto capturedDto = captor.getValue();
         assertEquals("New Bla", capturedDto.courseName());
         assertEquals("New Bla Dva", capturedDto.courseDescription());
-        assertEquals(Set.of(6L,7L,8L), capturedDto.teacherInstructorId());
-    }*/
+
+    }
 
 
 }
