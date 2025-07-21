@@ -43,4 +43,11 @@ public class Group {
     @OneToMany(mappedBy = "group", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Schedule> schedules = new ArrayList<>();
 
+    public void setAcademicAdvisor(Teacher teacher){
+        this.academicAdvisor = teacher;
+        if(teacher != null && teacher.getGroup() != this){
+            teacher.setGroup(this);
+        }
+    }
+
 }

@@ -69,7 +69,7 @@ public class AdminController {
 
     @PostMapping("/teacher/create-teacher")
     public String createTeacher(@ModelAttribute("teacherCreationDto") TeacherFormDto dto) {
-        adminService.registerNewTeacher(dto);
+        adminService.createNewTeacher(dto);
         return "redirect:/admin/dashboard";
     }
 
@@ -123,9 +123,10 @@ public class AdminController {
         return "redirect:/admin/dashboard";
     }
 
-    @PostMapping("/courses/{id}/delete")
-    public String deleteCourse(@PathVariable("id") Long id) {
-        adminService.deleteCourseById(id);
+    @PostMapping("/course/delete-course")
+    @PreAuthorize("hasRole('ADMIN')")
+    public String deleteCourse(@RequestParam("courseId") Long courseId) {
+        adminService.deleteCourseById(courseId);
         return "redirect:/courses";
     }
 

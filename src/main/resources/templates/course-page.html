@@ -26,7 +26,7 @@
 
 <a th:href="@{/courses}" class="btn-secondary">Back to Courses</a>
 
-<div th:replace="fragments/delete-btn :: delete-btn(@{/courses/{id}/delete(id=${course.id})}, 'course')"></div>
+<div th:replace="admin/course/delete-course :: delete-course(${course.id})"></div>
 
 <div th:replace="fragments/edit-btn :: edit-btn('course')">btn edit description</div>
 

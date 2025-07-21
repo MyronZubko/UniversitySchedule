@@ -69,10 +69,11 @@ public class GroupService {
 
     @Transactional
     @Secured("ROLE_ADMIN")
-    public Group createGroup(GroupFormDto dto) {
+    public void createGroup(GroupFormDto dto) {
 
         Department department = departmentService.getReferenceById(dto.departmentId());
         Teacher teacher = teacherService.getReferenceById(dto.teacherId());
+
         Group group = groupMapper.toEntity(dto, teacher, department);
 
         try {
@@ -80,11 +81,12 @@ public class GroupService {
             logger.info("Group with Name {} successfully created", savedGroup.getGroupName());
             auditLogService.log("Create group", "Group: " + savedGroup.getGroupName(),
                     "Successfully create" );
-            return savedGroup;
+
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create group with Name {} ", group.getGroupName());
             throw ex;
         }
+
     }
 
     public boolean existsById(Long groupId) {
@@ -94,6 +96,16 @@ public class GroupService {
     @Transactional
     @Secured("ROLE_ADMIN")
     public void deleteGroup(Long id) {
+        Group group = groupRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Group not found"));
+
+        Teacher advisor = group.getAcademicAdvisor();
+        if (advisor != null) {
+            advisor.setGroup(null);
+        }
+        group.setAcademicAdvisor(null);
+
+        groupRepository.delete(group);
         try {
             groupRepository.deleteById(id);
             logger.info("Group with ID {} successfully deleted.", id);

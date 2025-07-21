@@ -42,4 +42,11 @@ public class Teacher extends User {
     @JoinColumn(name = "department_id")
     private Department department;
 
+    public void setGroup(Group group) {
+        this.group = group;
+        if (group != null && group.getAcademicAdvisor() != this) {
+            group.setAcademicAdvisor(this);
+        }
+    }
+
 }

@@ -115,9 +115,14 @@ public class TeacherService {
     }
 
 
+
     @Transactional
     @Secured("ROLE_ADMIN")
-    public Teacher createTeacher(Teacher teacher) {
+    public void createTeacher(TeacherFormDto dto) {
+
+        Department department = departmentService.getReferenceById(dto.departmentId());
+
+        Teacher teacher = teacherMapper.toEntity(dto, department);
 
         Role teacherRole = roleService.getByName("TEACHER");
         teacher.setRoles(Set.of(teacherRole));
@@ -127,13 +132,12 @@ public class TeacherService {
             logger.info("Teacher with username {} successfully create.", savedTeacher.getUserName());
             auditLogService.log("Create Teacher", "Teacher: " + savedTeacher.getUserName()
                     ,"Successfully create" );
-            return savedTeacher;
+
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create Teacher '{}': {}", teacher.getUserName(), ex.getMessage());
             throw ex;
         }
     }
-
     @Transactional
     @Secured("ROLE_ADMIN")
     public Teacher updateTeacher(Long id, Teacher updatedTeacher) {
@@ -148,17 +152,6 @@ public class TeacherService {
 
         return existing;
 
-    }
-    @Transactional
-    @Secured("ROLE_ADMIN")
-    public TeacherViewDto convertAndSaveTeacher(TeacherFormDto dto){
-
-        Department department = departmentService.getReferenceById(dto.departmentId());
-
-        Teacher teacher = teacherMapper.toEntity(dto, department);
-
-        Teacher savedTeacher = createTeacher(teacher);
-        return teacherMapper.toDto(savedTeacher);
     }
 
 

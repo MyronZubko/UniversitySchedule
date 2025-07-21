@@ -86,8 +86,8 @@ public class AdminService {
         return departmentMapper.toDtoPage(departmentService.findAllDepartment(pageable));
     }
 
-    public TeacherViewDto registerNewTeacher(TeacherFormDto dto) {
-        return teacherService.convertAndSaveTeacher(dto);
+    public void createNewTeacher(TeacherFormDto dto) {
+        teacherService.createTeacher(dto);
     }
 
     public void createNewCourse(CourseFormDto dto) {

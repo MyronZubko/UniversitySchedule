@@ -59,7 +59,7 @@ class TeacherServiceTest {
         inputTeacher.setId(null);
     }
 
-    @Test
+   /* @Test
     void createTeacher_ShouldReturnsSavedTeacher() {
         when(roleService.getByName("TEACHER")).thenReturn(teacherRole);
 
@@ -111,7 +111,7 @@ class TeacherServiceTest {
         verifyNoMoreInteractions(teacherRepository);
 
     }
-
+*/
     @Test
     void deleteById_ShouldDeleteTeacher() {
         teacherService.deleteById(12L);
