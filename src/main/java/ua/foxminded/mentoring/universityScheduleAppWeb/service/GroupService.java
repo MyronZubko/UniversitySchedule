@@ -20,7 +20,6 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.repository.GroupRepositor
 
 import java.util.List;
 
-
 @Service
 @Transactional(readOnly = true)
 public class GroupService {
@@ -32,7 +31,6 @@ public class GroupService {
     private final AuditLogService auditLogService;
 
     private final Logger logger = LoggerFactory.getLogger(GroupService.class);
-
 
     public GroupService(GroupRepository groupRepository, DepartmentService departmentService,
                         TeacherService teacherService, GroupMapper groupMapper,
@@ -46,7 +44,6 @@ public class GroupService {
 
     public Page<Group> getAllGroups(Pageable pageable) {
         return groupRepository.findAll(pageable);
-
     }
 
     public List<Group> findAllGroupsAsList(){
@@ -60,20 +57,23 @@ public class GroupService {
     public Group findGroupById(Long groupId) {
         return groupRepository.findById(groupId).orElseThrow(() ->
                 new EntityNotFoundException("Failed to find group with ID: " + groupId));
-
     }
 
+    public GroupViewDto findGroupDtoById(Long groupId){
+        return groupMapper.toGroupViewDto(findGroupById(groupId));
+    }
     public Group getReferenceById(Long groupId) {
         return groupRepository.getReferenceById(groupId);
     }
 
-    public boolean existsById(Long groupId) {
-        return groupRepository.existsById(groupId);
-    }
 
-
+    @Transactional
     @Secured("ROLE_ADMIN")
-    public Group createGroup(Group group) {
+    public Group createGroup(GroupFormDto dto) {
+
+        Department department = departmentService.getReferenceById(dto.departmentId());
+        Teacher teacher = teacherService.getReferenceById(dto.teacherId());
+        Group group = groupMapper.toEntity(dto, teacher, department);
 
         try {
             Group savedGroup = groupRepository.save(group);
@@ -87,22 +87,29 @@ public class GroupService {
         }
     }
 
+    public boolean existsById(Long groupId) {
+        return groupRepository.existsById(groupId);
+    }
 
     @Transactional
     @Secured("ROLE_ADMIN")
     public void deleteGroup(Long id) {
-
         try {
             groupRepository.deleteById(id);
             logger.info("Group with ID {} successfully deleted.", id);
+            auditLogService.log("Delete group", "Group: " + id,
+                    "Success" );
         } catch (EmptyResultDataAccessException ex) {
+            auditLogService.log("Delete group", "Group: " + id,
+                    "Group not found" );
             throw new EntityNotFoundException("Group with ID " + id + " not found");
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to delete group with ID {} ", id);
+            auditLogService.log("Delete group", "Group: " + id,
+                    "Failed" );
             throw ex;
         }
     }
-
     @Transactional
     @Secured("ROLE_ADMIN")
     public Group updateGroup(Long id, Group updatedGroup) {
@@ -112,14 +119,5 @@ public class GroupService {
         existing.setAcademicAdvisor(updatedGroup.getAcademicAdvisor());
         existing.setDepartment(updatedGroup.getDepartment());
         return existing;
-    }
-    @Transactional
-    @Secured("ROLE_ADMIN")
-    public GroupViewDto convertAndSaveGroup(GroupFormDto dto){
-        Department department = departmentService.getReferenceById(dto.departmentId());
-        Teacher teacher = teacherService.getReferenceById(dto.teacherId());
-        Group group = groupMapper.toEntity(dto, teacher, department);
-        Group savedGroup = createGroup(group);
-        return groupMapper.toDto(savedGroup);
     }
 }

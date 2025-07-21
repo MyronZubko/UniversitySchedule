@@ -199,7 +199,8 @@ position: fixed;
         color: #fff;
 }
 
-.delete-btn{
+.delete-btn,
+.delete-group-btn {
 position: fixed;
     top: 650px;
     right: 30px;
@@ -577,7 +578,8 @@ position: fixed;
     margin-top: 20px;
 }
 
-.container-course{
+.container-course,
+.container-group {
 position: fixed;
     width: 50%;
     top: 150px;

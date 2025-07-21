@@ -104,8 +104,9 @@ public class AdminService {
         return teacherMapper.toDtoPage(teacherService.findAllTeacher(pageable));
     }
 
-    public GroupViewDto registerNewGroup(GroupFormDto dto) {
-        return groupService.convertAndSaveGroup(dto);
+    public void createNewGroup(GroupFormDto dto) {
+        groupService.createGroup(dto);
+
     }
 
     public RoomViewDto registerNewRoom(RoomFormDto dto) {
@@ -155,5 +156,9 @@ public class AdminService {
 
     public void createNewUser(UserCreateDto dto) {
         userService.createUser(dto);
+    }
+
+    public void deleteGroupById(Long courseId) {
+        groupService.deleteGroup(courseId);
     }
 }

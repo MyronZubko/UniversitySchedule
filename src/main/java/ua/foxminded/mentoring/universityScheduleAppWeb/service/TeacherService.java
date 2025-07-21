@@ -115,6 +115,7 @@ public class TeacherService {
     }
 
 
+    @Transactional
     @Secured("ROLE_ADMIN")
     public Teacher createTeacher(Teacher teacher) {
 

@@ -15,12 +15,12 @@ import java.util.List;
 public interface GroupMapper {
     @Mapping(source = "academicAdvisor.id", target = "teacherId")
     @Mapping(source = "department.id", target = "departmentId")
-    GroupViewDto toDto(Group group);
+    GroupViewDto toGroupViewDto(Group group);
 
     List<GroupViewDto> toDtoList(List<Group> groups);
 
     default Page<GroupViewDto> toDtoPage(Page<Group> page) {
-        return page.map(this::toDto);
+        return page.map(this::toGroupViewDto);
     }
 
     @Mapping(source = "teacher", target = "academicAdvisor")

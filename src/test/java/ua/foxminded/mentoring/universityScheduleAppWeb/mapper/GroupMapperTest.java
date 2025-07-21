@@ -30,7 +30,7 @@ public class GroupMapperTest {
         Group group = GroupTestDataFactory.createDefaultGroup();
         group.setId(40L);
 
-        GroupViewDto groupDto = mapper.toDto(group);
+        GroupViewDto groupDto = mapper.toGroupViewDto(group);
 
         assertThat(groupDto).isNotNull();
         assertThat(groupDto.id()).isEqualTo(40L);

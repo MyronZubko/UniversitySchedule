@@ -57,7 +57,7 @@ public class GroupControllerTest {
     @Test
     void listGroups_ShouldReturnViewWithModelAttributes() throws Exception{
         when(groupService.getAllGroups(any(Pageable.class))).thenReturn(groupPage);
-        when(groupMapper.toDto(group)).thenReturn(dto);
+        when(groupMapper.toGroupViewDto(group)).thenReturn(dto);
 
         mockMvc.perform(get("/groups"))
                 .andExpect(status().isOk())
@@ -66,7 +66,7 @@ public class GroupControllerTest {
                 .andExpect(model().attribute("groups", contains(dto)));
 
         verify(groupService).getAllGroups(any(Pageable.class));
-        verify(groupMapper).toDto(group);
+        verify(groupMapper).toGroupViewDto(group);
     }
 
 }

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Group view')}"></div>
+<body class="group-page">
+
+<div th:replace="~{fragments/header :: siteHeader('Group view')}"></div>
+<div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<div class="container-group">
+    <h2 th:text="${group.groupName}">Group Name</h2>
+    <p><strong>ID:</strong><span th:text="${group.id}"></span></p>
+    <p><strong>Teacher Advisor</strong></p>
+    <p th:text="${group.teacherId}">Teacher Advisor</p>
+    <p><strong>Department Id:</strong></p>
+    <p th:text="${group.departmentId}"> Department id here</p>
+    </ul>
+
+</div>
+
+<a th:href="@{/groups}" class="btn-secondary">Back to Courses</a>
+
+<div th:replace="admin/group/delete-group :: delete-group-btn(${group.id})"></div>
+
+<!--<div th:replace="fragments/edit-btn :: edit-btn('course')">btn edit description</div>
+
+<div th:replace="fragments/btn-update-teachers :: btn-update-teachers(${course})">btn update teacher</div>
+
+<sec:authorize access="hasRole('ROLE_STAFF')">
+    <div th:replace="fragments/assign-student-to-course-btn :: assign-student-to-course-btn(course=${course})"></div>
+    <div th:replace="fragments/remove-student-from-course-btn :: remove-student-from-course-btn(course=${course})"></div>
+
+</sec:authorize>-->
+</body>
+</html>

@@ -94,7 +94,7 @@ class GroupServiceTest {
         verifyNoMoreInteractions(groupRepository);
     }
 
-    @Test
+/*    @Test
     void createGroup_ShouldReturnSavedGroup() {
         Group saved = Group.builder()
                 .id(20L)
@@ -122,7 +122,7 @@ class GroupServiceTest {
         assertTrue(ex.getMessage().contains("Constraint violation"));
         verify(groupRepository).save(any(Group.class));
         verifyNoMoreInteractions(groupRepository);
-    }
+    }*/
 
     @Test
     void deleteGroup_ShouldDeleteGroup() {

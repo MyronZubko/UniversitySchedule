@@ -129,6 +129,14 @@ public class AdminController {
         return "redirect:/courses";
     }
 
+    @PostMapping("/group/delete-group")
+    @PreAuthorize("hasRole('ADMIN')")
+    public String deleteGroup(@RequestParam("groupId") Long groupId){
+        adminService.deleteGroupById(groupId);
+        return "redirect:/groups";
+    }
+
+
     @GetMapping("/department/create-department")
     public String showCreateDepartmentForm(Model model) {
         model.addAttribute("departmentFormDto",
@@ -154,9 +162,11 @@ public class AdminController {
 
     @PostMapping("/group/create-group")
     public String createGroup(@ModelAttribute("groupFormDto") GroupFormDto dto) {
-        adminService.registerNewGroup(dto);
+        adminService.createNewGroup(dto);
         return "redirect:/admin/dashboard";
     }
+
+
 
     @GetMapping("/room/create-room")
     public String showCreateRoomForm(Model model) {

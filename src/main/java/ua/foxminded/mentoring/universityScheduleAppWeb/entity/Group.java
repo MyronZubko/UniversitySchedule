@@ -29,7 +29,7 @@ public class Group {
     private String groupName;
 
 
-    @OneToMany(mappedBy = "group", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = true)
+    @OneToMany(mappedBy = "group",cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Student> students = new HashSet<>();
 
     @OneToOne
@@ -40,7 +40,7 @@ public class Group {
     @JoinColumn(name = "department_id")
     private Department department;
 
-    @OneToMany(mappedBy = "group", cascade = CascadeType.PERSIST, orphanRemoval = true)
+    @OneToMany(mappedBy = "group", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Schedule> schedules = new ArrayList<>();
 
 }
