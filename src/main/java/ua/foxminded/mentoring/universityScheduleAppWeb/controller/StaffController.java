@@ -141,11 +141,19 @@ public class StaffController {
         return "redirect:/staff/staff-home";
     }
 
-    /*@PostMapping("/course/remove-student-from-course/{id}")
-    public String removeStudent(@PathVariable("id") Long courseId,
-                                @RequestParam("studentId") Long studentId) {
-        staffService.removeStudentFromCourse(studentId, courseId);
+    @GetMapping("/group/remove-student-from-group")
+    public String showRemoveStudentFromGroup(@RequestParam("groupId") Long groupId, Model model) {
+        model.addAttribute("groupId", groupId);
+        return "staff/group/remove-student-from-group";
+    }
+
+    @PostMapping("/group/remove-student-from-group")
+    public String removeStudentFromGroup(@RequestParam("studentId") Long studentId) {
+        staffService.removeStudentFromCourse(studentId);
         return "redirect:/staff/staff-home";
-    }*/
+    }
+
+
+
 
 }

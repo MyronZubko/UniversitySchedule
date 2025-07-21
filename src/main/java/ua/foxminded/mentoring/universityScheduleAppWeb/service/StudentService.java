@@ -153,6 +153,18 @@ public class StudentService {
                 });
     }
 
+    @Transactional
+    @Secured("ROLE_STAFF")
+    public void removeStudentFromGroup(Long studentId){
+        studentRepository.findById(studentId)
+                .ifPresent(student -> {
+                    Long groupId = student.getGroup() != null ? student.getGroup().getId() : null;
+                    student.setGroup(null);
+                    logger.info("Student {} successfully remove from group {}", studentId, groupId);
+                    auditLogService.log("Remove student from group", "Student ID " + studentId
+                            + ", Group ID " + groupId, "Success");
+                });
+    }
 
 
 }

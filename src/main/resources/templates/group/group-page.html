@@ -23,17 +23,13 @@
 
 <div th:replace="admin/group/delete-group :: delete-group-btn(${group.id})"></div>
 
+<!--<div th:replace="fragments/btn-update-teachers :: btn-update-teachers(${course})">btn update teacher</div>-->
 
-<a th:href="@{/staff/group/add-student-to-group(groupId=${group.id})}" class="btn btn-primary">
+<sec:authorize access="hasRole('ROLE_STAFF')">
+   <a th:href="@{/staff/group/add-student-to-group(groupId=${group.id})}" class="btn-add-student-to-group">
     Add Student to Group
 </a>
 
-<!--<div th:replace="fragments/btn-update-teachers :: btn-update-teachers(${course})">btn update teacher</div>
-
-<sec:authorize access="hasRole('ROLE_STAFF')">
-    <div th:replace="fragments/assign-student-to-course-btn :: assign-student-to-course-btn(course=${course})"></div>
-    <div th:replace="fragments/remove-student-from-course-btn :: remove-student-from-course-btn(course=${course})"></div>
-
-</sec:authorize>-->
-</body>
-</html>
+<a th:href="@{/staff/group/remove-student-from-group(groupId=${group.id})}" class="btn-remove-student-from-group">
+    Remove Student from Group</a>
+</sec:authorize>

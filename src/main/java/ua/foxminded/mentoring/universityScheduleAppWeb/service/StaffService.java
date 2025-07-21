@@ -89,13 +89,15 @@ public class StaffService {
     public void updateTeachersInCourse (Long courseId, Set<Long> teachersInstructorIds){
         courseService.updateTeachersInCourse(courseId, teachersInstructorIds);
     }
-
     public void createNewGroup(GroupFormDto dto){
         groupService.createGroup(dto);
     }
 
     public void addStudentToGroup(Long studentId, Long courseId){
         studentService.addStudentToGroup(studentId, courseId);
+    }
+     public void removeStudentFromCourse(Long studentId){
+        studentService.removeStudentFromGroup(studentId);
     }
 
 }
