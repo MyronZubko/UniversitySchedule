@@ -14,6 +14,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.GroupRepository;
@@ -40,6 +41,7 @@ public class GroupService {
         this.teacherService = teacherService;
         this.groupMapper = groupMapper;
         this.auditLogService = auditLogService;
+
     }
 
     public Page<Group> getAllGroups(Pageable pageable) {
@@ -132,4 +134,6 @@ public class GroupService {
         existing.setDepartment(updatedGroup.getDepartment());
         return existing;
     }
+
+
 }

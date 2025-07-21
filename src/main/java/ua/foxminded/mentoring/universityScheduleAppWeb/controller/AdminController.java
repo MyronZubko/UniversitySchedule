@@ -56,7 +56,7 @@ public class AdminController {
     @PostMapping("/student/create-student")
     public String createStudent(@ModelAttribute("studentDto") StudentFormDto dto) {
         adminService.registerNewStudent(dto);
-        return "redirect: admin/dashboard";
+        return "redirect:/admin/dashboard";
     }
 
     @GetMapping("/teacher/create-teacher")

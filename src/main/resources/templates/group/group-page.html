@@ -19,13 +19,16 @@
 
 </div>
 
-<a th:href="@{/groups}" class="btn-secondary">Back to Courses</a>
+<a th:href="@{/groups}" class="btn-secondary">Back to Group</a>
 
 <div th:replace="admin/group/delete-group :: delete-group-btn(${group.id})"></div>
 
-<!--<div th:replace="fragments/edit-btn :: edit-btn('course')">btn edit description</div>
 
-<div th:replace="fragments/btn-update-teachers :: btn-update-teachers(${course})">btn update teacher</div>
+<a th:href="@{/staff/group/add-student-to-group(groupId=${group.id})}" class="btn btn-primary">
+    Add Student to Group
+</a>
+
+<!--<div th:replace="fragments/btn-update-teachers :: btn-update-teachers(${course})">btn update teacher</div>
 
 <sec:authorize access="hasRole('ROLE_STAFF')">
     <div th:replace="fragments/assign-student-to-course-btn :: assign-student-to-course-btn(course=${course})"></div>

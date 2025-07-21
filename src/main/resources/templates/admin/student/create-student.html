@@ -23,6 +23,9 @@
 
        <label class="list-group">Group</label>
         <select th:field="*{groupId}">
+
+            <option value="">Without group</option>
+
             <option th:each="group : ${groupsPage.content}"
                     th:value="${group.id}"
                     th:utext="${group.groupName}">

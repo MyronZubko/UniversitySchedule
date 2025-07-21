@@ -31,6 +31,7 @@ public class StudentService {
     private final PasswordEncoder passwordEncoder;
     private final StudentMapper studentMapper;
     private final GroupService groupService;
+
     private final AuditLogService auditLogService;
 
     public StudentService(StudentRepository studentRepository,
@@ -127,11 +128,31 @@ public class StudentService {
     @Transactional
     @Secured("ROLE_ADMIN")
     public StudentViewDto convertAndSaveStudent(StudentFormDto dto){
-        Group group = groupService.getReferenceById(dto.groupId());
+
+        Group group = null;
+        if (dto.groupId() != null) {
+            group = groupService.getReferenceById(dto.groupId());
+        }
 
         Student student = studentMapper.toEntity(dto,group);
         Student savedStudent = createStudent(student);
         return studentMapper.toDto(savedStudent);
     }
+
+    @Transactional
+    @Secured("ROLE_STAFF")
+    public void addStudentToGroup(Long studentId, Long groupId){
+        Group group = groupService.getReferenceById(groupId);
+
+        studentRepository.findById(studentId)
+                .ifPresent(student -> {
+                    student.setGroup(group);
+                    logger.info("Student {} successfully enrolled in group {}", studentId, groupId);
+                    auditLogService.log("Add student to group", "Student ID " + studentId
+                            + ", Group ID " + groupId, "Success");
+                });
+    }
+
+
 
 }

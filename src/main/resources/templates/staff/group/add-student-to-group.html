@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="fragments/head :: head('Add student to Group')"></head>
+<body class="course-page">
+
+<div th:replace="~{fragments/header :: siteHeader('Add student to Group')}"></div>
+<div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<a th:href="@{/group/group-page(${groupId})}" class="btn-secondary">Back to Group</a>
+<div class="assign-student">
+
+  <form th:action="@{/staff/group/add-student-to-group(groupId=${groupId})}" method="post">
+
+      <div th:if="${_csrf != null}" th:replace="fragments/csrf :: csrf-token"></div>
+
+      <label>Student ID:</label>
+      <input type="number" class="studentId" name="studentId" required/><br/>
+
+      <button type="submit">Assign</button>
+  </form>
+</div>
+
+</body>
+</html>

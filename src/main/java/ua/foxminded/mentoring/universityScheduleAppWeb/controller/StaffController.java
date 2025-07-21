@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.AuditDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StaffService;
 
 import java.util.Set;
@@ -111,5 +112,40 @@ public class StaffController {
         staffService.removeStudentFromCourse(studentId, courseId);
         return "redirect:/staff/staff-home";
     }
+
+    @GetMapping("/group/create-group")
+    public String showCreateGroupForm(Model model, Pageable pageable) {
+        model.addAttribute("groupFormDto", new GroupFormDto.Builder().build());
+        model.addAttribute("departmentsPage",
+                staffService.findAllDepartments(pageable));
+        model.addAttribute("teachersPage",
+                staffService.findAllTeachers(pageable));
+        return "staff/group/create-group";
+    }
+
+    @PostMapping("/group/create-group")
+    public String createGroup(@ModelAttribute("groupFormDto") GroupFormDto dto) {
+        staffService.createNewGroup(dto);
+        return "redirect:/staff-home";
+    }
+    @GetMapping("/group/add-student-to-group")
+    public String showAddStudentToGroup(@RequestParam("groupId") Long groupId, Model model) {
+        model.addAttribute("groupId", groupId);
+        return "staff/group/add-student-to-group";
+    }
+
+    @PostMapping("/group/add-student-to-group")
+    public String addStudentToGroup(@RequestParam("groupId") Long groupId,
+                                @RequestParam("studentId") Long studentId) {
+        staffService.addStudentToGroup(studentId, groupId);
+        return "redirect:/staff/staff-home";
+    }
+
+    /*@PostMapping("/course/remove-student-from-course/{id}")
+    public String removeStudent(@PathVariable("id") Long courseId,
+                                @RequestParam("studentId") Long studentId) {
+        staffService.removeStudentFromCourse(studentId, courseId);
+        return "redirect:/staff/staff-home";
+    }*/
 
 }

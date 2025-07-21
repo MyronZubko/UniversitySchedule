@@ -16,15 +16,19 @@ public class StaffService {
 
     private final AuditLogService auditLogService;
 
-    private CourseService courseService;
+    private final CourseService courseService;
 
-    private DepartmentMapper departmentMapper;
-    private DepartmentService departmentService;
+    private final DepartmentMapper departmentMapper;
+    private final DepartmentService departmentService;
 
-    private CourseMapper courseMapper;
+    private final CourseMapper courseMapper;
 
-    private TeacherService teacherService;
-    private TeacherMapper teacherMapper;
+    private final TeacherService teacherService;
+    private final TeacherMapper teacherMapper;
+
+    private final GroupService groupService;
+
+    private final StudentService studentService;
 
 
 
@@ -34,7 +38,9 @@ public class StaffService {
                         DepartmentService departmentService,
                         CourseMapper courseMapper,
                         TeacherService teacherService,
-                        TeacherMapper teacherMapper) {
+                        TeacherMapper teacherMapper,
+                        GroupService groupService,
+                        StudentService studentService) {
         this.auditLogService = auditLogService;
         this.courseService = courseService;
         this.departmentMapper = departmentMapper;
@@ -42,6 +48,8 @@ public class StaffService {
         this.courseMapper = courseMapper;
         this.teacherService = teacherService;
         this.teacherMapper = teacherMapper;
+        this.groupService = groupService;
+        this.studentService = studentService;
     }
 
     public Page<AuditDto> getHistory(Pageable pageable) {
@@ -82,5 +90,12 @@ public class StaffService {
         courseService.updateTeachersInCourse(courseId, teachersInstructorIds);
     }
 
+    public void createNewGroup(GroupFormDto dto){
+        groupService.createGroup(dto);
+    }
+
+    public void addStudentToGroup(Long studentId, Long courseId){
+        studentService.addStudentToGroup(studentId, courseId);
+    }
 
 }
