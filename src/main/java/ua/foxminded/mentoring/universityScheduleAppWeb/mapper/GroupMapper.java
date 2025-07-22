@@ -4,6 +4,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.springframework.data.domain.Page;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
@@ -16,6 +17,8 @@ public interface GroupMapper {
     @Mapping(source = "academicAdvisor.id", target = "teacherId")
     @Mapping(source = "department.id", target = "departmentId")
     GroupViewDto toGroupViewDto(Group group);
+    @Mapping(source = "department.id", target = "departmentId")
+    GroupUpdateDto toGroupUpdateDto(Group group);
 
     List<GroupViewDto> toDtoList(List<Group> groups);
 

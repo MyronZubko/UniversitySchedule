@@ -12,6 +12,7 @@ import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
@@ -126,14 +127,17 @@ public class GroupService {
         }
     }
     @Transactional
-    @Secured("ROLE_ADMIN")
-    public Group updateGroup(Long id, Group updatedGroup) {
+    @Secured("ROLE_STAFF")
+    public void updateGroup(Long id, GroupUpdateDto dto) {
+        Department department = departmentService.getReferenceById(dto.departmentId());
         Group existing = groupRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Group with ID " + id + " not found"));
-        existing.setGroupName(updatedGroup.getGroupName());
-        existing.setAcademicAdvisor(updatedGroup.getAcademicAdvisor());
-        existing.setDepartment(updatedGroup.getDepartment());
-        return existing;
+
+        existing.setGroupName(dto.groupName());
+        existing.setDepartment(department);
+        auditLogService.log("Update group", "Group: " + id,
+                "Success" );
+
     }
 
     @Transactional
@@ -147,6 +151,10 @@ public class GroupService {
                 "Success" );
 
     }
+
+
+
+
 
 
 

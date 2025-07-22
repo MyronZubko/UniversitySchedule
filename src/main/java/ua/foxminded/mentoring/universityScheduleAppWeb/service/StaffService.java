@@ -5,8 +5,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 
 import java.util.Set;
@@ -29,7 +31,7 @@ public class StaffService {
     private final GroupService groupService;
 
     private final StudentService studentService;
-
+    private final GroupMapper groupMapper;
 
 
     public StaffService(AuditLogService auditLogService,
@@ -40,7 +42,8 @@ public class StaffService {
                         TeacherService teacherService,
                         TeacherMapper teacherMapper,
                         GroupService groupService,
-                        StudentService studentService) {
+                        StudentService studentService,
+                        GroupMapper groupMapper) {
         this.auditLogService = auditLogService;
         this.courseService = courseService;
         this.departmentMapper = departmentMapper;
@@ -50,6 +53,7 @@ public class StaffService {
         this.teacherMapper = teacherMapper;
         this.groupService = groupService;
         this.studentService = studentService;
+        this.groupMapper = groupMapper;
     }
 
     public Page<AuditDto> getHistory(Pageable pageable) {
@@ -76,10 +80,15 @@ public class StaffService {
         Course course = courseService.findByIdWithTeacher(id);
         return courseMapper.toUpdateDto(course);
     }
-
+    public GroupUpdateDto findGroupById(Long groupId){
+        return groupMapper.toGroupUpdateDto(groupService.findGroupById(groupId));
+    }
 
     public Page<TeacherViewDto> findAllTeachers(Pageable pageable) {
         return teacherMapper.toDtoPage(teacherService.findAllTeacher(pageable));
+    }
+    public void updateGroupDescription(Long groupId, GroupUpdateDto dto){
+        groupService.updateGroup(groupId, dto);
     }
 
     public void updateCourseById(Long id, CourseUpdateDto dto){
@@ -99,5 +108,14 @@ public class StaffService {
      public void removeStudentFromCourse(Long studentId){
         studentService.removeStudentFromGroup(studentId);
     }
+
+    public Page<TeacherViewDto> findAllTeacherWithout(Pageable pageable){
+        return teacherMapper.toDtoPage(teacherService.findAllTeacherWithoutGroup(pageable));
+    }
+    public void changeAcademicAdvisor(Long groupId, Long teacherId){
+        groupService.changeAcademicAdvisor(groupId, teacherId);
+    }
+
+
 
 }

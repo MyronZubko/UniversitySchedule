@@ -7,10 +7,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.AuditDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StaffService;
 
 import java.util.Set;
@@ -153,7 +150,35 @@ public class StaffController {
         return "redirect:/staff/staff-home";
     }
 
+    @GetMapping("/group/change-academic-advisor")
+    public String showChangeAcademicAdvisor(@RequestParam("groupId") Long groupId,
+                                            Model model, Pageable pageable){
+        model.addAttribute("groupId", groupId);
+        model.addAttribute("teachers", staffService.findAllTeacherWithout(pageable).getContent());
+        return "staff/group/change-academic-advisor";
+    }
 
+    @PostMapping("/group/change-academic-advisor")
+    public String changeAcademicAdvisor(@RequestParam("groupId") Long groupId,
+                                        @RequestParam("teacherId") Long teacherId){
+        staffService.changeAcademicAdvisor(groupId,teacherId);
+        return "redirect:/staff/staff-home";
+    }
 
+    @GetMapping("/group/edit-description")
+    public String showEditGroupDescription(@RequestParam("groupId") Long groupId,
+                                           Model model, Pageable pageable){
+        model.addAttribute("groupId", groupId);
+        model.addAttribute("groupUpdateDto", staffService.findGroupById(groupId));
+        model.addAttribute("departments", staffService.findAllDepartments(pageable));
+        return "staff/group/edit-description";
+    }
+
+    @PostMapping("/group/edit-description")
+    public String editGroupDescription(@RequestParam("groupId") Long groupId,
+                                       @ModelAttribute("groupUpdateDto") GroupUpdateDto dto){
+        staffService.updateGroupDescription(groupId,dto);
+        return "redirect:/staff/staff-home";
+    }
 
 }
