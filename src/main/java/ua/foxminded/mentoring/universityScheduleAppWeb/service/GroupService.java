@@ -1,6 +1,7 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 
 import jakarta.persistence.EntityNotFoundException;
+import org.aspectj.weaver.Iterators;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -134,6 +135,19 @@ public class GroupService {
         existing.setDepartment(updatedGroup.getDepartment());
         return existing;
     }
+
+    @Transactional
+    @Secured("ROLE_STAFF")
+    public void changeAcademicAdvisor(Long groupId, Long teacherId){
+        Teacher teacher = teacherService.getReferenceById(teacherId);
+        Group group = findGroupById(groupId);
+        group.setAcademicAdvisor(teacher);
+        logger.error("Changed academic advisor in group with ID {} ", groupId);
+        auditLogService.log("Change Academic Advisor", "Group: " + groupId,
+                "Success" );
+
+    }
+
 
 
 }

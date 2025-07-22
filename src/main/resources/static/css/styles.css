@@ -177,7 +177,8 @@ position: fixed;
     font: inherit;
 }
 
-.btn-update-teachers
+.btn-update-teachers,
+.btn-change-advisor
 {
     position: fixed;
     top: 500px;
@@ -197,7 +198,8 @@ position: fixed;
 .remove-student-from-course-btn:hover,
 .btn-update-teachers:hover,
 .btn-add-student-to-group:hover,
-.btn-remove-student-from-group:hover
+.btn-remove-student-from-group:hover,
+.btn-change-advisor:hover
 {
  background: rgba(100,100,100,0.9);
         color: #fff;

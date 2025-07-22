@@ -75,6 +75,9 @@ public class TeacherService {
         return teacherRepository.findAll();
     }
 
+    public Page<Teacher> findAllTeacherWithoutGroup(Pageable pageable){
+        return teacherRepository.findByIdsWithoutGroup(pageable);
+    }
     public List<Teacher> findByCoursesId(Long courseId) {
         return teacherRepository.findByCoursesId(courseId);
     }
