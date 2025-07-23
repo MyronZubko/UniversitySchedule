@@ -62,7 +62,9 @@ public class StudentService {
     public Page<Student> findAllStudent(Pageable pageable) {
         return studentRepository.findAll(pageable);
     }
-
+    public Page<Student> findAllStudentBuGroup(Long groupId, Pageable pageable){
+        return studentRepository.findAllByGroup(groupId, pageable);
+    }
     public List<Student> findByCoursesId(Long courseId) {
         return studentRepository.findByCoursesId(courseId);
     }

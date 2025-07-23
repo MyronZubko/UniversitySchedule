@@ -8,6 +8,7 @@
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
+
 <div class="container-group">
     <h2 th:text="${group.groupName}">Group Name</h2>
     <p><strong>ID:</strong><span th:text="${group.id}"></span></p>
@@ -33,4 +34,6 @@
     <a th:href="@{/staff/group/change-academic-advisor(groupId=${group.id})}" class="btn-change-advisor">Change Academic Advisor</a>
 
     <a th:href="@{/staff/group/edit-description(groupId=${group.id})}" class="btn-edit-description">Edit description</a>
+
+    <a th:href="@{/group/students(groupId=${group.id})}" class="btn-list-students">List of Students</a>
 </sec:authorize>

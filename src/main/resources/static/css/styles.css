@@ -125,6 +125,21 @@ position: fixed;
     color: #fff;
 }
 
+.btn-list-students{
+    position: fixed;
+    top: 250px;
+    right: 150px;
+    width: 100px;
+    background: rgba(128,128,128,0.8);
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    font: inherit;
+}
+
 .edit-btn{
     position: fixed;
     top: 500px;
@@ -140,7 +155,7 @@ position: fixed;
     font: inherit;
 }
 .btn-edit-description{
-position: fixed;
+    position: fixed;
     top: 550px;
     right: 30px;
     width: 100px;
@@ -154,7 +169,9 @@ position: fixed;
     font: inherit;
 }
 
-.edit-btn:hover{
+.edit-btn:hover,
+.btn-list-students:hover
+{
      background: rgba(100,100,100,0.9);
         color: #fff;
 }

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<div th:replace="fragments/head :: head('List of Students')"></div>
+<body class="students-page">
+<div th:replace="~{fragments/header :: siteHeader('Students')}"></div>
+<div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<a th:href="@{/groups}" class="btn-secondary">Back to groups</a>
+
+<div class="container">
+    <h2>All Students</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="student : ${students.content}">
+            <td th:text="${student.id}">1</td>
+            <td th:text="${student.firstName}">FirstName</td>
+            <td th:text="${student.lastName}">LastName</td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<div th:replace="fragments/pagination :: pagination(
+                   page=${page},
+                   baseUrl='/group/students?groupId' + ${groupId})">
+</div>
+
+</body>
+</html>

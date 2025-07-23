@@ -5,6 +5,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
@@ -114,6 +115,10 @@ public class StaffService {
     }
     public void changeAcademicAdvisor(Long groupId, Long teacherId){
         groupService.changeAcademicAdvisor(groupId, teacherId);
+    }
+
+    public Page<Student> findAllStudentByGroup(Long groupId, Pageable pageable){
+        return studentService.findAllStudentBuGroup(groupId, pageable);
     }
 
 
