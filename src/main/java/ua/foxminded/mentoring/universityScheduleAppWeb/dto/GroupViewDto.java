@@ -5,4 +5,43 @@ public record GroupViewDto(
         String groupName,
         Long teacherId,
         Long departmentId
-) {}
+) {
+    public static Builder builder(){
+        return new Builder(); }
+    public static class Builder{
+        private Long id;
+        private String groupName;
+        private Long teacherId;
+        private Long departmentId;
+
+
+        public Builder id(Long id){
+            this.id = id;
+            return this;
+        }
+
+        public Builder groupName(String groupName){
+            this.groupName = groupName;
+            return this;
+        }
+
+        public Builder teacherId(Long teacherId){
+            this.teacherId = teacherId;
+            return this;
+        }
+
+        public Builder departmentId(Long departmentId){
+            this.departmentId = departmentId;
+            return this;
+        }
+
+        public GroupViewDto build(){
+            return new GroupViewDto(
+              id,
+              groupName,
+              teacherId,
+              departmentId
+            );
+        }
+    }
+}
