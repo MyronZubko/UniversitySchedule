@@ -28,14 +28,13 @@
 
 <div th:replace="admin/course/delete-course :: delete-course(${course.id})"></div>
 
-<div th:replace="fragments/edit-btn :: edit-btn('course')">btn edit description</div>
+<div sec:authorize="hasRole('STAFF')" th:replace="fragments/edit-btn :: edit-btn('course')">btn edit description</div>
 
-<div th:replace="fragments/btn-update-teachers :: btn-update-teachers(${course})">btn update teacher</div>
+<div sec:authorize="hasRole('STAFF')" th:replace="fragments/btn-update-teachers :: btn-update-teachers(${course})">btn update teacher</div>
 
-<sec:authorize access="hasRole('ROLE_STAFF')">
-    <div th:replace="fragments/assign-student-to-course-btn :: assign-student-to-course-btn(course=${course})"></div>
-    <div th:replace="fragments/remove-student-from-course-btn :: remove-student-from-course-btn(course=${course})"></div>
+<div sec:authorize="hasRole('STAFF')" th:replace="fragments/assign-student-to-course-btn :: assign-student-to-course-btn(course=${course})"></div>
 
-</sec:authorize>
+<div sec:authorize="hasRole('STAFF')" th:replace="fragments/remove-student-from-course-btn :: remove-student-from-course-btn(course=${course})"></div>
+
 </body>
 </html>

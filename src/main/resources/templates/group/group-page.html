@@ -24,16 +24,19 @@
 
 <div th:replace="admin/group/delete-group :: delete-group-btn(${group.id})"></div>
 
+<a sec:authorize="hasRole('STAFF')" th:href="@{/staff/group/add-student-to-group(groupId=${group.id})}"
+   class="btn-add-student-to-group">
+    Add Student to Group
+</a>
 
-<sec:authorize access="hasRole('ROLE_STAFF')">
-    <a th:href="@{/staff/group/add-student-to-group(groupId=${group.id})}" class="btn-add-student-to-group">
-        Add Student to Group
-    </a>
-    <a th:href="@{/staff/group/remove-student-from-group(groupId=${group.id})}" class="btn-remove-student-from-group">
-        Remove Student from Group</a>
-    <a th:href="@{/staff/group/change-academic-advisor(groupId=${group.id})}" class="btn-change-advisor">Change Academic Advisor</a>
+<a sec:authorize="hasRole('STAFF')" th:href="@{/staff/group/remove-student-from-group(groupId=${group.id})}" class="btn-remove-student-from-group">
+    Remove Student from Group</a>
+<a sec:authorize="hasRole('STAFF')" th:href="@{/staff/group/change-academic-advisor(groupId=${group.id})}" class="btn-change-advisor">Change Academic
+    Advisor</a>
 
-    <a th:href="@{/staff/group/edit-description(groupId=${group.id})}" class="btn-edit-description">Edit description</a>
+<a sec:authorize="hasRole('STAFF')" th:href="@{/staff/group/edit-description(groupId=${group.id})}" class="btn-edit-description">Edit description</a>
 
-    <a th:href="@{/group/students(groupId=${group.id})}" class="btn-list-students">List of Students</a>
-</sec:authorize>
+<a th:href="@{/group/students(groupId=${group.id})}" class="btn-list-students">List of Students</a>
+
+</body>
+</html>
