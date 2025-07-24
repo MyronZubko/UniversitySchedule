@@ -1,6 +1,7 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.utils;
 
 import com.github.javafaker.Faker;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
 
 import java.util.Set;
@@ -53,6 +54,18 @@ public class TeacherTestDataFactory {
                 .build();
     }
 
+    public static Teacher createRandomTeacher(){
+
+        return Teacher.builder()
+                .id(faker.number().numberBetween(1L, 40L))
+                .userName(faker.letterify("?????###"))
+                .firstName(faker.name().firstName())
+                .lastName(faker.name().lastName())
+                .department(DepartmentTestDataFactory.createFullDepartment())
+                .roles(Set.of(RoleTestDataFactory.createTeacherRole()))
+                .build();
+    }
+
     public static Teacher createRandomTeacherSetId(Long teacherId){
 
         return Teacher.builder()
@@ -69,6 +82,17 @@ public class TeacherTestDataFactory {
         return teacherInstructorId.stream()
                 .map(id -> (createRandomTeacherSetId(id)))
                 .collect(Collectors.toSet());
+
+    }
+
+    public static TeacherFormDto createRandomTeacherFormDto() {
+        return TeacherFormDto.builder()
+                .firstName(faker.name().firstName())
+                .lastName(faker.name().lastName())
+                .departmentId(faker.number().numberBetween(1L,20L))
+                .userName(faker.letterify("?????###"))
+                .password(faker.internet().password())
+                .build();
 
     }
 

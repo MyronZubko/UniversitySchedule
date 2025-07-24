@@ -18,6 +18,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.TeacherRepository;
+import ua.foxminded.mentoring.universityScheduleAppWeb.utils.DepartmentTestDataFactory;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.TeacherTestDataFactory;
 
 import java.util.Optional;
@@ -59,59 +60,75 @@ class TeacherServiceTest {
         inputTeacher.setId(null);
     }
 
-   /* @Test
-    void createTeacher_ShouldReturnsSavedTeacher() {
-        when(roleService.getByName("TEACHER")).thenReturn(teacherRole);
-
-        Teacher savedInstance = Teacher.builder()
-                .id(100L)
-                .userName(inputTeacher.getUserName())
-                .roles(Set.of(teacherRole))
-                .password("encodedPwd")
-                .firstName(inputTeacher.getFirstName())
-                .lastName(inputTeacher.getLastName())
-                .department(inputTeacher.getDepartment())
-                .courses(inputTeacher.getCourses())
+    @Test
+    void createTeacher_ShouldSaveTeacherSuccessfully() {
+        TeacherFormDto dto = TeacherTestDataFactory.createRandomTeacherFormDto();
+        Department department = DepartmentTestDataFactory.createFullDepartment();
+        Teacher teacher = Teacher.builder()
+                .firstName(dto.firstName())
+                .lastName(dto.lastName())
+                .department(department)
+                .userName(dto.userName())
+                .password(dto.password())
                 .build();
 
-        when(teacherRepository.save(any(Teacher.class))).thenReturn(savedInstance);
-        when(passwordEncoder.encode("password")).thenReturn("encodedPwd");
-        Teacher result = teacherService.createTeacher(inputTeacher);
+        Role teacherRole = Role.builder()
+                .id(2L)
+                .name("TEACHER")
+                .build();
 
-        assertNotNull(result);
-        assertEquals(100L, result.getId().longValue());
-        assertTrue(result.getRoles().contains(teacherRole));
-        assertEquals("encodedPwd", result.getPassword());
-        assertEquals(inputTeacher.getUserName(), result.getUserName());
-
-        verify(roleService, times(1)).getByName("TEACHER");
-
-        ArgumentCaptor<Teacher> captor = ArgumentCaptor.forClass(Teacher.class);
-        verify(teacherRepository, times(1)).save(captor.capture());
-
-    }
-
-    @Test
-    void createTeacher_WhenServiceReturnNull_ShouldThrowAppropriateException() {
-        when(roleService.getByName("TEACHER")).thenReturn(null);
-        assertThrows(NullPointerException.class, () -> teacherService.createTeacher(inputTeacher));
-    }
-
-    @Test
-    void createTeacher_WhenRepositoryThrowsDataException_ShouldPropagateException() {
+        when(departmentService.getReferenceById(dto.departmentId())).thenReturn(department);
+        when(teacherMapper.toEntity(dto, department)).thenReturn(teacher);
         when(roleService.getByName("TEACHER")).thenReturn(teacherRole);
-        when(teacherRepository.save(any(Teacher.class)))
-                .thenThrow(new DataIntegrityViolationException("Duplicate key"));
+        when(passwordEncoder.encode(anyString())).thenReturn("encodedPassword");
+        when(teacherRepository.save(teacher)).thenReturn(teacher);
 
-        DataIntegrityViolationException ex = assertThrows(DataIntegrityViolationException.class,
-                () -> teacherService.createTeacher(inputTeacher));
-        assertTrue(ex.getMessage().contains("Duplicate key"));
+        teacherService.createTeacher(dto);
 
-        verify(teacherRepository, times(1)).save(any(Teacher.class));
-        verifyNoMoreInteractions(teacherRepository);
+        assertEquals(Set.of(teacherRole), teacher.getRoles());
+        assertEquals("encodedPassword", teacher.getPassword());
 
+        verify(teacherRepository).save(teacher);
+        verify(auditLogService).log(eq("Create Teacher"), eq("Teacher: " + teacher.getUserName()), eq("Successfully create"));
     }
-*/
+
+    @Test
+    void createTeacher_ShouldThrowException() {
+        TeacherFormDto dto = TeacherTestDataFactory.createRandomTeacherFormDto();
+        Department department = DepartmentTestDataFactory.createFullDepartment();
+        Teacher teacher = Teacher.builder()
+                .firstName(dto.firstName())
+                .lastName(dto.lastName())
+                .department(department)
+                .userName(dto.userName())
+                .password(dto.password())
+                .build();
+
+        Role teacherRole = Role.builder()
+                .id(2L)
+                .name("TEACHER")
+                .build();
+
+        when(departmentService.getReferenceById(dto.departmentId())).thenReturn(department);
+        when(teacherMapper.toEntity(dto, department)).thenReturn(teacher);
+        when(roleService.getByName("TEACHER")).thenReturn(teacherRole);
+        when(passwordEncoder.encode(anyString())).thenReturn("encodedPassword");
+
+        when(teacherRepository.save(teacher)).thenThrow(new DataIntegrityViolationException("Duplicate"));
+
+        DataIntegrityViolationException exception = assertThrows(
+                DataIntegrityViolationException.class,
+                () -> teacherService.createTeacher(dto)
+        );
+
+        assertEquals("Duplicate", exception.getMessage());
+
+        verify(teacherRepository).save(teacher);
+        verify(auditLogService, never()).log(any(), any(), any());
+    }
+
+
+
     @Test
     void deleteById_ShouldDeleteTeacher() {
         teacherService.deleteById(12L);
