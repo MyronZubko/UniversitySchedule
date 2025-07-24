@@ -11,14 +11,18 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.CourseRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.CourseTestDataFactory;
+import ua.foxminded.mentoring.universityScheduleAppWeb.utils.DepartmentTestDataFactory;
+import ua.foxminded.mentoring.universityScheduleAppWeb.utils.TeacherTestDataFactory;
 
 import java.util.HashSet;
 import java.util.Optional;
@@ -153,94 +157,55 @@ class CourseServiceTest {
         verifyNoMoreInteractions(courseRepository);
     }
 
-  /*  @Test
-    void updateCourse_WhenFound_ShouldReturnUpdatedCourse() {
+    @Test
+    void updateCourseDescription_ShouldUpdateCourseDescription() {
+        CourseUpdateDto dto = CourseTestDataFactory.createRandomCourseUpdateDto();
+        Long courseId = dto.id();
+        Department department = DepartmentTestDataFactory.createDefaultDepartment();
+        department.setId(dto.departmentId());
 
-        Long id = 11L;
-        Set<Long> teacherIds = Set.of(2L);
+        Course course = CourseTestDataFactory.createDefaultCourse();
+        course.setId(dto.id());
 
-        Department oldDepartment = Department.builder()
-                .id(1L)
-                .departmentName("Old Department")
-                .build();
+        when(departmentService.getReferenceById(dto.departmentId())).thenReturn(department);
+        when(courseRepository.findById(courseId)).thenReturn(Optional.of(course));
 
-        Teacher oldTeacher = Teacher.builder()
-                .id(1L)
-                .firstName("Old Name")
-                .lastName("Old Last Name")
-                .build();
+        courseService.updateCourseDescription(courseId, dto);
 
-        Course existing = Course.builder()
-                .id(id)
-                .courseName("OldName")
-                .courseDescription("OldDesc")
-                .department(oldDepartment)
-                .teacherInstructor(new HashSet<>(Set.of(oldTeacher)))
-                .build();
+        assertEquals(course.getCourseName(), dto.courseName());
+        assertEquals(course.getCourseDescription(), dto.courseDescription());
+        assertEquals(course.getDepartment(), department);
 
-        oldTeacher.setCourses(Set.of(existing));
+        verify(departmentService).getReferenceById(dto.departmentId());
+        verify(courseRepository).findById(courseId);
+        verify(auditLogService).log(eq("Update course description"),
+                eq("ID " + courseId + ", Name: " + dto.courseName()),
+                eq("Success"));
 
-        Department newDepartment = Department.builder()
-                .id(2L)
-                .departmentName("New Department")
-                .build();
 
-        Teacher newTeacher = Teacher.builder()
-                .id(2L)
-                .firstName("New Name")
-                .lastName("New Last Name")
-                .build();
-
-        Course updatedCourse = Course.builder()
-                .courseName("New Name")
-                .courseDescription("New Description")
-                .department(newDepartment)
-                .build();
-
-        newTeacher.setCourses(new HashSet<>());
-
-        when(courseRepository.findById(id)).thenReturn(Optional.of(existing));
-
-        for (Long teacherId : teacherIds) {
-            when(teacherService.getReferenceById(teacherId)).thenReturn(newTeacher);
-        }
-
-        Course result = courseService.updateCourse(id, updatedCourse, teacherIds);
-
-        assertNotNull(result);
-        assertEquals(id, result.getId());
-        assertEquals("New Name", result.getCourseName());
-        assertEquals("New Description", result.getCourseDescription());
-        assertEquals(newDepartment, result.getDepartment());
-        assertTrue(result.getTeacherInstructor().contains(newTeacher));
-        assertFalse(result.getTeacherInstructor().contains(oldTeacher));
-
-        verify(courseRepository).findById(id);
-        for (Long teacherId : teacherIds) {
-            verify(teacherService).getReferenceById(teacherId);
-        }
-        verify(auditLogService).log(eq("Update course"), contains("ID " + id), eq("Success"));
-        verify(courseRepository).save(existing);
-        verifyNoMoreInteractions(courseRepository, teacherService, auditLogService);
     }
+
     @Test
     void updateCourse_WhenNotFound_ShouldThrowEntityNotFoundException() {
-        Long id = 13L;
-        Set<Long> teacherIds = new HashSet<>();
+        CourseUpdateDto dto = CourseTestDataFactory.createRandomCourseUpdateDto();
+        Long courseId = dto.id();
 
-        when(courseRepository.findById(id)).thenReturn(Optional.empty());
+        when(courseRepository.findById(courseId)).thenReturn(Optional.empty());
 
         EntityNotFoundException ex = assertThrows(
                 EntityNotFoundException.class,
-                () -> courseService.updateCourse(id, inputCourse, teacherIds)
+                () -> courseService.updateCourseDescription(courseId, dto)
         );
 
-        assertTrue(ex.getMessage().contains("Course with ID " + id + " not found"));
+        assertTrue(ex.getMessage().contains("Course with ID " + courseId + " not found"));
 
-        verify(courseRepository).findById(id);
+        verify(courseRepository).findById(courseId);
         verifyNoMoreInteractions(courseRepository);
+        verifyNoInteractions(departmentService);
+        verifyNoInteractions(auditLogService);
     }
-*/
+
+
 
     @Test
     void addStudentToCourse_WhenAlreadyEnrolled_ShouldDoNothing() {
@@ -361,6 +326,49 @@ class CourseServiceTest {
         verify(courseRepository).existsByIdAndStudentsId(courseId, studentId);
     }
 
+    @Test
+    void updateTeacherInCourse_ShouldUpdate() {
 
+        Course course = CourseTestDataFactory.createRandomCourse();
 
+        Set<Long> teachersInstructorsId = CourseTestDataFactory.createRandomSetLong(3);
+        Set<Teacher> teachers = new HashSet<>();
+
+        for (Long id : teachersInstructorsId){
+            Teacher teacher = TeacherTestDataFactory.createRandomTeacherSetId(id);
+            when(teacherService.getReferenceById(id)).thenReturn(teacher);
+            teachers.add(teacher);
+        }
+
+        when(courseRepository.findById(course.getId())).thenReturn(Optional.of(course));
+
+        courseService.updateTeachersInCourse(course.getId(), teachersInstructorsId);
+
+        assertEquals(teachers, course.getTeacherInstructor());
+        verify(courseRepository).findById(course.getId());
+        for (Long id : teachersInstructorsId) {
+            verify(teacherService).getReferenceById(id);
+        }
+        verify(auditLogService).log(eq("Update teachers in Course"),
+                eq("Course ID: " + course.getId()),
+                eq("Success"));
+
+    }
+
+    @Test
+    void updateTeacherInCourse_ShouldThrowEntityNotFoundException() {
+        Long courseId = 25L;
+        Set<Long> teacherIds = CourseTestDataFactory.createRandomSetLong(3);
+        when(courseRepository.findById(courseId)).thenReturn(Optional.empty());
+
+        EntityNotFoundException ex = assertThrows(
+                EntityNotFoundException.class,
+                () -> courseService.updateTeachersInCourse(courseId, teacherIds)
+        );
+
+        assertEquals(ex.getMessage(), "Course with ID " + courseId + " not found");
+        verify(courseRepository).findById(courseId);
+        verifyNoMoreInteractions(auditLogService);
+
+    }
 }

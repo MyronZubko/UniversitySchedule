@@ -151,15 +151,16 @@ public class CourseService {
     @Secured({"ROLE_STAFF", "ROLE_ADMIN"})
     public void updateTeachersInCourse(Long courseId, Set<Long> teachersInstructorIds) {
 
+        Course updateCourse = findById(courseId);
+
         Set<Teacher> teacherInstructor = teachersInstructorIds.stream()
                 .map(teacherService::getReferenceById)
                 .collect(Collectors.toSet());
 
-        Course updateCourse = findById(courseId);
         updateCourse.setTeacherInstructor(teacherInstructor);
 
         auditLogService.log("Update teachers in Course",
-                "Course ID: " + updateCourse.getCourseName(),
+                "Course ID: " + updateCourse.getId(),
                 "Success");
     }
 

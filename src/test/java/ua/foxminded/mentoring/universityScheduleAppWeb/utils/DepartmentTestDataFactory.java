@@ -9,4 +9,14 @@ public class DepartmentTestDataFactory {
                 .departmentDescription("Computer Science department description")
                 .build();
     }
+
+    public static Department createFullDepartment() {
+        return Department.builder()
+                .id(1L)
+                .departmentName("Computer Science")
+                .departmentDescription("Computer Science department description")
+                .build();
+    }
+
+
 }

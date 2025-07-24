@@ -39,4 +39,6 @@ public class AuditLogService {
         Page<AuditLog> page = auditLogRepository.findAllByOrderByTimestampDesc(pageable);
         return auditMapper.toDtoPage(page);
     }
+
+
 }
