@@ -6,19 +6,27 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.AuditDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StaffService;
+import ua.foxminded.mentoring.universityScheduleAppWeb.utils.DepartmentTestDataFactory;
+import ua.foxminded.mentoring.universityScheduleAppWeb.utils.TeacherTestDataFactory;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -94,5 +102,32 @@ class StaffControllerTest {
                 .andExpect(redirectedUrl("/staff/staff-home"));
 
         verify(staffService).removeStudentFromCourse(studentId, courseId);
+    }
+
+    @Test
+    void createGroup_ShouldReturnViewModelAttributes() throws Exception {
+        Page<DepartmentViewDto> departmentsPage = new PageImpl<>(List.of(
+                DepartmentTestDataFactory.createRandomDepartmentViewDto()
+        ));
+        Page<TeacherViewDto> teachersPage = new PageImpl<>(List.of(
+                TeacherTestDataFactory.createRandomTeacherViewDto()
+        ));
+
+        when(staffService.findAllDepartments(any(Pageable.class))).thenReturn(departmentsPage);
+        when(staffService.findAllTeachers(any(Pageable.class))).thenReturn(teachersPage);
+
+        mockMvc.perform(get("/staff/group/create-group"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("staff/group/create-group"))
+                .andExpect(model().attributeExists("groupFormDto"))
+                .andExpect(model().attributeExists("departmentsPage"))
+                .andExpect(model().attributeExists("teachersPage"))
+                .andExpect(model().attribute("departmentsPage", departmentsPage))
+                .andExpect(model().attribute("teachersPage", teachersPage));
+
+        verify(staffService).findAllDepartments(any(Pageable.class));
+        verify(staffService).findAllTeachers(any(Pageable.class));
+
+
     }
 }

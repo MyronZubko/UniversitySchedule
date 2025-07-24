@@ -2,6 +2,7 @@ package ua.foxminded.mentoring.universityScheduleAppWeb.utils;
 
 import com.github.javafaker.Faker;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
 
 import java.util.Set;
@@ -92,6 +93,16 @@ public class TeacherTestDataFactory {
                 .departmentId(faker.number().numberBetween(1L,20L))
                 .userName(faker.letterify("?????###"))
                 .password(faker.internet().password())
+                .build();
+
+    }
+
+    public static TeacherViewDto createRandomTeacherViewDto() {
+        return TeacherViewDto.builder()
+                .id(faker.number().numberBetween(1L,10L))
+                .firstName(faker.name().firstName())
+                .lastName(faker.name().lastName())
+                .departmentName(faker.educator().course() + "Department")
                 .build();
 
     }
