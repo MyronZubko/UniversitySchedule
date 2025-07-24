@@ -11,7 +11,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 
 public class GroupTestDataFactory {
 
-    private final Faker faker = new Faker();
+    private static final Faker faker = new Faker();
     public static Group createDefaultGroup() {
         return Group.builder()
                 .groupName("ZZ-11")
@@ -20,7 +20,7 @@ public class GroupTestDataFactory {
                 .build();
     }
 
-    public  GroupUpdateDto randomGroupUpdateDto(){
+    public static GroupUpdateDto randomGroupUpdateDto(){
         return GroupUpdateDto.builder()
                 .id(faker.number().numberBetween(1L,100L))
                 .groupName(faker.letterify("??-##"))
@@ -28,7 +28,7 @@ public class GroupTestDataFactory {
                 .build();
     }
 
-    public GroupFormDto randomGroupFormDto(){
+    public static GroupFormDto randomGroupFormDto(){
         return GroupFormDto.builder()
                 .groupName(faker.letterify("??-##"))
                 .departmentId(faker.number().numberBetween(1L,20L))
@@ -36,7 +36,7 @@ public class GroupTestDataFactory {
                 .build();
     }
 
-    public GroupViewDto randomGroupViewDto(){
+    public static GroupViewDto randomGroupViewDto(){
         return GroupViewDto.builder()
                 .id(faker.number().numberBetween(1L,10L))
                 .groupName(faker.letterify("??-##"))

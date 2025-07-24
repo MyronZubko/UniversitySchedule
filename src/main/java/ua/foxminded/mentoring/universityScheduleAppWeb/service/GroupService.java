@@ -146,7 +146,7 @@ public class GroupService {
         Teacher teacher = teacherService.getReferenceById(teacherId);
         Group group = findGroupById(groupId);
         group.setAcademicAdvisor(teacher);
-        logger.error("Changed academic advisor in group with ID {} ", groupId);
+        logger.info("Changed academic advisor in group with ID {} ", groupId);
         auditLogService.log("Change Academic Advisor", "Group: " + groupId,
                 "Success" );
 

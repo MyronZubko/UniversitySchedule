@@ -9,12 +9,15 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.GroupRepository;
+import ua.foxminded.mentoring.universityScheduleAppWeb.utils.DepartmentTestDataFactory;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.GroupTestDataFactory;
+import ua.foxminded.mentoring.universityScheduleAppWeb.utils.TeacherTestDataFactory;
 
 import java.util.Optional;
 
@@ -94,35 +97,59 @@ class GroupServiceTest {
         verifyNoMoreInteractions(groupRepository);
     }
 
-/*    @Test
+   @Test
     void createGroup_ShouldReturnSavedGroup() {
-        Group saved = Group.builder()
-                .id(20L)
-                .groupName(inputGroup.getGroupName())
-                .academicAdvisor(inputGroup.getAcademicAdvisor())
-                .department(inputGroup.getDepartment())
-                .build();
-        when(groupRepository.save(any(Group.class))).thenReturn(saved);
-        Group result = groupService.createGroup(inputGroup);
-        assertNotNull(result);
-        assertEquals(20L, result.getId());
-        assertEquals("ZZ-11", result.getGroupName());
-        verify(groupRepository).save(any(Group.class));
-        verifyNoMoreInteractions(groupRepository);
+       GroupFormDto dto = GroupTestDataFactory.randomGroupFormDto();
+       Department department = DepartmentTestDataFactory.createDefaultDepartment();
+       department.setId(dto.departmentId());
+       Teacher teacher = TeacherTestDataFactory.createDefaultTeacher();
+       teacher.setId(dto.teacherId());
+
+       Group group = Group.builder()
+               .groupName(dto.groupName())
+               .department(department)
+               .academicAdvisor(teacher)
+               .build();
+
+       when(departmentService.getReferenceById(department.getId())).thenReturn(department);
+       when(teacherService.getReferenceById(teacher.getId())).thenReturn(teacher);
+       when(groupMapper.toEntity(dto, teacher, department)).thenReturn(group);
+       when(groupRepository.save(group)).thenReturn(group);
+
+        groupService.createGroup(dto);
+
+        verify(groupRepository).save(group);
+        verify(auditLogService).log(eq("Create group"), eq("Group: " + dto.groupName()), eq("Successfully create"));
     }
 
     @Test
     void createGroup_WhenRepositoryThrowsDataException_ShouldPropagateException() {
-        when(groupRepository.save(any(Group.class)))
+        GroupFormDto dto = GroupTestDataFactory.randomGroupFormDto();
+        Department department = DepartmentTestDataFactory.createDefaultDepartment();
+        Teacher teacher = TeacherTestDataFactory.createDefaultTeacher();
+
+        Group group = Group.builder()
+                .groupName(dto.groupName())
+                .department(department)
+                .academicAdvisor(teacher)
+                .build();
+
+        when(departmentService.getReferenceById(dto.departmentId())).thenReturn(department);
+        when(teacherService.getReferenceById(dto.teacherId())).thenReturn(teacher);
+        when(groupMapper.toEntity(dto, teacher, department)).thenReturn(group);
+
+        when(groupRepository.save(group))
                 .thenThrow(new DataIntegrityViolationException("Constraint violation"));
+
         DataIntegrityViolationException ex = assertThrows(
                 DataIntegrityViolationException.class,
-                () -> groupService.createGroup(inputGroup)
+                () -> groupService.createGroup(dto)
         );
+
         assertTrue(ex.getMessage().contains("Constraint violation"));
-        verify(groupRepository).save(any(Group.class));
+        verify(groupRepository).save(group);
         verifyNoMoreInteractions(groupRepository);
-    }*/
+    }
 
     @Test
     void deleteGroup_ShouldDeleteGroup() {
@@ -158,43 +185,95 @@ class GroupServiceTest {
         verifyNoMoreInteractions(groupRepository);
     }
 
-/*    @Test
-    void updateGroup_WhenFound_ShouldReturnUpdatedGroup() {
-        Long id = 25L;
-        Group existing = Group.builder()
-                .id(id)
-                .groupName("OldGroup")
-                .academicAdvisor(Teacher.builder().id(5L).build())
-                .department(Department.builder().id(6L).build())
-                .build();
-        Group updatedData = Group.builder()
-                .groupName("NewGroup")
-                .academicAdvisor(Teacher.builder().id(7L).build())
-                .department(Department.builder().id(8L).build())
-                .build();
-        when(groupRepository.findById(id)).thenReturn(Optional.of(existing));
-        Group result = groupService.updateGroup(id, updatedData);
-        assertNotNull(result);
-        assertEquals(id, result.getId());
-        assertEquals("NewGroup", result.getGroupName());
-        assertEquals(7L, result.getAcademicAdvisor().getId());
-        assertEquals(8L, result.getDepartment().getId());
-        verify(groupRepository).findById(id);
-        verifyNoMoreInteractions(groupRepository);
+    @Test
+    void updateGroup_WhenFound_ShouldUpdatedGroup() {
+        GroupUpdateDto dto = GroupTestDataFactory.randomGroupUpdateDto();
+        Long groupId = dto.id();
+        Department department = DepartmentTestDataFactory.createDefaultDepartment();
+        department.setId(dto.departmentId());
+        Group existing = GroupTestDataFactory.createDefaultGroup();
+
+        when(departmentService.getReferenceById(dto.departmentId())).thenReturn(department);
+        when(groupRepository.findById(groupId)).thenReturn(Optional.ofNullable(existing));
+
+        groupService.updateGroup(groupId, dto);
+
+        assertEquals(dto.groupName(), existing.getGroupName());
+        assertEquals(department, existing.getDepartment());
+
+        verify(departmentService).getReferenceById(eq(dto.departmentId()));
+        verify(groupRepository).findById(eq(groupId));
+        verify(auditLogService).log(eq("Update group"), eq("Group: " + groupId), eq("Success"));
+
+        verifyNoMoreInteractions(groupRepository, departmentService, auditLogService);
+
     }
 
     @Test
     void updateGroup_WhenNotFound_ShouldThrowEntityNotFoundException() {
-        Long id = 30L;
-        when(groupRepository.findById(id)).thenReturn(Optional.empty());
+        GroupUpdateDto dto = GroupTestDataFactory.randomGroupUpdateDto();
+        Long groupId = dto.id();
+        Department department = DepartmentTestDataFactory.createDefaultDepartment();
+        department.setId(dto.departmentId());
+        Group existing = GroupTestDataFactory.createDefaultGroup();
+
+        when(departmentService.getReferenceById(dto.departmentId())).thenReturn(department);
+
+        when(groupRepository.findById(groupId)).thenReturn(Optional.empty());
         EntityNotFoundException ex = assertThrows(
                 EntityNotFoundException.class,
-                () -> groupService.updateGroup(id, inputGroup)
+                () -> groupService.updateGroup(groupId, dto)
         );
-        assertTrue(ex.getMessage().contains("Group with ID " + id + " not found"));
-        verify(groupRepository).findById(id);
+        assertTrue(ex.getMessage().contains("Group with ID " + groupId + " not found"));
+        verify(groupRepository).findById(groupId);
         verifyNoMoreInteractions(groupRepository);
-    }*/
 
+    }
 
+    @Test
+    void changeAcademicAdvisor_ShouldUpdateAcademicAdvisor(){
+        Long groupId = 1L;
+        Long teacherId = 1L;
+        Group group = GroupTestDataFactory.createDefaultGroup();
+        group.setId(groupId);
+
+        Teacher teacher = TeacherTestDataFactory.createDefaultTeacher();
+        teacher.setId(teacherId);
+
+        when(teacherService.getReferenceById(teacherId)).thenReturn(teacher);
+        when(groupRepository.findById(groupId)).thenReturn(Optional.of(group));
+
+        groupService.changeAcademicAdvisor(groupId, teacherId);
+
+        assertEquals(teacher, group.getAcademicAdvisor());
+        verify(teacherService).getReferenceById(eq(teacherId));
+        verify(groupRepository).findById(eq(groupId));
+        verify(auditLogService).log("Change Academic Advisor", "Group: " + groupId,
+                "Success" );
+    }
+
+    @Test
+    void changeAcademicAdvisor_ShouldThrowEntityNotFoundException() {
+        Long groupId = 1L;
+        Long teacherId = 1L;
+        Group group = GroupTestDataFactory.createDefaultGroup();
+        group.setId(groupId);
+
+        Teacher teacher = TeacherTestDataFactory.createDefaultTeacher();
+        teacher.setId(teacherId);
+
+        when(teacherService.getReferenceById(teacherId)).thenReturn(teacher);
+        when(groupRepository.findById(groupId)).thenReturn(Optional.empty());
+
+        EntityNotFoundException ex = assertThrows(
+                EntityNotFoundException.class,
+                ()-> groupService.changeAcademicAdvisor(groupId,teacherId)
+        );
+
+        verify(teacherService).getReferenceById(teacherId);
+        verify(groupRepository).findById(groupId);
+        assertEquals("Failed to find group with ID: " + groupId, ex.getMessage());
+        verifyNoMoreInteractions(groupRepository);
+        verifyNoMoreInteractions(auditLogService);
+    }
 }
