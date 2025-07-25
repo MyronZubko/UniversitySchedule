@@ -49,6 +49,7 @@ spring:
 
 logging:
    level:
+     net.ttddyy.dsproxy.listener: debug
      org.springframework.web: DEBUG
      org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping: DEBUG
      org.hibernate.SQL: DEBUG
