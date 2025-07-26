@@ -72,7 +72,7 @@ public class SecurityConfig {
             if (isAdmin) {
                 redirectURL += "/admin/dashboard";
             } else if (isStudent) {
-                redirectURL += "/student/student-home";
+                redirectURL += "/student/student-page";
             } else if (isTeacher){
                 redirectURL += "/teacher/teacher-home";
             } else if (isStaff) {
