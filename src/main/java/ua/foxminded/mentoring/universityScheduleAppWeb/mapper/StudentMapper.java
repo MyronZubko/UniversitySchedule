@@ -15,6 +15,7 @@ public interface StudentMapper {
     @Mapping(source = "group.groupName", target = "groupName")
     StudentViewDto toDto(Student student);
 
+
     List<StudentViewDto> toDtoList(List<Student> students);
 
     default Page<StudentViewDto> toDtoPage(Page<Student> page) {

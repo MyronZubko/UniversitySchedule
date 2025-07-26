@@ -11,11 +11,13 @@ import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 
@@ -31,19 +33,21 @@ public class StudentService {
     private final PasswordEncoder passwordEncoder;
     private final StudentMapper studentMapper;
     private final GroupService groupService;
+    private final CourseMapper courseMapper;
 
     private final AuditLogService auditLogService;
 
     public StudentService(StudentRepository studentRepository,
                           RoleService roleService, PasswordEncoder passwordEncoder,
                           StudentMapper studentMapper, GroupService groupService,
-                          AuditLogService auditLogService) {
+                          AuditLogService auditLogService, CourseMapper courseMapper) {
         this.studentRepository = studentRepository;
         this.roleService = roleService;
         this.passwordEncoder = passwordEncoder;
         this.studentMapper = studentMapper;
         this.groupService = groupService;
         this.auditLogService = auditLogService;
+        this.courseMapper = courseMapper;
     }
 
     private final Logger logger = LoggerFactory.getLogger(StudentService.class);
@@ -53,7 +57,7 @@ public class StudentService {
                 orElseThrow(() -> new EntityNotFoundException("Student with ID " + id + " not found"));
     }
 
-    public Student findByFirstNameAndLastName(String firstName, String lastName) {
+       public Student findByFirstNameAndLastName(String firstName, String lastName) {
         return studentRepository.findByFirstNameAndLastName(firstName, lastName)
                 .orElseThrow(() -> new EntityNotFoundException("Student with Name "
                         + firstName + lastName + "not found"));
@@ -62,11 +66,22 @@ public class StudentService {
     public Page<Student> findAllStudent(Pageable pageable) {
         return studentRepository.findAll(pageable);
     }
+    public Page<StudentViewDto> findAllStudentsViewDto(Pageable pageable){
+        return studentRepository.findAll(pageable)
+                .map(studentMapper::toDto);
+    }
+    public StudentViewDto findStudentViewById(Long studentId){
+      return studentMapper.toDto(findById(studentId));
+    }
     public Page<Student> findAllStudentBuGroup(Long groupId, Pageable pageable){
         return studentRepository.findAllByGroup(groupId, pageable);
     }
     public List<Student> findByCoursesId(Long courseId) {
         return studentRepository.findByCoursesId(courseId);
+    }
+
+    public Page<CourseViewDto> findAllCoursesByStudentId(Long studentId, Pageable pageable){
+        return courseMapper.toDtoPage(studentRepository.findCoursesByStudentId(studentId, pageable));
     }
 
     public List<Student> findByCoursesCourseName(String courseName) {
@@ -167,6 +182,9 @@ public class StudentService {
                             + ", Group ID " + groupId, "Success");
                 });
     }
+
+
+
 
 
 }
