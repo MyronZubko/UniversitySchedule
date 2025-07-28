@@ -50,7 +50,7 @@ public class StudentController {
     public String showStudentCourses(@RequestParam("studentId") Long studentId, Pageable pageable, Model model){
         Page<CourseViewDto> page = studentService.findAllCoursesByStudentId(studentId, pageable);
         model.addAttribute("studentId", studentId);
-        model.addAttribute("student_courses", page);
+        model.addAttribute("courses", page);
 
         return "student/courses";
 

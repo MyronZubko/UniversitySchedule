@@ -10,6 +10,26 @@
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 
+<div class="container">
+    <h2>My Courses</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Description</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="course : ${courses}">
+            <td th:text="${course.id}">ID</td>
+            <td th:text="${course.courseName}">Course name</td>
+            <td th:text="${course.courseDescription}">Course Description</td>
+
+        </tr>
+        </tbody>
+    </table>
+</div>
 
 </body>
 </html>
