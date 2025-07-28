@@ -118,8 +118,31 @@ table {
      text-decoration: none;
 }
 
+
+.btn-student-schedule{
+     position: fixed;
+     top: 330px;
+     right: 30px;
+     width: 100px;
+     background: rgba(128,128,128,0.8);
+     margin-bottom: 8px;
+     padding: 10px;
+     border-radius: 5px;
+     text-align: center;
+     display: inline-block;
+     border: none;
+     outline: none;
+     padding; 0;
+     margin: 0;
+     color: inherit;
+     font: inherit;
+     text-decoration: none;
+}
+
+
 .login-logout:hover,
-.btn-student-courses:hover {
+.btn-student-courses:hover,
+.btn-student-schedule:hover{
     background: rgba(100,100,100,0.9);
     color: #fff;
 }

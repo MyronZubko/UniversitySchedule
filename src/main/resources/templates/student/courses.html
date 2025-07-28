@@ -23,7 +23,8 @@
         <tbody>
         <tr th:each="course : ${courses}">
             <td th:text="${course.id}">ID</td>
-            <td th:text="${course.courseName}">Course name</td>
+            <td> <a th:href="@{'/course-page/' + ${course.id}}"
+                    th:text="${course.courseName}" >Course name</a></td>
             <td th:text="${course.courseDescription}">Course Description</td>
 
         </tr>
