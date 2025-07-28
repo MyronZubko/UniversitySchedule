@@ -626,3 +626,17 @@ position: fixed;
     background-color: white;
     text-align: center;
 }
+
+.user-data{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: gray;
+    min-width: 200px;
+    max-width: 200px;
+    padding: 20px 30px;
+    font-size: 15px;
+    line-height: 1;
+    border-radius: 12px;
+    text-align: left;
+    }
