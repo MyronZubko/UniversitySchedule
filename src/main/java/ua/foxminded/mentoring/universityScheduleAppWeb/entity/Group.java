@@ -29,7 +29,7 @@ public class Group {
     private String groupName;
 
 
-    @OneToMany(mappedBy = "group",cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "group",cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private Set<Student> students = new HashSet<>();
 
     @OneToOne
@@ -49,7 +49,5 @@ public class Group {
             teacher.setGroup(this);
         }
     }
-
-
 
 }
