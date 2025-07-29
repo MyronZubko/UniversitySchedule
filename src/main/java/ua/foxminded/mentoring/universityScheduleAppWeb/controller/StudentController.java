@@ -34,8 +34,8 @@ public class StudentController {
         return "students";
     }
 
-    @GetMapping("/student/student-home")
+    @GetMapping("/student/home")
     public String studentHome(){
-        return "student/student-home";
+        return "student/home";
     }
 }

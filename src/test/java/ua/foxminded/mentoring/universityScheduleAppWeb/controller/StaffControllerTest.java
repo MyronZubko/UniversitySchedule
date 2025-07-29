@@ -54,9 +54,9 @@ class StaffControllerTest {
 
         Mockito.when(staffService.getHistory(any(Pageable.class))).thenReturn(page);
 
-        mockMvc.perform(get("/staff/staff-home"))
+        mockMvc.perform(get("/staff/home"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("staff/staff-home"))
+                .andExpect(view().name("staff/home"))
                 .andExpect(model().attributeExists("logsPage"));
     }
 
@@ -87,7 +87,7 @@ class StaffControllerTest {
         mockMvc.perform(post("/staff/course/assign-student-to-course/{id}", courseId)
                         .param("studentId", studentId.toString()))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/staff/staff-home"));
+                .andExpect(redirectedUrl("/staff/home"));
 
         verify(staffService).addStudentToCourse(studentId, courseId);
     }
@@ -100,7 +100,7 @@ class StaffControllerTest {
         mockMvc.perform(post("/staff/course/remove-student-from-course/{id}", courseId)
                         .param("studentId", studentId.toString()))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/staff/staff-home"));
+                .andExpect(redirectedUrl("/staff/home"));
 
         verify(staffService).removeStudentFromCourse(studentId, courseId);
     }
@@ -144,7 +144,7 @@ class StaffControllerTest {
                         .param("groupFormDto.teacherId", dto.teacherId().toString()))
 
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/staff-home"));
+                .andExpect(redirectedUrl("/home"));
         verify(staffService).createNewGroup(any(GroupFormDto.class));
     }
 
@@ -171,7 +171,7 @@ class StaffControllerTest {
                 .param("groupId", groupId.toString())
                 .param("studentId", studentId.toString()))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/staff/staff-home"));
+                .andExpect(redirectedUrl("/staff/home"));
         verify(staffService).addStudentToGroup(studentId,groupId);
     }
 
@@ -219,7 +219,7 @@ class StaffControllerTest {
                         .param("groupId", groupId.toString())
                         .param("teacherId", teacherId.toString()))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/staff/staff-home"));
+                .andExpect(redirectedUrl("/staff/home"));
 
         verify(staffService).changeAcademicAdvisor(groupId, teacherId);
     }

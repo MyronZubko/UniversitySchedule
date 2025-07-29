@@ -22,12 +22,12 @@ public class StaffController {
         this.staffService = staffService;
     }
 
-    @GetMapping("/staff-home")
+    @GetMapping("/home")
     public String showStaffHome(@PageableDefault(size = 10, sort = "timestamp")
                                 Pageable pageable, Model model) {
         Page<AuditDto> logsPage = staffService.getHistory(pageable);
         model.addAttribute("logsPage", logsPage);
-        return "staff/staff-home";
+        return "staff/home";
     }
 
 
@@ -44,7 +44,7 @@ public class StaffController {
     @PreAuthorize("hasRole('STAFF')")
     public String createCourse(@ModelAttribute("courseFormDto") CourseFormDto dto) {
         staffService.createNewCourse(dto);
-        return "redirect:/staff/staff-home";
+        return "redirect:/staff/home";
 
     }
 
@@ -62,7 +62,7 @@ public class StaffController {
     public String updateCourse(@RequestParam("courseId") Long courseId,
                                @ModelAttribute("courseUpdateDto") CourseUpdateDto dto) {
         staffService.updateCourseById(courseId, dto);
-        return "redirect:/staff/staff-home";
+        return "redirect:/staff/home";
     }
 
     @GetMapping("/course/edit-teachers")
@@ -80,7 +80,7 @@ public class StaffController {
     public String updateTeacherInCourse(@RequestParam("courseId") Long courseId,
                                         @RequestParam(value = "teacherInstructorIds", required = false) Set<Long> teacherInstructorIds) {
         staffService.updateTeachersInCourse(courseId, teacherInstructorIds);
-        return "redirect:/staff/staff-home";
+        return "redirect:/staff/home";
     }
 
     @GetMapping("/course/assign-student-to-course/{id}")
@@ -100,14 +100,14 @@ public class StaffController {
     public String assignStudent(@PathVariable("id") Long courseId,
                                 @RequestParam("studentId") Long studentId) {
         staffService.addStudentToCourse(studentId, courseId);
-        return "redirect:/staff/staff-home";
+        return "redirect:/staff/home";
     }
 
     @PostMapping("/course/remove-student-from-course/{id}")
     public String removeStudent(@PathVariable("id") Long courseId,
                                 @RequestParam("studentId") Long studentId) {
         staffService.removeStudentFromCourse(studentId, courseId);
-        return "redirect:/staff/staff-home";
+        return "redirect:/staff/home";
     }
 
     @GetMapping("/group/create-group")
@@ -123,7 +123,7 @@ public class StaffController {
     @PostMapping("/group/create-group")
     public String createGroup(@ModelAttribute("groupFormDto") GroupFormDto dto) {
         staffService.createNewGroup(dto);
-        return "redirect:/staff-home";
+        return "redirect:/home";
     }
     @GetMapping("/group/add-student-to-group")
     public String showAddStudentToGroup(@RequestParam("groupId") Long groupId, Model model) {
@@ -135,7 +135,7 @@ public class StaffController {
     public String addStudentToGroup(@RequestParam("groupId") Long groupId,
                                 @RequestParam("studentId") Long studentId) {
         staffService.addStudentToGroup(studentId, groupId);
-        return "redirect:/staff/staff-home";
+        return "redirect:/staff/home";
     }
 
     @GetMapping("/group/remove-student-from-group")
@@ -147,7 +147,7 @@ public class StaffController {
     @PostMapping("/group/remove-student-from-group")
     public String removeStudentFromGroup(@RequestParam("studentId") Long studentId) {
         staffService.removeStudentFromCourse(studentId);
-        return "redirect:/staff/staff-home";
+        return "redirect:/staff/home";
     }
 
     @GetMapping("/group/change-academic-advisor")
@@ -162,7 +162,7 @@ public class StaffController {
     public String changeAcademicAdvisor(@RequestParam("groupId") Long groupId,
                                         @RequestParam("teacherId") Long teacherId){
         staffService.changeAcademicAdvisor(groupId,teacherId);
-        return "redirect:/staff/staff-home";
+        return "redirect:/staff/home";
     }
 
     @GetMapping("/group/edit-description")
@@ -178,7 +178,7 @@ public class StaffController {
     public String editGroupDescription(@RequestParam("groupId") Long groupId,
                                        @ModelAttribute("groupUpdateDto") GroupUpdateDto dto){
         staffService.updateGroupDescription(groupId,dto);
-        return "redirect:/staff/staff-home";
+        return "redirect:/staff/home";
     }
 
 
