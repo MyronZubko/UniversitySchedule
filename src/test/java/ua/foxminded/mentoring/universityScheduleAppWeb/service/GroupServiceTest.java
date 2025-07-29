@@ -78,23 +78,7 @@ class GroupServiceTest {
         verifyNoMoreInteractions(groupRepository);
     }
 
-    @Test
-    void existsById_ShouldReturnTrue_WhenExists() {
-        Long id = 10L;
-        when(groupRepository.existsById(id)).thenReturn(true);
-        assertTrue(groupService.existsById(id));
-        verify(groupRepository).existsById(id);
-        verifyNoMoreInteractions(groupRepository);
-    }
 
-    @Test
-    void existsById_ShouldReturnFalse_WhenNotExists() {
-        Long id = 12L;
-        when(groupRepository.existsById(id)).thenReturn(false);
-        assertFalse(groupService.existsById(id));
-        verify(groupRepository).existsById(id);
-        verifyNoMoreInteractions(groupRepository);
-    }
 
     @Test
     void createGroup_ShouldReturnSavedGroup() {

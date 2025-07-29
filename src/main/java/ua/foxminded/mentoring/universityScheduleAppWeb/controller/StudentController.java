@@ -56,6 +56,11 @@ public class StudentController {
 
     }
 
+    @GetMapping("/student/schedule")
+    public String showStudentSchedule(@RequestParam("studentId") Long studentId, Pageable pageable, Model model){
+        return "student/schedule";
+    }
+
 }
 
 

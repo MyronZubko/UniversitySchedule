@@ -20,16 +20,13 @@ import java.util.List;
 @Transactional(readOnly = true)
 public class RoomService {
     private final RoomRepository roomRepository;
-
-    private final RoomMapper roomMapper;
     private final AuditLogService auditLogService;
 
     private final Logger logger = LoggerFactory.getLogger(RoomService.class);
 
-    public RoomService(RoomRepository roomRepository, RoomMapper roomMapper,
+    public RoomService(RoomRepository roomRepository,
                        AuditLogService auditLogService) {
         this.roomRepository = roomRepository;
-        this.roomMapper = roomMapper;
         this.auditLogService = auditLogService;
     }
 
@@ -44,9 +41,7 @@ public class RoomService {
     public Page<Room> findAllRooms(Pageable pageable) {
         return roomRepository.findAll(pageable);
     }
-    public List<Room> findAllRoomsAsList(){
-        return roomRepository.findAll();
-    }
+
 
 
     @Transactional

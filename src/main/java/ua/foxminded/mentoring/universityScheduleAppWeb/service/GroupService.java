@@ -50,10 +50,6 @@ public class GroupService {
         return groupRepository.findAll(pageable);
     }
 
-    public List<Group> findAllGroupsAsList(){
-        return groupRepository.findAll();
-    }
-
     public Page<Group> findAllGroups(Pageable pageable){
         return groupRepository.findAll(pageable);
     }
@@ -93,9 +89,6 @@ public class GroupService {
 
     }
 
-    public boolean existsById(Long groupId) {
-        return groupRepository.existsById(groupId);
-    }
 
     @Transactional
     @Secured("ROLE_ADMIN")
@@ -151,8 +144,6 @@ public class GroupService {
                 "Success" );
 
     }
-
-
 
 
 

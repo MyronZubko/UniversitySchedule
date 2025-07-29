@@ -57,10 +57,6 @@ public class CourseService {
         return courseRepository.findAll(pageable);
     }
 
-    public List<Course> findAll() {
-        return courseRepository.findAll();
-    }
-
     public Course findById(Long id) {
         return courseRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
@@ -75,18 +71,6 @@ public class CourseService {
         return courseRepository.getReferenceById(courseId);
     }
 
-    public Course findByCourseName(String courseName) {
-        return courseRepository.findByCourseName(courseName)
-                .orElseThrow(() -> new EntityNotFoundException("Course with Name " + courseName + " not found"));
-    }
-
-    public boolean existsById(Long id) {
-        return courseRepository.existsById(id);
-    }
-
-    public boolean existsByCourseName(String courseName) {
-        return courseRepository.existsByCourseName(courseName);
-    }
 
     private boolean isStudentEnrolledInCourse(Long courseId, Long studentId) {
         return courseRepository.existsByIdAndStudentsId(courseId, studentId);
@@ -216,12 +200,6 @@ public class CourseService {
         }
     }
 
-    public List<Course> findCoursesByStudentsId(Long studentId) {
-        return courseRepository.findByStudentsId(studentId);
-    }
 
-    public List<Course> findCoursesByTeacherInstructorId(Long teacherId) {
-        return courseRepository.findByTeacherInstructorId(teacherId);
-    }
 
 }

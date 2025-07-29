@@ -24,14 +24,11 @@ public interface CourseMapper {
     @Mapping(source = "teacherInstructor", target = "teacherInstructorId", qualifiedByName = "teacherToId")
     CourseUpdateDto toUpdateDto(Course course);
 
-
     CourseViewDto toViewDto(Course course);
-
     @Named("teacherToId")
     default Long mapTeacherToId(Teacher teacher){
         return teacher.getId();
     }
-
     List<CourseViewDto> toDtoList(List<Course> courses);
 
     default Page<CourseViewDto> toDtoPage(Page<Course> page) {
@@ -42,7 +39,5 @@ public interface CourseMapper {
     @Mapping(target = "teacherInstructor", ignore = true)
     Course toEntity(CourseFormDto dto, Department department);
 
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "teacherInstructor", ignore = true)
-    Course updateDtoToEntity(CourseUpdateDto dto, Department department);
+
 }

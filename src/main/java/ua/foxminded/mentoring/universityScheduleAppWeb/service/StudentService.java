@@ -57,7 +57,7 @@ public class StudentService {
                 orElseThrow(() -> new EntityNotFoundException("Student with ID " + id + " not found"));
     }
 
-       public Student findByFirstNameAndLastName(String firstName, String lastName) {
+    public Student findByFirstNameAndLastName(String firstName, String lastName) {
         return studentRepository.findByFirstNameAndLastName(firstName, lastName)
                 .orElseThrow(() -> new EntityNotFoundException("Student with Name "
                         + firstName + lastName + "not found"));
@@ -82,17 +82,6 @@ public class StudentService {
 
     public Page<CourseViewDto> findAllCoursesByStudentId(Long studentId, Pageable pageable){
         return courseMapper.toDtoPage(studentRepository.findCoursesByStudentId(studentId, pageable));
-    }
-
-    public List<Student> findByCoursesCourseName(String courseName) {
-        return studentRepository.findByCoursesCourseName(courseName);
-    }
-    public boolean existsByStudentName(String firstName, String lastName) {
-        return studentRepository.existsByFirstNameAndLastName(firstName, lastName);
-    }
-
-    public boolean existsByStudentId(Long id) {
-        return studentRepository.existsById(id);
     }
 
 

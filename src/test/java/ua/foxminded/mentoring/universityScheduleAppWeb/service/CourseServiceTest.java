@@ -59,35 +59,9 @@ class CourseServiceTest {
         inputCourse.setId(null);
     }
 
-    @Test
-    void findByCourseName_WhenFound_ShouldReturnCourse() {
-        String name = "Test Course";
-        Course existing = Course.builder()
-                .id(1L)
-                .courseName(name)
-                .courseDescription("Desc")
-                .build();
-        when(courseRepository.findByCourseName(name)).thenReturn(Optional.of(existing));
-        Course result = courseService.findByCourseName(name);
-        assertNotNull(result);
-        assertEquals(1L, result.getId());
-        assertEquals(name, result.getCourseName());
-        verify(courseRepository).findByCourseName(name);
-        verifyNoMoreInteractions(courseRepository);
-    }
 
-    @Test
-    void findByCourseName_WhenNotFound_ShouldThrowEntityNotFoundException() {
-        String name = "NonExistent";
-        when(courseRepository.findByCourseName(name)).thenReturn(Optional.empty());
-        EntityNotFoundException ex = assertThrows(
-                EntityNotFoundException.class,
-                () -> courseService.findByCourseName(name)
-        );
-        assertTrue(ex.getMessage().contains("Course with Name " + name + " not found"));
-        verify(courseRepository).findByCourseName(name);
-        verifyNoMoreInteractions(courseRepository);
-    }
+
+
 
     @Test
     void createCourse_ShouldCallSave() {

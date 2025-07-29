@@ -48,18 +48,6 @@ public class UserService {
                 orElseThrow(() -> new EntityNotFoundException("User with ID " + id + " not found"));
     }
 
-    public User findByUsername(String username) {
-        return userRepository.findByUserName(username)
-                .orElseThrow(() -> new EntityNotFoundException("User with Name " + username + "not found"));
-    }
-
-    public Page<User> findAllUser(Pageable pageable) {
-        return userRepository.findAll(pageable);
-    }
-
-    public Page<User> findByRole(Role role, Pageable pageable) {
-        return userRepository.findByRolesContaining(role, pageable);
-    }
 
     @Transactional
     @Secured("ROLE_ADMIN")
@@ -122,14 +110,6 @@ public class UserService {
 
         user.setPassword(passwordEncoder.encode(newPassword));
         userRepository.save(user);
-    }
-
-    public boolean existsById(Long id) {
-        return userRepository.existsById(id);
-    }
-
-    public boolean existsByUserName(String userName) {
-        return userRepository.existsByUserName(userName);
     }
 
 }

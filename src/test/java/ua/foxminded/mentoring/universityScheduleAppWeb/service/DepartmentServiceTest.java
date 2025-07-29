@@ -35,35 +35,9 @@ class DepartmentServiceTest {
         inputDepartment.setId(null);
     }
 
-    @Test
-    void findByDepartmentName_WhenFound_ShouldReturnDepartment() {
-        String name = "Computer Science";
-        Department existing = Department.builder()
-                .id(1L)
-                .departmentName(name)
-                .departmentDescription("Desc")
-                .build();
-        when(departmentRepository.findByDepartmentName(name)).thenReturn(Optional.of(existing));
-        Department result = departmentService.findByDepartmentName(name);
-        assertNotNull(result);
-        assertEquals(1L, result.getId());
-        assertEquals(name, result.getDepartmentName());
-        verify(departmentRepository).findByDepartmentName(name);
-        verifyNoMoreInteractions(departmentRepository);
-    }
 
-    @Test
-    void findByDepartmentName_WhenNotFound_ShouldThrowEntityNotFoundException() {
-        String name = "NonExistent";
-        when(departmentRepository.findByDepartmentName(name)).thenReturn(Optional.empty());
-        EntityNotFoundException ex = assertThrows(
-                EntityNotFoundException.class,
-                () -> departmentService.findByDepartmentName(name)
-        );
-        assertTrue(ex.getMessage().contains("Department with Name " + name + " not found"));
-        verify(departmentRepository).findByDepartmentName(name);
-        verifyNoMoreInteractions(departmentRepository);
-    }
+
+
 
     @Test
     void createDepartment_ShouldReturnSavedDepartment() {

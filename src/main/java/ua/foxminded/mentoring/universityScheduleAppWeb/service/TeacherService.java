@@ -12,14 +12,12 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherFormDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.TeacherRepository;
 
-import java.util.List;
 import java.util.Set;
 
 @Service
@@ -58,10 +56,6 @@ public class TeacherService {
         return teacherRepository.getReferenceById(teacherId);
     }
 
-    public Set<Teacher> findTeachersWithCourse(Set<Long> ids){
-        return teacherRepository.findByIdsWithCourses(ids);
-
-    }
 
     public Teacher findByFirstNameAndLastName(String firstName, String lastName) {
         return teacherRepository.findByFirstNameAndLastName(firstName, lastName)
@@ -71,35 +65,9 @@ public class TeacherService {
     public Page<Teacher> findAllTeacher(Pageable pageable) {
         return teacherRepository.findAll(pageable);
     }
-    public List<Teacher> findAllTeachersAsList(){
-        return teacherRepository.findAll();
-    }
 
     public Page<Teacher> findAllTeacherWithoutGroup(Pageable pageable){
         return teacherRepository.findByIdsWithoutGroup(pageable);
-    }
-    public List<Teacher> findByCoursesId(Long courseId) {
-        return teacherRepository.findByCoursesId(courseId);
-    }
-
-    public List<Teacher> findByCoursesCourseName(String courseName) {
-        return teacherRepository.findByCoursesCourseName(courseName);
-    }
-
-    public List<Teacher> findByDepartmentId(Long departmentId) {
-        return teacherRepository.findByDepartmentId(departmentId);
-    }
-
-    public List<Teacher> findByDepartmentDepartmentName(String departmentName) {
-        return teacherRepository.findByDepartmentDepartmentName(departmentName);
-    }
-
-    public boolean existsByTeacherName(String firstName, String lastName) {
-        return teacherRepository.existsByFirstNameAndLastName(firstName, lastName);
-    }
-
-    public boolean existsByTeacherId(Long id) {
-        return teacherRepository.existsById(id);
     }
 
     @Transactional
@@ -116,8 +84,6 @@ public class TeacherService {
             throw ex;
         }
     }
-
-
 
     @Transactional
     @Secured("ROLE_ADMIN")
@@ -156,6 +122,5 @@ public class TeacherService {
         return existing;
 
     }
-
 
 }

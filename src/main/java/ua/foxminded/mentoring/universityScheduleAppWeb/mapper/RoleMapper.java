@@ -13,8 +13,6 @@ import java.util.Set;
 public interface RoleMapper {
     RoleFormDto toRoleFormDto (Role role);
 
-    Set<RoleFormDto> toRoleSetDto (Set<Role> roles);
-
     default Page<RoleFormDto> toDtoPage(Page<Role> page) {
         return page.map(this::toRoleFormDto);
     }

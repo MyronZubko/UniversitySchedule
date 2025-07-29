@@ -44,26 +44,11 @@ public class DepartmentService {
         return departmentRepository.getReferenceById(departmentId);
     }
 
-    public Department findByDepartmentName(String departmentName) {
-        return departmentRepository.findByDepartmentName(departmentName)
-                .orElseThrow(() -> new EntityNotFoundException("Department with Name " + departmentName + " not found"));
-    }
 
     public Page<Department> findAllDepartment(Pageable pageable) {
         return departmentRepository.findAll(pageable);
     }
 
-    public List<Department> findAllDepartmentAsList(){
-        return departmentRepository.findAll();
-    }
-    public boolean existsById(Long id) {
-        return departmentRepository.existsById(id);
-
-    }
-
-    public boolean existsByDepartmentName(String departmentName) {
-        return departmentRepository.existsByDepartmentName(departmentName);
-    }
 
     @Transactional
     @Secured("ROLE_ADMIN")

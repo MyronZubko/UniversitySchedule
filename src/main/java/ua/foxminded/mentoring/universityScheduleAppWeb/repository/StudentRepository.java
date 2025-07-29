@@ -17,13 +17,8 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
 
     List<Student> findByCoursesId(Long courseId);
 
-    List<Student> findByCoursesCourseName(String courseName);
-
     Optional<Student> findByFirstNameAndLastName(String firstName, String lastName);
 
-    boolean existsByFirstNameAndLastName(String firstName, String lastName);
-
-    boolean existsByUserName(String userName);
     @Query("SELECT s FROM Student s WHERE s.group.id = :groupId")
     Page<Student> findAllByGroup(@Param("groupId") Long groupId, Pageable pageable);
 
