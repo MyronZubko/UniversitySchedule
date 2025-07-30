@@ -46,6 +46,10 @@ public class GroupService {
         return groupRepository.findAll(pageable);
     }
 
+    public Page<GroupViewDto> findAllGroupDtos(Pageable pageable){
+        return groupMapper.toDtoPage(findAllGroups(pageable));
+    }
+
     public Page<Group> findAllGroups(Pageable pageable){
         return groupRepository.findAll(pageable);
     }

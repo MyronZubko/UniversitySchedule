@@ -67,17 +67,24 @@ public class StudentService {
         return studentRepository.findAll(pageable);
     }
 
-    public Page<StudentViewDto> findAllStudentDtos(Pageable pageable){
+    public Page<StudentViewDto> findAllStudentDtos(Pageable pageable) {
         return studentRepository.findAll(pageable)
                 .map(studentMapper::toDto);
     }
-    public StudentViewDto findStudentDtoById(Long studentId){
+
+    public StudentViewDto findStudentDtoById(Long studentId) {
         return studentMapper.toDto(findById(studentId));
 
     }
-    public Page<Student> findAllStudentBuGroup(Long groupId, Pageable pageable){
+
+    public Page<Student> findAllStudentByGroup(Long groupId, Pageable pageable) {
         return studentRepository.findAllByGroup(groupId, pageable);
     }
+
+    public Page<StudentViewDto> findAllStudentDtosByGroup(Long groupId, Pageable pageable) {
+        return studentMapper.toDtoPage(findAllStudentByGroup(groupId, pageable));
+    }
+
     public List<Student> findByCoursesId(Long courseId) {
         return studentRepository.findByCoursesId(courseId);
     }
@@ -88,7 +95,12 @@ public class StudentService {
 
 
     @Secured("ROLE_ADMIN")
-    public Student createStudent(Student student) {
+    public void createStudent(StudentFormDto dto) {
+        Group group = null;
+        if (dto.groupId() != null) {
+            group = groupService.getReferenceById(dto.groupId());
+        }
+        Student student = studentMapper.toEntity(dto, group);
 
         Role studentRole = roleService.getByName("STUDENT");
         student.setRoles(Set.of(studentRole));
@@ -97,9 +109,8 @@ public class StudentService {
         try {
             Student savedStudent = studentRepository.save(student);
             logger.info("Student [{}] successfully created.", student.getUserName());
-            auditLogService.log("Create student", "Student: "+ savedStudent.getUserName(),
+            auditLogService.log("Create student", "Student: " + savedStudent.getUserName(),
                     "Successfully create");
-            return savedStudent;
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create group with Name {} ", student.getUserName());
             throw ex;
@@ -134,22 +145,8 @@ public class StudentService {
     }
 
     @Transactional
-    @Secured("ROLE_ADMIN")
-    public StudentViewDto convertAndSaveStudent(StudentFormDto dto){
-
-        Group group = null;
-        if (dto.groupId() != null) {
-            group = groupService.getReferenceById(dto.groupId());
-        }
-
-        Student student = studentMapper.toEntity(dto,group);
-        Student savedStudent = createStudent(student);
-        return studentMapper.toDto(savedStudent);
-    }
-
-    @Transactional
     @Secured("ROLE_STAFF")
-    public void addStudentToGroup(Long studentId, Long groupId){
+    public void addStudentToGroup(Long studentId, Long groupId) {
         Group group = groupService.getReferenceById(groupId);
 
         studentRepository.findById(studentId)
@@ -163,7 +160,7 @@ public class StudentService {
 
     @Transactional
     @Secured("ROLE_STAFF")
-    public void removeStudentFromGroup(Long studentId){
+    public void removeStudentFromGroup(Long studentId) {
         studentRepository.findById(studentId)
                 .ifPresent(student -> {
                     Long groupId = student.getGroup() != null ? student.getGroup().getId() : null;
@@ -173,9 +170,6 @@ public class StudentService {
                             + ", Group ID " + groupId, "Success");
                 });
     }
-
-
-
 
 
 }

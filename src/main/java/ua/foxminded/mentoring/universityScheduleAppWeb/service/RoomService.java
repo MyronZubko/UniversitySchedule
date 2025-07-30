@@ -10,6 +10,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.RoomMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.RoomRepository;
@@ -21,13 +23,16 @@ import java.util.List;
 public class RoomService {
     private final RoomRepository roomRepository;
     private final AuditLogService auditLogService;
+    private final RoomMapper roomMapper;
 
     private final Logger logger = LoggerFactory.getLogger(RoomService.class);
 
     public RoomService(RoomRepository roomRepository,
-                       AuditLogService auditLogService) {
+                       AuditLogService auditLogService,
+                       RoomMapper roomMapper) {
         this.roomRepository = roomRepository;
         this.auditLogService = auditLogService;
+        this.roomMapper = roomMapper;
     }
 
     public Room findById(Long id) {
@@ -42,18 +47,21 @@ public class RoomService {
         return roomRepository.findAll(pageable);
     }
 
+    public Page<RoomViewDto> findAllRoomDtos(Pageable pageable){
+        return roomRepository.findAll(pageable).map(roomMapper :: toDto);
+    }
 
 
     @Transactional
     @Secured("ROLE_ADMIN")
-    public Room createRoom(Room room) {
-
+    public void createRoom(RoomFormDto dto) {
+        Room room = roomMapper.toEntity(dto);
         try {
             Room savedRoom = roomRepository.save(room);
             logger.info("Room with name [{}] successfully created", savedRoom.getRoomName());
             auditLogService.log("Create room", "Room: " + savedRoom.getRoomName(),
                     "Successfully create");
-            return savedRoom;
+
         } catch (DataIntegrityViolationException ex) {
             logger.error("Failed to create room with Name {}: {} ", room.getRoomName(), ex.getMessage());
             throw ex;

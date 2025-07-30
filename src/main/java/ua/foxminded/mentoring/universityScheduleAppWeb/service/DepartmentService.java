@@ -57,7 +57,8 @@ public class DepartmentService {
 
     @Transactional
     @Secured("ROLE_ADMIN")
-    public Department createDepartment(Department department) {
+    public Department createDepartment(DepartmentFormDto dto) {
+        Department department = departmentMapper.toEntity(dto);
 
         try {
             Department saved = departmentRepository.save(department);

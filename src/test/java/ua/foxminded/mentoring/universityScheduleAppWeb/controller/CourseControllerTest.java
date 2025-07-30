@@ -60,7 +60,7 @@ class CourseControllerTest {
         Page<Course> coursePage = new PageImpl<>(List.of(course));
 
         Page<CourseViewDto> dtoPage = new PageImpl<>(List.of(dto));
-        when(adminService.findAllCourses(any(Pageable.class))).thenReturn(dtoPage);
+        when(adminService.findAllCourseDto(any(Pageable.class))).thenReturn(dtoPage);
 
         mockMvc.perform(get("/courses"))
                 .andExpect(status().isOk())
@@ -68,7 +68,7 @@ class CourseControllerTest {
                 .andExpect(model().attributeExists("courses", "page"))
                 .andExpect(model().attribute("courses", contains(dto)));
 
-        verify(adminService).findAllCourses(any(Pageable.class));
+        verify(adminService).findAllCourseDto(any(Pageable.class));
     }
 
     @Test
@@ -89,21 +89,21 @@ class CourseControllerTest {
                         .teacherInstructor(Set.of(teacherDto))
                         .build();
 
-        when(adminService.findCourseById(any(Long.class))).thenReturn(dto);
+        when(adminService.findCourseFormDtoById(any(Long.class))).thenReturn(dto);
         mockMvc.perform(get("/course-page/1"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("course-page"))
                 .andExpect(model().attributeExists("course"))
                 .andExpect(model().attribute("course", dto));
 
-        verify(adminService).findCourseById(any(Long.class));
+        verify(adminService).findCourseFormDtoById(any(Long.class));
 
     }
 
     @Test
     void whenEntityNotFound_ShouldReturns404() throws Exception {
         Long id = 952L;
-        when(adminService.findCourseById(id))
+        when(adminService.findCourseFormDtoById(id))
                 .thenThrow(new EntityNotFoundException("Course with id " + id + " not found"));
 
         mockMvc.perform(get("/course-page/{id}", id))

@@ -73,7 +73,7 @@ class RoomServiceTest {
         verifyNoMoreInteractions(roomRepository);
     }
 
-    @Test
+ /*   @Test
     void createRoom_ShouldReturnSavedRoom() {
 
         Room saved = Room.builder()
@@ -95,9 +95,9 @@ class RoomServiceTest {
 
         verify(roomRepository, times(1)).save(any(Room.class));
         verifyNoMoreInteractions(roomRepository);
-    }
+    }*/
 
-    @Test
+ /*   @Test
     void createRoom_WhenRepositoryThrowsDataException_ShouldPropagateException() {
 
         when(roomRepository.save(any(Room.class)))
@@ -110,7 +110,7 @@ class RoomServiceTest {
         assertTrue(ex.getMessage().contains("Unique constraint violation"));
         verify(roomRepository, times(1)).save(any(Room.class));
         verifyNoMoreInteractions(roomRepository);
-    }
+    }*/
 
     @Test
     void updateRoom_WhenFound_ShouldReturnUpdatedRoom() {

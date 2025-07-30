@@ -70,7 +70,7 @@ class AdminControllerTest {
 
         UserCreateDto dto = UserCreateDto.builder().build();
 
-        when(adminService.findAllRoles(any(Pageable.class))).thenReturn(pageRole);
+        when(adminService.findAllRoleDtos(any(Pageable.class))).thenReturn(pageRole);
 
         mockMvc.perform(get("/admin/user/create-user"))
                 .andExpect(status().isOk())
@@ -112,7 +112,7 @@ class AdminControllerTest {
                 "Archer department");
         PageImpl<DepartmentViewDto> page = new PageImpl<>(List.of(depDto));
 
-        when(adminService.findAllDepartments(any(Pageable.class))).thenReturn(page);
+        when(adminService.findAllDepartmentDtos(any(Pageable.class))).thenReturn(page);
 
         mockMvc.perform(get("/admin/course/create-course"))
                 .andExpect(status().isOk())
@@ -120,7 +120,7 @@ class AdminControllerTest {
                 .andExpect(model().attributeExists("courseFormDto", "departmentsPage"))
                 .andExpect(model().attribute("departmentsPage", page));
 
-        verify(adminService).findAllDepartments(any(Pageable.class));
+        verify(adminService).findAllDepartmentDtos(any(Pageable.class));
     }
 
     @WithMockUser(username = "admin", roles = {"ADMIN"})
@@ -171,8 +171,8 @@ class AdminControllerTest {
         PageImpl<DepartmentViewDto> pageDepartments = new PageImpl<>(List.of(departmentViewDto));
 
 
-        when(adminService.findCourseByIdUpdate(any(Long.class))).thenReturn(updateDto);
-        when(adminService.findAllDepartments(any(Pageable.class))).thenReturn(pageDepartments);
+        when(adminService.findCourseUpdateDtoById(any(Long.class))).thenReturn(updateDto);
+        when(adminService.findAllDepartmentDtos(any(Pageable.class))).thenReturn(pageDepartments);
 
 
         mockMvc.perform(get("/admin/course/edit-description")
@@ -184,8 +184,8 @@ class AdminControllerTest {
                 .andExpect(model().attribute("departments", pageDepartments));
 
 
-        verify(adminService).findCourseByIdUpdate(any(Long.class));
-        verify(adminService).findAllDepartments(any(Pageable.class));
+        verify(adminService).findCourseUpdateDtoById(any(Long.class));
+        verify(adminService).findAllDepartmentDtos(any(Pageable.class));
 
 
     }

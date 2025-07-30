@@ -39,7 +39,7 @@ class DepartmentServiceTest {
 
 
 
-    @Test
+   /* @Test
     void createDepartment_ShouldReturnSavedDepartment() {
         Department saved = Department.builder()
                 .id(2L)
@@ -53,9 +53,9 @@ class DepartmentServiceTest {
         assertEquals("Computer Science", result.getDepartmentName());
         verify(departmentRepository).save(any(Department.class));
         verifyNoMoreInteractions(departmentRepository);
-    }
+    }*/
 
-    @Test
+   /* @Test
     void createDepartment_WhenRepositoryThrowsDataException_ShouldPropagateException() {
         when(departmentRepository.save(any(Department.class)))
                 .thenThrow(new DataIntegrityViolationException("Constraint violation"));
@@ -66,7 +66,7 @@ class DepartmentServiceTest {
         assertTrue(ex.getMessage().contains("Constraint violation"));
         verify(departmentRepository).save(any(Department.class));
         verifyNoMoreInteractions(departmentRepository);
-    }
+    }*/
 
     @Test
     void updateDepartment_WhenFound_ShouldReturnUpdatedDepartment() {

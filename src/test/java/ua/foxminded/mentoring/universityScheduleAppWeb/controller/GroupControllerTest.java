@@ -99,7 +99,7 @@ public class GroupControllerTest {
     void showStudentInGroup_ShouldReturnViewModelAttributes() throws Exception {
         Page<Student> page = StudentTestDataFactory.createStudentPage(2);
         Long groupId = 2L;
-        when(studentService.findAllStudentBuGroup(any(Long.class), any(Pageable.class))).thenReturn(page);
+        when(studentService.findAllStudentByGroup(any(Long.class), any(Pageable.class))).thenReturn(page);
 
         mockMvc.perform(get("/group/students")
                 .param("groupId", String.valueOf(groupId)))
@@ -110,6 +110,6 @@ public class GroupControllerTest {
                 .andExpect(model().attribute("students", page))
                 .andExpect(model().attribute("page", page));
 
-        verify(studentService).findAllStudentBuGroup(any(Long.class), any(Pageable.class));
+        verify(studentService).findAllStudentByGroup(any(Long.class), any(Pageable.class));
     }
 }

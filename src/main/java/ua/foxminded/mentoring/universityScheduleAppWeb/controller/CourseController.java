@@ -9,39 +9,29 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
-import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.CourseService;
 
 @Controller
 public class CourseController {
     private final CourseService courseService;
-    private final CourseMapper courseMapper;
 
-    private final AdminService adminService;
-
-    public CourseController(CourseService courseService,
-                            CourseMapper courseMapper,
-                            AdminService adminService) {
+    public CourseController(CourseService courseService) {
         this.courseService = courseService;
-        this.courseMapper = courseMapper;
-        this.adminService = adminService;
     }
 
     @GetMapping("/courses")
     public String listCourses(
             @PageableDefault(size = 10, sort = "id") Pageable pageable,
             Model model) {
-        Page<CourseViewDto> page = adminService.
-                findAllCourses(pageable);
+        Page<CourseViewDto> page = courseService.findAllCoursesDtos(pageable);
         model.addAttribute("courses", page.getContent());
         model.addAttribute("page", page);
         return "courses";
     }
 
     @GetMapping("/course-page/{id}")
-    public String viewCourse(@PathVariable("id") Long id, Model model){
-        CourseFormDto dto = adminService.findCourseById(id);
+    public String viewCourse(@PathVariable("id") Long id, Model model) {
+        CourseFormDto dto = courseService.findCourseFormDtoById(id);
         model.addAttribute("course", dto);
         return "course-page";
     }
