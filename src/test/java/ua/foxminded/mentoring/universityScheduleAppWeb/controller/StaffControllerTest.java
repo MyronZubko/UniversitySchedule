@@ -1,6 +1,5 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.controller;
 
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
@@ -9,13 +8,10 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
-import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StaffService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.DepartmentTestDataFactory;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.GroupTestDataFactory;
@@ -114,8 +110,8 @@ class StaffControllerTest {
                 TeacherTestDataFactory.createRandomTeacherViewDto()
         ));
 
-        when(staffService.findAllDepartments(any(Pageable.class))).thenReturn(departmentsPage);
-        when(staffService.findAllTeachers(any(Pageable.class))).thenReturn(teachersPage);
+        when(staffService.findAllDepartmentDtos(any(Pageable.class))).thenReturn(departmentsPage);
+        when(staffService.findAllTeacherDtos(any(Pageable.class))).thenReturn(teachersPage);
 
         mockMvc.perform(get("/staff/group/create-group"))
                 .andExpect(status().isOk())
@@ -126,8 +122,8 @@ class StaffControllerTest {
                 .andExpect(model().attribute("departmentsPage", departmentsPage))
                 .andExpect(model().attribute("teachersPage", teachersPage));
 
-        verify(staffService).findAllDepartments(any(Pageable.class));
-        verify(staffService).findAllTeachers(any(Pageable.class));
+        verify(staffService).findAllDepartmentDtos(any(Pageable.class));
+        verify(staffService).findAllTeacherDtos(any(Pageable.class));
 
 
     }
@@ -196,7 +192,7 @@ class StaffControllerTest {
 
         Page<TeacherViewDto> teachersPage = new PageImpl<>(List.of(TeacherTestDataFactory.createRandomTeacherViewDto()));
 
-        when(staffService.findAllTeacherWithout(any(Pageable.class))).thenReturn(teachersPage);
+        when(staffService.findAllTeacherDtosWithoutGroup(any(Pageable.class))).thenReturn(teachersPage);
 
         mockMvc.perform(get("/staff/group/change-academic-advisor")
                         .param("groupId", groupId.toString()))
@@ -206,7 +202,7 @@ class StaffControllerTest {
                 .andExpect(model().attributeExists("teachers"))
                 .andExpect(model().attribute("teachers", teachersPage.getContent()));
 
-        verify(staffService).findAllTeacherWithout(any(Pageable.class));
+        verify(staffService).findAllTeacherDtosWithoutGroup(any(Pageable.class));
     }
 
     @Test
@@ -231,8 +227,8 @@ class StaffControllerTest {
         Page<DepartmentViewDto> departments = new PageImpl<>(List.of(
                 DepartmentTestDataFactory.createRandomDepartmentViewDto()));
 
-        when(staffService.findGroupById(groupId)).thenReturn(dto);
-        when(staffService.findAllDepartments(any(Pageable.class))).thenReturn(departments);
+        when(staffService.findGroupUpdateDtoById(groupId)).thenReturn(dto);
+        when(staffService.findAllDepartmentDtos(any(Pageable.class))).thenReturn(departments);
 
         mockMvc.perform(get("/staff/group/edit-description")
                         .param("groupId", groupId.toString()))
@@ -242,8 +238,8 @@ class StaffControllerTest {
                 .andExpect(model().attribute("groupUpdateDto", dto))
                 .andExpect(model().attribute("departments", departments));
 
-        verify(staffService).findGroupById(groupId);
-        verify(staffService).findAllDepartments(any(Pageable.class));
+        verify(staffService).findGroupUpdateDtoById(groupId);
+        verify(staffService).findAllDepartmentDtos(any(Pageable.class));
     }
 
 }

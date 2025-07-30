@@ -41,7 +41,7 @@ public class GroupController {
     @GetMapping("/group/group-page")
     public String showGroupPage(@RequestParam("groupId") Long groupId,
                                 Model model){
-        model.addAttribute("group", groupService.findGroupDtoById(groupId));
+        model.addAttribute("group", groupService.findGroupViewDtoById(groupId));
         return "group/group-page";
     }
 

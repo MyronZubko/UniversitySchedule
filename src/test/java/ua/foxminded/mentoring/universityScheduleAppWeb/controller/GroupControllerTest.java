@@ -83,7 +83,7 @@ public class GroupControllerTest {
     void showGroupPage_ShouldReturnViewModelAttributes() throws Exception{
 
         GroupViewDto dto = groupTestDataFactory.randomGroupViewDto();
-        when(groupService.findGroupDtoById(any(Long.class))).thenReturn(dto);
+        when(groupService.findGroupViewDtoById(any(Long.class))).thenReturn(dto);
 
         mockMvc.perform(get("/group/group-page")
                         .param("groupId", String.valueOf(dto.id())))
@@ -91,7 +91,7 @@ public class GroupControllerTest {
                 .andExpect(view().name("group/group-page"))
                 .andExpect(model().attributeExists("group"))
                 .andExpect(model().attribute("group", dto));
-        verify(groupService).findGroupDtoById(any(Long.class));
+        verify(groupService).findGroupViewDtoById(any(Long.class));
 
     }
 

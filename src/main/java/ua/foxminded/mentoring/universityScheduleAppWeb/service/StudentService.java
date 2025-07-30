@@ -66,12 +66,14 @@ public class StudentService {
     public Page<Student> findAllStudent(Pageable pageable) {
         return studentRepository.findAll(pageable);
     }
-    public Page<StudentViewDto> findAllStudentsViewDto(Pageable pageable){
+
+    public Page<StudentViewDto> findAllStudentDtos(Pageable pageable){
         return studentRepository.findAll(pageable)
                 .map(studentMapper::toDto);
     }
-    public StudentViewDto findStudentViewById(Long studentId){
-      return studentMapper.toDto(findById(studentId));
+    public StudentViewDto findStudentDtoById(Long studentId){
+        return studentMapper.toDto(findById(studentId));
+
     }
     public Page<Student> findAllStudentBuGroup(Long groupId, Pageable pageable){
         return studentRepository.findAllByGroup(groupId, pageable);
@@ -80,7 +82,7 @@ public class StudentService {
         return studentRepository.findByCoursesId(courseId);
     }
 
-    public Page<CourseViewDto> findAllCoursesByStudentId(Long studentId, Pageable pageable){
+    public Page<CourseViewDto> findAllCourseDtosByStudentId(Long studentId, Pageable pageable) {
         return courseMapper.toDtoPage(studentRepository.findCoursesByStudentId(studentId, pageable));
     }
 

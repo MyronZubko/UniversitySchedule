@@ -67,6 +67,10 @@ public class CourseService {
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
     }
 
+    public CourseUpdateDto findCourseUpdateDtoById(Long courseId){
+        return courseMapper.toUpdateDto(findByIdWithTeacher(courseId));
+    }
+
     public Course getReferenceById(Long courseId) {
         return courseRepository.getReferenceById(courseId);
     }

@@ -36,7 +36,7 @@ public class StaffController {
     public String showCreateCourseForm(Model model, Pageable pageable) {
         model.addAttribute("courseFormDto", new CourseFormDto.Builder().build());
         model.addAttribute("departmentsPage",
-                staffService.findAllDepartments(pageable));
+                staffService.findAllDepartmentDtos(pageable));
         return "staff/course/create-course";
     }
 
@@ -51,9 +51,9 @@ public class StaffController {
     @GetMapping("/course/edit-description")
     @PreAuthorize("hasRole('STAFF')")
     public String showUpdateFormCourse(@RequestParam("courseId") Long courseId, Model model, Pageable pageable) {
-        model.addAttribute("courseUpdateDto", staffService.findCourseByIdUpdate(courseId));
-        model.addAttribute("departments", staffService.findAllDepartments(pageable));
-        model.addAttribute("teachers", staffService.findAllTeachers(pageable));
+        model.addAttribute("courseUpdateDto", staffService.findCourseUpdateDtoById(courseId));
+        model.addAttribute("departments", staffService.findAllDepartmentDtos(pageable));
+        model.addAttribute("teachers", staffService.findAllTeacherDtos(pageable));
         return "staff/course/edit-description";
     }
 
@@ -70,8 +70,8 @@ public class StaffController {
     public String showUpdateTeachersInCourse(@RequestParam("courseId") Long courseId,
                                              Model model, Pageable pageable) {
         model.addAttribute("courseId", courseId);
-        model.addAttribute("teacherInstructorIds", staffService.findCourseByIdUpdate(courseId).teacherInstructorId());
-        model.addAttribute("teachers", staffService.findAllTeachers(pageable));
+        model.addAttribute("teacherInstructorIds", staffService.findCourseUpdateDtoById(courseId).teacherInstructorId());
+        model.addAttribute("teachers", staffService.findAllTeacherDtos(pageable));
         return "staff/course/edit-teachers";
     }
 
@@ -114,9 +114,9 @@ public class StaffController {
     public String showCreateGroupForm(Model model, Pageable pageable) {
         model.addAttribute("groupFormDto", new GroupFormDto.Builder().build());
         model.addAttribute("departmentsPage",
-                staffService.findAllDepartments(pageable));
+                staffService.findAllDepartmentDtos(pageable));
         model.addAttribute("teachersPage",
-                staffService.findAllTeachers(pageable));
+                staffService.findAllTeacherDtos(pageable));
         return "staff/group/create-group";
     }
 
@@ -125,6 +125,7 @@ public class StaffController {
         staffService.createNewGroup(dto);
         return "redirect:/staff-home";
     }
+
     @GetMapping("/group/add-student-to-group")
     public String showAddStudentToGroup(@RequestParam("groupId") Long groupId, Model model) {
         model.addAttribute("groupId", groupId);
@@ -133,7 +134,7 @@ public class StaffController {
 
     @PostMapping("/group/add-student-to-group")
     public String addStudentToGroup(@RequestParam("groupId") Long groupId,
-                                @RequestParam("studentId") Long studentId) {
+                                    @RequestParam("studentId") Long studentId) {
         staffService.addStudentToGroup(studentId, groupId);
         return "redirect:/staff/staff-home";
     }
@@ -152,35 +153,37 @@ public class StaffController {
 
     @GetMapping("/group/change-academic-advisor")
     public String showChangeAcademicAdvisor(@RequestParam("groupId") Long groupId,
-                                            Model model, Pageable pageable){
+                                            Model model, Pageable pageable) {
         model.addAttribute("groupId", groupId);
-        model.addAttribute("teachers", staffService.findAllTeacherWithout(pageable).getContent());
+        model.addAttribute("teachers", staffService.findAllTeacherDtosWithoutGroup(pageable).getContent());
         return "staff/group/change-academic-advisor";
     }
 
     @PostMapping("/group/change-academic-advisor")
     public String changeAcademicAdvisor(@RequestParam("groupId") Long groupId,
-                                        @RequestParam("teacherId") Long teacherId){
-        staffService.changeAcademicAdvisor(groupId,teacherId);
+                                        @RequestParam("teacherId") Long teacherId) {
+        staffService.changeAcademicAdvisor(groupId, teacherId);
         return "redirect:/staff/staff-home";
     }
 
     @GetMapping("/group/edit-description")
     public String showEditGroupDescription(@RequestParam("groupId") Long groupId,
-                                           Model model, Pageable pageable){
+                                           Model model, Pageable pageable) {
+
         model.addAttribute("groupId", groupId);
-        model.addAttribute("groupUpdateDto", staffService.findGroupById(groupId));
-        model.addAttribute("departments", staffService.findAllDepartments(pageable));
+        model.addAttribute("groupUpdateDto", staffService.findGroupUpdateDtoById(groupId));
+        model.addAttribute("departments", staffService.findAllDepartmentDtos(pageable));
         return "staff/group/edit-description";
     }
 
     @PostMapping("/group/edit-description")
     public String editGroupDescription(@RequestParam("groupId") Long groupId,
-                                       @ModelAttribute("groupUpdateDto") GroupUpdateDto dto){
-        staffService.updateGroupDescription(groupId,dto);
+                                       @ModelAttribute("groupUpdateDto") GroupUpdateDto dto) {
+
+        staffService.updateGroupDescription(groupId, dto);
+
         return "redirect:/staff/staff-home";
     }
-
 
 
 }

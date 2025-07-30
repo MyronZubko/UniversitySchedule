@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
@@ -66,8 +67,16 @@ public class TeacherService {
         return teacherRepository.findAll(pageable);
     }
 
+    public Page<TeacherViewDto> findAllTeachersDto(Pageable pageable){
+        return findAllTeacher(pageable).map(teacherMapper::toDto);
+    }
+
     public Page<Teacher> findAllTeacherWithoutGroup(Pageable pageable){
         return teacherRepository.findByIdsWithoutGroup(pageable);
+    }
+
+    public Page<TeacherViewDto> findAllTeacherDtosWithoutGroup(Pageable pageable){
+        return teacherMapper.toDtoPage(findAllTeacherWithoutGroup(pageable));
     }
 
     @Transactional

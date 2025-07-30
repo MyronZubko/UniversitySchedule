@@ -26,8 +26,7 @@ public class TeacherController {
             @PageableDefault(size = 10, sort = "lastName") Pageable pageable,
             Model model) {
 
-        Page<TeacherViewDto> page = teacherService.findAllTeacher(pageable)
-                .map(teacherMapper::toDto);
+        Page<TeacherViewDto> page = teacherService.findAllTeachersDto(pageable);
 
         model.addAttribute("teachers", page.getContent());
         model.addAttribute("page", page);

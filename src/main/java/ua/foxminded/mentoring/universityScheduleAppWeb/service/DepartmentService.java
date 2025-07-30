@@ -11,6 +11,7 @@ import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
@@ -44,10 +45,14 @@ public class DepartmentService {
         return departmentRepository.getReferenceById(departmentId);
     }
 
-
     public Page<Department> findAllDepartment(Pageable pageable) {
         return departmentRepository.findAll(pageable);
     }
+
+    public Page<DepartmentViewDto> findAllDepartmentDtos(Pageable pageable){
+        return departmentMapper.toDtoPage(findAllDepartment(pageable));
+    }
+
 
 
     @Transactional
