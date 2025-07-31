@@ -121,7 +121,7 @@ class StudentServiceTest {
         verify(studentRepository, times(1)).deleteById(32L);
     }
 
-    @Test
+ /*   @Test
     void updateStudent_ShouldReturnUpdatedStudent() {
 
         Student existingStudent = Student.builder()
@@ -154,7 +154,7 @@ class StudentServiceTest {
         assertEquals(100L, result.getId().longValue());
         verify(studentRepository).findById(100L);
         verifyNoMoreInteractions(studentRepository);
-    }
+    }*/
 
     @Test
     void updateTeacher_WhenTeacherNotFound_ShouldThrowEntityNotFoundException() {

@@ -106,10 +106,6 @@ public class StaffService {
         groupService.changeAcademicAdvisor(groupId, teacherId);
     }
 
-    public Page<Student> findAllStudentByGroup(Long groupId, Pageable pageable){
-        return studentService.findAllStudentByGroup(groupId, pageable);
-    }
-
 
 
 }

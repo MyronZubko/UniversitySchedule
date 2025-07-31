@@ -24,6 +24,8 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentReposit
 import java.util.List;
 import java.util.Set;
 
+import static org.springframework.util.StringUtils.capitalize;
+
 @Service
 @Transactional(readOnly = true)
 public class StudentService {
@@ -60,7 +62,7 @@ public class StudentService {
     public Student findByFirstNameAndLastName(String firstName, String lastName) {
         return studentRepository.findByFirstNameAndLastName(firstName, lastName)
                 .orElseThrow(() -> new EntityNotFoundException("Student with Name "
-                        + firstName + lastName + "not found"));
+                        + firstName + lastName + " not found"));
     }
 
     public Page<Student> findAllStudent(Pageable pageable) {
@@ -68,8 +70,7 @@ public class StudentService {
     }
 
     public Page<StudentViewDto> findAllStudentDtos(Pageable pageable) {
-        return studentRepository.findAll(pageable)
-                .map(studentMapper::toDto);
+        return studentMapper.toDtoPage(findAllStudent(pageable));
     }
 
     public StudentViewDto findStudentDtoById(Long studentId) {
@@ -93,9 +94,21 @@ public class StudentService {
         return courseMapper.toDtoPage(studentRepository.findCoursesByStudentId(studentId, pageable));
     }
 
-
+    @Transactional
     @Secured("ROLE_ADMIN")
     public void createStudent(StudentFormDto dto) {
+        Student student = prepareStudent(dto);
+
+        try {
+            Student savedStudent = studentRepository.save(student);
+            logSuccess(savedStudent.getId(), "create");
+        } catch (DataIntegrityViolationException ex) {
+            logFailure(student.getUserName(), "create", ex);
+            throw ex;
+        }
+    }
+
+    private Student prepareStudent(StudentFormDto dto) {
         Group group = null;
         if (dto.groupId() != null) {
             group = groupService.getReferenceById(dto.groupId());
@@ -105,29 +118,25 @@ public class StudentService {
         Role studentRole = roleService.getByName("STUDENT");
         student.setRoles(Set.of(studentRole));
         student.setPassword(passwordEncoder.encode(student.getPassword()));
-
-        try {
-            Student savedStudent = studentRepository.save(student);
-            logger.info("Student [{}] successfully created.", student.getUserName());
-            auditLogService.log("Create student", "Student: " + savedStudent.getUserName(),
-                    "Successfully create");
-        } catch (DataIntegrityViolationException ex) {
-            logger.error("Failed to create group with Name {} ", student.getUserName());
-            throw ex;
-        }
+        return student;
     }
+
 
     @Transactional
     @Secured("ROLE_ADMIN")
-    public Student updateStudent(Long id, Student updateStudent) {
-        Student existing = studentRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Student with ID "
-                        + id + " not found"));
+    public void updateStudent(Long id, Student updateStudent) {
+        Student existing = findById(id);
         existing.setFirstName(updateStudent.getFirstName());
         existing.setLastName(updateStudent.getLastName());
         existing.setGroup(updateStudent.getGroup());
         existing.setUserName(updateStudent.getUserName());
-        return existing;
+        try {
+            studentRepository.save(existing);
+            logSuccess(id, "update");
+        } catch (DataIntegrityViolationException ex) {
+            logFailure(id.toString(), "update", ex);
+            throw ex;
+        }
     }
 
     @Transactional
@@ -135,11 +144,11 @@ public class StudentService {
     public void deleteById(Long id) {
         try {
             studentRepository.deleteById(id);
-            logger.info("Student with ID {} successfully deleted", id);
+            logSuccess(id, "delete");
         } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("Student with ID" + id + " not found");
         } catch (DataIntegrityViolationException ex) {
-            logger.error("Failed to delete student with ID '{}': {} ", id, ex.getMessage());
+            logFailure(id.toString(), "delete", ex);
             throw ex;
         }
     }
@@ -169,6 +178,33 @@ public class StudentService {
                     auditLogService.log("Remove student from group", "Student ID " + studentId
                             + ", Group ID " + groupId, "Success");
                 });
+    }
+
+
+    private void logSuccess(Long id, String action) {
+        logger.info("Student with ID {} successfully {}.", id, action);
+        auditLogService.log(
+                capitalize(action) + " Student",
+                "Student ID " + id,
+                "Successfully " + getPastTense(action));
+    }
+
+    private void logFailure(String identifier, String action, Exception ex) {
+        logger.error("Failed to {} student with ID {}: {} ", action, identifier, ex.getMessage());
+        auditLogService.log(
+                capitalize(action) + " Student",
+                "Student ID " + identifier,
+                "Failure " + getPastTense(action));
+
+    }
+
+    private String getPastTense(String action) {
+        return switch (action.toLowerCase()) {
+            case "delete" -> "deleted";
+            case "update" -> "updated";
+            case "create" -> "created";
+            default -> action + "ed";
+        };
     }
 
 
