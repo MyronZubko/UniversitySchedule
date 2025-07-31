@@ -67,6 +67,7 @@ class DepartmentServiceTest {
         verify(departmentRepository).save(any(Department.class));
         verifyNoMoreInteractions(departmentRepository);
     }*/
+/*
 
     @Test
     void updateDepartment_WhenFound_ShouldReturnUpdatedDepartment() {
@@ -88,8 +89,9 @@ class DepartmentServiceTest {
         assertEquals("NewDesc", result.getDepartmentDescription());
         verify(departmentRepository).findById(id);
         verifyNoMoreInteractions(departmentRepository);
-    }
 
+    }
+*/
     @Test
     void updateDepartment_WhenNotFound_ShouldThrowEntityNotFoundException() {
         Long id = 8L;

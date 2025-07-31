@@ -58,7 +58,7 @@ public class DepartmentControllerTest {
     @Test
     void listDepartments_ShouldReturnViewWithModelAttributes() throws Exception{
 
-        when(departmentService.findAllDepartment(any(Pageable.class))).thenReturn(departmentsPage);
+        when(departmentService.findAllDepartments(any(Pageable.class))).thenReturn(departmentsPage);
         when(departmentMapper.toDto(department)).thenReturn(dto);
 
         mockMvc.perform(get("/departments"))
@@ -67,7 +67,7 @@ public class DepartmentControllerTest {
                 .andExpect(model().attributeExists("departments", "page"))
                 .andExpect(model().attribute("departments", contains(dto)));
 
-        verify(departmentService).findAllDepartment(any(Pageable.class));
+        verify(departmentService).findAllDepartments(any(Pageable.class));
         verify(departmentMapper).toDto(department);
     }
 

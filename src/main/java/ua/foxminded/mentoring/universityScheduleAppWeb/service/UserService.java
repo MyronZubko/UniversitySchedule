@@ -18,6 +18,9 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.repository.UserRepository
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static org.springframework.util.StringUtils.capitalize;
+import static ua.foxminded.mentoring.universityScheduleAppWeb.service.AuditLogService.getPastTense;
+
 @Service
 @Transactional(readOnly = true)
 public class UserService {
@@ -29,8 +32,6 @@ public class UserService {
     private final AuditLogService auditLogService;
     private final Logger logger = LoggerFactory.getLogger(UserService.class);
 
-    private final String SUCCESS = "Success";
-    private final String FAILURE = "Failure";
 
     public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder,
                        AuditLogService auditLogService, RoleService roleService,
@@ -52,10 +53,10 @@ public class UserService {
     public void createUser(UserCreateDto dto) {
         User user = prepareUser(dto);
         try {
-            userRepository.save(user);
-            logCreateUserSuccess(user);
+            User sevedUser = userRepository.save(user);
+            logSuccess(sevedUser.getId(), "create");
         } catch (DataIntegrityViolationException ex) {
-            logCreateUserFailure(user, ex);
+            logFailure(dto.userName(), "create", ex);
             throw ex;
         }
     }
@@ -73,50 +74,18 @@ public class UserService {
                 .collect(Collectors.toSet());
     }
 
-    private void logCreateUserSuccess(User user) {
-        logger.info("User with username {} successfully create.", user.getUserName());
-        auditLogService.log(
-                "Create user",
-                "ID " + user.getId() + ", Name: " + user.getUserName(),
-                SUCCESS);
-    }
-
-    private void logCreateUserFailure(User user, Exception ex) {
-        logger.error("Failed to create User '{}': {}", user.getUserName(), ex.getMessage());
-        auditLogService.log(
-                "Create user",
-                "ID " + user.getId() + ", Name: " + user.getUserName(),
-                FAILURE);
-    }
-
     @Transactional
     @Secured("ROLE_ADMIN")
     public void deleteById(Long id) {
         try {
             userRepository.deleteById(id);
-            logDeleteUserByIdSuccess(id);
+            logSuccess(id, "delete");
         } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("User with ID " + id + " not found");
         } catch (DataIntegrityViolationException ex) {
-            logDeleteUserByIdFailure(id, ex);
+            logFailure(id.toString(), "delete", ex);
             throw ex;
         }
-    }
-
-    public void logDeleteUserByIdSuccess(Long id) {
-        logger.info("User with ID {} successfully deleted.", id);
-        auditLogService.log(
-                "Delete user",
-                "ID " + id,
-                SUCCESS);
-    }
-
-    public void logDeleteUserByIdFailure(Long id, Exception ex) {
-        logger.error("Failed to delete user with ID '{}': {} ", id, ex.getMessage());
-        auditLogService.log(
-                "Delete user",
-                "ID " + id,
-                FAILURE);
     }
 
     @Transactional
@@ -128,28 +97,12 @@ public class UserService {
             existingUser.setUserName(dto.userName());
             existingUser.setRoles(roles);
             userRepository.save(existingUser);
-            logUpdateUserByIdSuccess(existingUser);
+            logSuccess(id, "update");
             return existingUser;
         } catch (DataIntegrityViolationException ex) {
-            logUpdateUserByIdFailure(existingUser, ex);
+            logFailure(id.toString(), "update", ex);
             throw ex;
         }
-    }
-
-    private void logUpdateUserByIdSuccess(User user) {
-        logger.info("User with ID {} successfully update.", user.getId());
-        auditLogService.log(
-                "Update User",
-                "ID " + user.getId(),
-                SUCCESS);
-    }
-
-    private void logUpdateUserByIdFailure(User user, Exception ex) {
-        logger.error("User with ID {} not update: {} ", user.getId(), ex.getMessage());
-        auditLogService.log(
-                "Update User",
-                "ID " + user.getId(),
-                FAILURE);
     }
 
     @Transactional
@@ -159,27 +112,29 @@ public class UserService {
         try {
             user.setPassword(passwordEncoder.encode(newPassword));
             userRepository.save(user);
-            logChangeUserPasswordSuccess(user);
+            logSuccess(userId, "update");
         } catch (Exception ex) {
-            logChangeUserPasswordFailure(user, ex);
+            logFailure(userId.toString(), "update", ex);
             throw ex;
         }
     }
 
-    private void logChangeUserPasswordSuccess(User user) {
-        logger.info("User with ID {} successfully update password.", user.getId());
+
+    private void logSuccess(Long id, String action) {
+        logger.info("User with ID {} successfully {}.", id, action);
         auditLogService.log(
-                "Update Password",
-                "ID " + user.getId(),
-                SUCCESS);
+                capitalize(action) + " User",
+                "User ID " + id,
+                "Successfully " + getPastTense(action));
     }
 
-    private void logChangeUserPasswordFailure(User user, Exception ex) {
-        logger.error("User with ID {} not update password: {} ", user.getId(), ex.getMessage());
+    private void logFailure(String identifier, String action, Exception ex) {
+        logger.error("Failed to {} user with ID {}: {} ", action, identifier, ex.getMessage());
         auditLogService.log(
-                "Update Password",
-                "ID " + user.getId(),
-                FAILURE);
+                capitalize(action) + " User",
+                "User ID " + identifier,
+                "Failure " + getPastTense(action));
+
     }
 
 }

@@ -22,6 +22,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.repository.TeacherReposit
 import java.util.Set;
 
 import static org.springframework.util.StringUtils.capitalize;
+import static ua.foxminded.mentoring.universityScheduleAppWeb.service.AuditLogService.getPastTense;
 
 @Service
 @Transactional(readOnly = true)
@@ -155,15 +156,6 @@ public class TeacherService {
                 "Teacher ID " + identifier,
                 "Failure " + getPastTense(action));
 
-    }
-
-    private String getPastTense(String action) {
-        return switch (action.toLowerCase()) {
-            case "delete" -> "deleted";
-            case "update" -> "updated";
-            case "create" -> "created";
-            default -> action + "ed";
-        };
     }
 
 

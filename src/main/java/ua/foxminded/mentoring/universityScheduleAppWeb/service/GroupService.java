@@ -20,6 +20,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.GroupRepository;
 
 import static org.springframework.util.StringUtils.capitalize;
+import static ua.foxminded.mentoring.universityScheduleAppWeb.service.AuditLogService.getPastTense;
 
 @Service
 @Transactional(readOnly = true)
@@ -167,14 +168,7 @@ public class GroupService {
 
     }
 
-    private String getPastTense(String action) {
-        return switch (action.toLowerCase()) {
-            case "delete" -> "deleted";
-            case "update" -> "updated";
-            case "create" -> "created";
-            default -> action + "ed";
-        };
-    }
+
 
 
 
