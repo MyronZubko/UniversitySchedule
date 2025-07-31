@@ -116,7 +116,7 @@ public class StaffController {
         model.addAttribute("departmentsPage",
                 staffService.findAllDepartmentDtos(pageable));
         model.addAttribute("teachersPage",
-                staffService.findAllTeacherDtos(pageable));
+                staffService.findAllTeacherDtosWithoutGroup(pageable));
         return "staff/group/create-group";
     }
 

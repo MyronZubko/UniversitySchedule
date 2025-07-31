@@ -155,7 +155,7 @@ public class AdminController {
         model.addAttribute("departmentsPage",
                 adminService.findAllDepartmentDtos(pageable));
         model.addAttribute("teachersPage",
-                adminService.findAllTeacherDtos(pageable));
+                adminService.findAllTeacherDtosWithoutGroup(pageable));
         return "admin/group/create-group";
     }
 

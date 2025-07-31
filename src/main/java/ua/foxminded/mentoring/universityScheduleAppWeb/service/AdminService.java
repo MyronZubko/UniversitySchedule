@@ -82,6 +82,9 @@ public class AdminService {
         groupService.createGroup(dto);
 
     }
+    public Page<TeacherViewDto> findAllTeacherDtosWithoutGroup(Pageable pageable){
+        return teacherService.findAllTeacherDtosWithoutGroup(pageable);
+    }
 
     public void createNewRoom(RoomFormDto dto) {
         roomService.createRoom(dto);
