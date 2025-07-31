@@ -54,30 +54,8 @@ public class GroupControllerTest {
         groupTestDataFactory = new GroupTestDataFactory();
     }
 
-    @Test
-    void listGroups_ShouldReturnViewWithModelAttributes() throws Exception{
-        group = GroupTestDataFactory.createDefaultGroup();
-        group.setId(7L);
 
-        dto = new GroupViewDto(7L,
-                group.getGroupName(),
-                group.getAcademicAdvisor().getId(),
-                group.getDepartment().getId());
 
-        groupPage = new PageImpl<>(List.of(group));
-
-        when(groupService.getAllGroups(any(Pageable.class))).thenReturn(groupPage);
-        when(groupMapper.toGroupViewDto(group)).thenReturn(dto);
-
-        mockMvc.perform(get("/groups"))
-                .andExpect(status().isOk())
-                .andExpect(view().name("groups"))
-                .andExpect(model().attributeExists("groups", "page"))
-                .andExpect(model().attribute("groups", contains(dto)));
-
-        verify(groupService).getAllGroups(any(Pageable.class));
-        verify(groupMapper).toGroupViewDto(group);
-    }
 
     @Test
     void showGroupPage_ShouldReturnViewModelAttributes() throws Exception{

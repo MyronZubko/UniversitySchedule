@@ -16,7 +16,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.RoomMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.RoomRepository;
 
-import java.util.List;
+import static org.springframework.util.StringUtils.capitalize;
 
 @Service
 @Transactional(readOnly = true)
@@ -48,7 +48,7 @@ public class RoomService {
     }
 
     public Page<RoomViewDto> findAllRoomDtos(Pageable pageable){
-        return roomRepository.findAll(pageable).map(roomMapper :: toDto);
+        return roomMapper.toDtoPage(findAllRooms(pageable));
     }
 
 
@@ -58,26 +58,29 @@ public class RoomService {
         Room room = roomMapper.toEntity(dto);
         try {
             Room savedRoom = roomRepository.save(room);
-            logger.info("Room with name [{}] successfully created", savedRoom.getRoomName());
-            auditLogService.log("Create room", "Room: " + savedRoom.getRoomName(),
-                    "Successfully create");
+            logSuccess(savedRoom.getId(), "create");
 
         } catch (DataIntegrityViolationException ex) {
-            logger.error("Failed to create room with Name {}: {} ", room.getRoomName(), ex.getMessage());
+            logFailure(room.getRoomName(), "create", ex);
             throw ex;
         }
     }
 
     @Transactional
     @Secured("ROLE_ADMIN")
-    public Room updateRoom(Long id, Room room) {
-        Room existingRoom = roomRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Room with ID " + id + "not found"));
+    public void updateRoom(Long id, Room room) {
+        Room existingRoom = findById(id);
 
         existingRoom.setRoomNumber(room.getRoomNumber());
         existingRoom.setRoomName(room.getRoomName());
         existingRoom.setRoomDescription(room.getRoomDescription());
-        return existingRoom;
+
+        try {
+            roomRepository.save(existingRoom);
+            logSuccess(id, "update");
+        } catch (DataIntegrityViolationException ex){
+            logFailure(id.toString(), "update", ex);
+        }
 
     }
 
@@ -86,13 +89,39 @@ public class RoomService {
     public void deleteRoom(Long id) {
         try {
             roomRepository.deleteById(id);
-            logger.info("Room with ID {} successfully deleted", id);
+            logSuccess(id, "delete");
         } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("Room with ID " + id + " not found");
         } catch (DataIntegrityViolationException ex) {
-            logger.error("Failed to delete room with ID {}: {} ", id, ex.getMessage());
+            logFailure(id.toString(), "delete", ex);
             throw ex;
         }
+    }
+
+    private void logSuccess(Long id, String action) {
+        logger.info("Room with ID {} successfully {}.", id, action);
+        auditLogService.log(
+                capitalize(action) + " Room",
+                "Room ID " + id,
+                "Successfully " + getPastTense(action));
+    }
+
+    private void logFailure(String identifier, String action, Exception ex) {
+        logger.error("Failed to {} room with ID {}: {} ", action, identifier, ex.getMessage());
+        auditLogService.log(
+                capitalize(action) + " Room",
+                "Room ID " + identifier,
+                "Failure " + getPastTense(action));
+
+    }
+
+    private String getPastTense(String action) {
+        return switch (action.toLowerCase()) {
+            case "delete" -> "deleted";
+            case "update" -> "updated";
+            case "create" -> "created";
+            default -> action + "ed";
+        };
     }
 
 }

@@ -19,6 +19,8 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.GroupRepository;
 
+import static org.springframework.util.StringUtils.capitalize;
+
 @Service
 @Transactional(readOnly = true)
 public class GroupService {
@@ -42,16 +44,12 @@ public class GroupService {
 
     }
 
-    public Page<Group> getAllGroups(Pageable pageable) {
+    public Page<Group> findAllGroups(Pageable pageable){
         return groupRepository.findAll(pageable);
     }
 
     public Page<GroupViewDto> findAllGroupDtos(Pageable pageable){
         return groupMapper.toDtoPage(findAllGroups(pageable));
-    }
-
-    public Page<Group> findAllGroups(Pageable pageable){
-        return groupRepository.findAll(pageable);
     }
 
     public Group findGroupById(Long groupId) {
@@ -74,31 +72,44 @@ public class GroupService {
     @Transactional
     @Secured("ROLE_ADMIN")
     public void createGroup(GroupFormDto dto) {
-
-        Department department = departmentService.getReferenceById(dto.departmentId());
-        Teacher teacher = teacherService.getReferenceById(dto.teacherId());
-
-        Group group = groupMapper.toEntity(dto, teacher, department);
-
+        Group group = prepareGroup(dto);
         try {
             Group savedGroup = groupRepository.save(group);
-            logger.info("Group with Name {} successfully created", savedGroup.getGroupName());
-            auditLogService.log("Create group", "Group: " + savedGroup.getGroupName(),
-                    "Successfully create" );
-
+           logSuccess(savedGroup.getId(), "create");
         } catch (DataIntegrityViolationException ex) {
-            logger.error("Failed to create group with Name {} ", group.getGroupName());
+            logFailure(group.getGroupName(), "create", ex);
             throw ex;
         }
 
+    }
+
+    private Group prepareGroup(GroupFormDto dto){
+        Department department = departmentService.getReferenceById(dto.departmentId());
+        Teacher teacher = teacherService.getReferenceById(dto.teacherId());
+
+        return groupMapper.toEntity(dto, teacher, department);
     }
 
 
     @Transactional
     @Secured("ROLE_ADMIN")
     public void deleteGroup(Long id) {
-        Group group = groupRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Group not found"));
+        Group group = findGroupById(id);
+        setAcademicAdvisorNull(group);
+        try {
+            groupRepository.delete(group);
+            logSuccess(id, "delete");
+        } catch (EmptyResultDataAccessException ex) {
+            auditLogService.log("Delete group", "Group: " + id,
+                    "Group not found" );
+            throw new EntityNotFoundException("Group with ID " + id + " not found");
+        } catch (DataIntegrityViolationException ex) {
+            logFailure(id.toString(), "delete", ex);
+            throw ex;
+        }
+    }
+
+    private void setAcademicAdvisorNull(Group group){
 
         Teacher advisor = group.getAcademicAdvisor();
         if (advisor != null) {
@@ -106,34 +117,24 @@ public class GroupService {
         }
         group.setAcademicAdvisor(null);
 
-        groupRepository.delete(group);
-        try {
-            groupRepository.deleteById(id);
-            logger.info("Group with ID {} successfully deleted.", id);
-            auditLogService.log("Delete group", "Group: " + id,
-                    "Success" );
-        } catch (EmptyResultDataAccessException ex) {
-            auditLogService.log("Delete group", "Group: " + id,
-                    "Group not found" );
-            throw new EntityNotFoundException("Group with ID " + id + " not found");
-        } catch (DataIntegrityViolationException ex) {
-            logger.error("Failed to delete group with ID {} ", id);
-            auditLogService.log("Delete group", "Group: " + id,
-                    "Failed" );
-            throw ex;
-        }
     }
+
     @Transactional
     @Secured("ROLE_STAFF")
-    public void updateGroup(Long id, GroupUpdateDto dto) {
+    public void updateGroupDescription(Long id, GroupUpdateDto dto) {
         Department department = departmentService.getReferenceById(dto.departmentId());
-        Group existing = groupRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Group with ID " + id + " not found"));
+        Group existing = findGroupById(id);
 
         existing.setGroupName(dto.groupName());
         existing.setDepartment(department);
-        auditLogService.log("Update group", "Group: " + id,
-                "Success" );
+
+        try{
+            groupRepository.save(existing);
+            logSuccess(id, "update");
+        } catch (DataIntegrityViolationException ex){
+            logFailure(id.toString(), "update", ex);
+            throw ex;
+        }
 
     }
 
@@ -149,7 +150,31 @@ public class GroupService {
 
     }
 
+    private void logSuccess(Long id, String action) {
+        logger.info("Group with ID {} successfully {}.", id, action);
+        auditLogService.log(
+                capitalize(action) + " Group",
+                "Group ID " + id,
+                "Successfully " + getPastTense(action));
+    }
 
+    private void logFailure(String identifier, String action, Exception ex) {
+        logger.error("Failed to {} Group with ID {}: {} ", action, identifier, ex.getMessage());
+        auditLogService.log(
+                capitalize(action) + " Group",
+                "Group ID " + identifier,
+                "Failure " + getPastTense(action));
+
+    }
+
+    private String getPastTense(String action) {
+        return switch (action.toLowerCase()) {
+            case "delete" -> "deleted";
+            case "update" -> "updated";
+            case "create" -> "created";
+            default -> action + "ed";
+        };
+    }
 
 
 

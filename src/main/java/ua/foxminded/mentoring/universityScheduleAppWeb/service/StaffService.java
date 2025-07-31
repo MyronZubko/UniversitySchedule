@@ -4,7 +4,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
@@ -78,7 +77,7 @@ public class StaffService {
         return teacherService.findAllTeachersDto(pageable);
     }
     public void updateGroupDescription(Long groupId, GroupUpdateDto dto){
-        groupService.updateGroup(groupId, dto);
+        groupService.updateGroupDescription(groupId, dto);
     }
 
     public void updateCourseById(Long id, CourseUpdateDto dto){

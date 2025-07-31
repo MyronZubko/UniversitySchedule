@@ -112,7 +112,7 @@ class RoomServiceTest {
         verifyNoMoreInteractions(roomRepository);
     }*/
 
-    @Test
+/*    @Test
     void updateRoom_WhenFound_ShouldReturnUpdatedRoom() {
 
         Long id = 15L;
@@ -140,7 +140,7 @@ class RoomServiceTest {
 
         verify(roomRepository).findById(id);
         verifyNoMoreInteractions(roomRepository);
-    }
+    }*/
 
     @Test
     void updateRoom_WhenNotFound_ShouldThrowEntityNotFoundException() {

@@ -187,7 +187,7 @@ class GroupServiceTest {
         when(departmentService.getReferenceById(dto.departmentId())).thenReturn(department);
         when(groupRepository.findById(groupId)).thenReturn(Optional.ofNullable(existing));
 
-        groupService.updateGroup(groupId, dto);
+        groupService.updateGroupDescription(groupId, dto);
 
         assertEquals(dto.groupName(), existing.getGroupName());
         assertEquals(department, existing.getDepartment());
@@ -213,7 +213,7 @@ class GroupServiceTest {
         when(groupRepository.findById(groupId)).thenReturn(Optional.empty());
         EntityNotFoundException ex = assertThrows(
                 EntityNotFoundException.class,
-                () -> groupService.updateGroup(groupId, dto)
+                () -> groupService.updateGroupDescription(groupId, dto)
         );
         assertTrue(ex.getMessage().contains("Group with ID " + groupId + " not found"));
         verify(groupRepository).findById(groupId);
