@@ -17,15 +17,13 @@ public class StaffService {
 
     private final CourseService courseService;
 
-    private final CourseMapper courseMapper;
-
     private final TeacherService teacherService;
-    private final TeacherMapper teacherMapper;
 
     private final GroupService groupService;
 
     private final StudentService studentService;
-    private final GroupMapper groupMapper;
+    private final DepartmentService departmentService;
+
 
 
     public StaffService(AuditLogService auditLogService,
@@ -35,15 +33,15 @@ public class StaffService {
                         TeacherMapper teacherMapper,
                         GroupService groupService,
                         StudentService studentService,
-                        GroupMapper groupMapper) {
+                        GroupMapper groupMapper,
+                        DepartmentService departmentService) {
         this.auditLogService = auditLogService;
         this.courseService = courseService;
-        this.courseMapper = courseMapper;
         this.teacherService = teacherService;
-        this.teacherMapper = teacherMapper;
         this.groupService = groupService;
         this.studentService = studentService;
-        this.groupMapper = groupMapper;
+        this.departmentService = departmentService;
+
     }
 
     public Page<AuditDto> getHistory(Pageable pageable) {
@@ -59,7 +57,7 @@ public class StaffService {
     }
 
     public Page<DepartmentViewDto> findAllDepartmentDtos(Pageable pageable) {
-        return findAllDepartmentDtos(pageable);
+        return departmentService.findAllDepartmentDtos(pageable);
     }
 
     public void createNewCourse(CourseFormDto dto) {
