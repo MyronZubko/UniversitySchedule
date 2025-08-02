@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
@@ -74,7 +75,7 @@ public class StudentService {
         return studentMapper.toDtoPage(findAllStudent(pageable));
     }
 
-    public StudentViewDto findStudentDtoById(Long studentId) {
+    public StudentViewDto findStudentViewDtoById(Long studentId) {
         return studentMapper.toDto(findById(studentId));
 
     }
@@ -93,6 +94,10 @@ public class StudentService {
 
     public Page<CourseViewDto> findAllCourseDtosByStudentId(Long studentId, Pageable pageable) {
         return courseMapper.toDtoPage(studentRepository.findCoursesByStudentId(studentId, pageable));
+    }
+
+    public StudentUpdateDto findStudentUpdateDto(Long studentId){
+        return studentMapper.toStudentUpdateDto(findById(studentId));
     }
 
     @Transactional
@@ -124,13 +129,13 @@ public class StudentService {
 
 
     @Transactional
-    @Secured("ROLE_ADMIN")
-    public void updateStudent(Long id, Student updateStudent) {
+    @Secured({"ROLE_ADMIN","ROLE_STAFF"})
+    public void updateStudent(Long id, StudentUpdateDto dto) {
         Student existing = findById(id);
-        existing.setFirstName(updateStudent.getFirstName());
-        existing.setLastName(updateStudent.getLastName());
-        existing.setGroup(updateStudent.getGroup());
-        existing.setUserName(updateStudent.getUserName());
+        Group group = groupService.getReferenceById(dto.groupId());
+        existing.setFirstName(dto.firstName());
+        existing.setLastName(dto.firstName());
+        existing.setGroup(group);
         try {
             studentRepository.save(existing);
             logSuccess(id, "update");

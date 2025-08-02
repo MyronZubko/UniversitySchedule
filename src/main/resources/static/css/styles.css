@@ -576,7 +576,8 @@ position: fixed;
 .create-schedule,
 .edit-course,
 .create-user,
-.assign-student
+.assign-student,
+.edit-student
 {
     max-width: 400px;
     margin: 150px auto;
@@ -601,7 +602,9 @@ position: fixed;
 .edit-course input[type="text"],
 .create-user input[type="text"],
 .create-user input[type="password"],
-.assign-student input[type="number"]
+.assign-student input[type="number"],
+.edit-student input[type="text"],
+.edit-student input[type="number"]
 {
     width: 100%;
     font-size: 1rem;
@@ -618,7 +621,8 @@ position: fixed;
 .create-schedule button,
 .edit-course button,
 .create-user button,
-.assign-student button
+.assign-student button,
+.edit-student button
  {
     padding: 10 px;
     margin-top: 30px;
@@ -660,7 +664,9 @@ position: fixed;
 }
 
 .container-course,
-.container-group {
+.container-group,
+.container-student{
+
 position: fixed;
     width: 50%;
     top: 150px;

@@ -40,7 +40,7 @@ public class StudentController {
     public String studentHome(@AuthenticationPrincipal UserPrincipal principal,
                               Model model) {
 
-        model.addAttribute("student", studentService.findStudentDtoById(principal.getId()));
+        model.addAttribute("student", studentService.findStudentViewDtoById(principal.getId()));
 
         return "student/student-page";
     }

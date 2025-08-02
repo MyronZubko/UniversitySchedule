@@ -103,6 +103,25 @@ public class StaffService {
         groupService.changeAcademicAdvisor(groupId, teacherId);
     }
 
+    public StudentViewDto findStudentViewDtoById(Long studentId){
+        return studentService.findStudentViewDtoById(studentId);
+    }
+    public StudentUpdateDto findStudentUpdateDto(Long studentId){
+        return studentService.findStudentUpdateDto(studentId);
+    }
+
+    public Page<CourseViewDto> findAllCourseDtosByStudentId(Long studentId, Pageable pageable){
+        return studentService.findAllCourseDtosByStudentId(studentId, pageable);
+    }
+
+    public Page<GroupViewDto> findAllGroupDtos(Pageable pageable) {
+        return groupService.findAllGroupDtos(pageable);
+    }
+
+    public void  updateStudentDescription(Long id, StudentUpdateDto dto){
+        studentService.updateStudent(id, dto);
+    }
+
 
 
 }

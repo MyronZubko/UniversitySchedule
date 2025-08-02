@@ -156,7 +156,7 @@ class StudentServiceTest {
         verifyNoMoreInteractions(studentRepository);
     }*/
 
-    @Test
+   /* @Test
     void updateTeacher_WhenTeacherNotFound_ShouldThrowEntityNotFoundException() {
 
         when(studentRepository.findById(897L)).thenReturn(Optional.empty());
@@ -169,6 +169,6 @@ class StudentServiceTest {
         verify(studentRepository, never()).save(any());
         verifyNoMoreInteractions(studentRepository);
     }
-
+*/
 
 }

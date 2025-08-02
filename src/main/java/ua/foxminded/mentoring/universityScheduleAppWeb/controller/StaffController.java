@@ -186,4 +186,45 @@ public class StaffController {
     }
 
 
+    @GetMapping("/student/description")
+    public String showStudentDescription(@RequestParam("studentId") Long studentId,
+                                         Model model){
+        StudentViewDto student = staffService.findStudentViewDtoById(studentId);
+        model.addAttribute("student", student);
+        return "staff/student/description";
+
+    }
+
+    @GetMapping("/student/courses")
+    public String showStudentCourses(@RequestParam("studentId") Long studentId, Pageable pageable, Model model) {
+
+        Page<CourseViewDto> page = staffService.findAllCourseDtosByStudentId(studentId, pageable);
+
+        model.addAttribute("studentId", studentId);
+        model.addAttribute("courses", page);
+
+        return "student/courses";
+
+    }
+
+    @GetMapping("/student/edit-description")
+    public String showEditStudentDescription(@RequestParam("studentId") Long studentId, Model model,
+                                             Pageable pageable){
+
+        StudentUpdateDto dto = staffService.findStudentUpdateDto(studentId);
+        Page<GroupViewDto> groups = staffService.findAllGroupDtos(pageable);
+        model.addAttribute("studentId", studentId);
+        model.addAttribute("studentUpdateDto", dto);
+        model.addAttribute("groups", groups);
+
+        return "/staff/student/edit-description";
+    }
+
+    @PostMapping("/student/edit-description")
+    public String editStudentDescription(@RequestParam("studentId") Long studentId,
+                                         @ModelAttribute("studentUpdateDto") StudentUpdateDto dto){
+        staffService.updateStudentDescription(studentId,dto);
+        return "redirect:/staff/staff-home";
+    }
+
 }
