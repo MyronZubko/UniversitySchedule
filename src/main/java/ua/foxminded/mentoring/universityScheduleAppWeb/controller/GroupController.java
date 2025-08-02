@@ -46,7 +46,7 @@ public class GroupController {
         Page<StudentViewDto> page = studentService.findAllStudentDtosByGroup(groupId, pageable);
 
         model.addAttribute("groupId", groupId);
-        model.addAttribute("students", page.getContent());
+        model.addAttribute("students", page);
         model.addAttribute("page", page);
         return "group/students";
     }

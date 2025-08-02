@@ -6,7 +6,7 @@
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
-<a th:href="@{/groups}" class="btn-secondary">Back to groups</a>
+<a th:href="@{/group/group-page(groupId=${groupId})}" class="btn-secondary">Back to group</a>
 
 <div class="container">
     <h2>All Students</h2>
