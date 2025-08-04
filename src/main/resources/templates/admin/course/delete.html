@@ -1,10 +1,9 @@
-<!-- fragments/delete-group.html -->
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
-<div th:fragment="delete-course(courseId)"
+<div th:fragment="delete(courseId)"
      class="delete-course">
-    <form th:action="@{/admin/course/delete-course}" method="post"
+    <form th:action="@{/admin/course/delete}" method="post"
           onsubmit="return confirm('Are you sure you want to delete this course?');"
           sec:authorize="hasRole('ADMIN')">
 

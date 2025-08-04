@@ -22,7 +22,7 @@
 
 <a th:href="@{/groups}" class="btn-secondary">Back to Group</a>
 
-<div th:replace="admin/group/delete-group :: delete-group-btn(${group.id})"></div>
+<div th:replace="admin/group/delete :: delete-group-btn(${group.id})"></div>
 
 <a sec:authorize="hasRole('STAFF')" th:href="@{/staff/group/add-student-to-group(groupId=${group.id})}"
    class="btn-add-student-to-group">

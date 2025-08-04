@@ -72,9 +72,9 @@ class AdminControllerTest {
 
         when(adminService.findAllRoleDtos(any(Pageable.class))).thenReturn(pageRole);
 
-        mockMvc.perform(get("/admin/user/create-user"))
+        mockMvc.perform(get("/admin/user/create"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("admin/user/create-user"))
+                .andExpect(view().name("admin/user/create"))
                 .andExpect(model().attributeExists( "userCreateDto","rolesPage"))
                 .andExpect(model().attribute("rolesPage", pageRole))
                 .andExpect(model().attribute("userCreateDto", dto ));
@@ -91,7 +91,7 @@ class AdminControllerTest {
                 .build();
 
 
-        mockMvc.perform(post("/admin/user/create-user")
+        mockMvc.perform(post("/admin/user/create")
                         .with(csrf())
                         .param("userName", "Tralalelo")
                         .param("password", "Trulala")
@@ -114,9 +114,9 @@ class AdminControllerTest {
 
         when(adminService.findAllDepartmentDtos(any(Pageable.class))).thenReturn(page);
 
-        mockMvc.perform(get("/admin/course/create-course"))
+        mockMvc.perform(get("/admin/course/create"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("admin/course/create-course"))
+                .andExpect(view().name("admin/course/create"))
                 .andExpect(model().attributeExists("courseFormDto", "departmentsPage"))
                 .andExpect(model().attribute("departmentsPage", page));
 
@@ -134,7 +134,7 @@ class AdminControllerTest {
                 .teacherInstructor(Collections.emptySet())
                 .build();
 
-        mockMvc.perform(post("/admin/course/create-course")
+        mockMvc.perform(post("/admin/course/create")
                         .with(csrf())
                         .param("courseName", "Drive")
                         .param("courseDescription", "Safety Drive")

@@ -4,7 +4,7 @@
 <body>
 <div th:fragment="delete-group-btn(groupId)"
         class="delete-group-btn">
-    <form th:action="@{/admin/group/delete-group}" method="post"
+    <form th:action="@{/admin/group/delete}" method="post"
           onsubmit="return confirm('Are you sure you want to delete this group?');"
           sec:authorize="hasRole('ADMIN')">
 

@@ -7,7 +7,7 @@
 <div th:replace="~{fragments/header :: siteHeader('Create New User')}"></div>
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 <div class="create-user">
-    <form th:action="@{/admin/user/create-user}" th:object="${userCreateDto}" method="post">
+    <form th:action="@{/admin/user/create}" th:object="${userCreateDto}" method="post">
         <div th:replace="fragments/csrf :: csrf-token"></div>
 
         <label>User name:</label>

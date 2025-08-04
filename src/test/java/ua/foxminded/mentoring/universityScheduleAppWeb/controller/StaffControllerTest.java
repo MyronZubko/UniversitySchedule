@@ -113,9 +113,9 @@ class StaffControllerTest {
         when(staffService.findAllDepartmentDtos(any(Pageable.class))).thenReturn(departmentsPage);
         when(staffService.findAllTeacherDtos(any(Pageable.class))).thenReturn(teachersPage);
 
-        mockMvc.perform(get("/staff/group/create-group"))
+        mockMvc.perform(get("/staff/group/create"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("staff/group/create-group"))
+                .andExpect(view().name("staff/group/create"))
                 .andExpect(model().attributeExists("groupFormDto"))
                 .andExpect(model().attributeExists("departmentsPage"))
                 .andExpect(model().attributeExists("teachersPage"))
@@ -133,7 +133,7 @@ class StaffControllerTest {
     void createGroup_ShouldCreateAndRedirect() throws Exception {
         GroupFormDto dto = GroupTestDataFactory.randomGroupFormDto();
 
-        mockMvc.perform(post("/staff/group/create-group")
+        mockMvc.perform(post("/staff/group/create")
                         .with(csrf())
                         .param("groupFormDto.groupName", dto.groupName())
                         .param("groupFormDto.departmentId", dto.departmentId().toString())

@@ -63,10 +63,10 @@ public class GroupControllerTest {
         GroupViewDto dto = groupTestDataFactory.randomGroupViewDto();
         when(groupService.findGroupViewDtoById(any(Long.class))).thenReturn(dto);
 
-        mockMvc.perform(get("/group/group-page")
+        mockMvc.perform(get("/group/page")
                         .param("groupId", String.valueOf(dto.id())))
                 .andExpect(status().isOk())
-                .andExpect(view().name("group/group-page"))
+                .andExpect(view().name("group/page"))
                 .andExpect(model().attributeExists("group"))
                 .andExpect(model().attribute("group", dto));
         verify(groupService).findGroupViewDtoById(any(Long.class));

@@ -31,56 +31,56 @@ public class AdminController {
         return "admin/dashboard";
     }
 
-    @GetMapping("/user/create-user")
+    @GetMapping("/user/create")
     public String showCreateUserForm(Model model, Pageable pageable) {
         model.addAttribute("userCreateDto", new UserCreateDto.Builder().build());
         model.addAttribute("rolesPage",adminService.findAllRoleDtos(pageable));
-        return "admin/user/create-user";
+        return "admin/user/create";
     }
 
-    @PostMapping("/user/create-user")
+    @PostMapping("/user/create")
     public String createUser(@ModelAttribute("userCreateDto") UserCreateDto dto) {
         adminService.createNewUser(dto);
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/student/create-student")
+    @GetMapping("/student/create")
     public String showCreateStudentForm(Model model, Pageable pageable) {
         model.addAttribute("studentDto", new StudentFormDto.Builder().build());
         model.addAttribute("groupsPage", adminService.findAllGroupDtos(pageable));
-        return "admin/student/create-student";
+        return "admin/student/create";
     }
 
-    @PostMapping("/student/create-student")
+    @PostMapping("/student/create")
     public String createStudent(@ModelAttribute("studentDto") StudentFormDto dto) {
         adminService.createNewStudent(dto);
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/teacher/create-teacher")
+    @GetMapping("/teacher/create")
     public String showCreateTeacherForm(Model model) {
         model.addAttribute("teacherCreationDto", new TeacherFormDto.Builder().build());
         model.addAttribute("departmentsPage",
                 adminService.findAllDepartmentDtos(PageRequest.of(0, 10)));
-        return "admin/teacher/create-teacher";
+        return "admin/teacher/create";
     }
 
-    @PostMapping("/teacher/create-teacher")
+    @PostMapping("/teacher/create")
     public String createTeacher(@ModelAttribute("teacherCreationDto") TeacherFormDto dto) {
         adminService.createNewTeacher(dto);
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/course/create-course")
+    @GetMapping("/course/create")
     @PreAuthorize("hasRole('ADMIN')")
     public String showCreateCourseForm(Model model, Pageable pageable) {
         model.addAttribute("courseFormDto", new CourseFormDto.Builder().build());
         model.addAttribute("departmentsPage",
                 adminService.findAllDepartmentDtos(pageable));
-        return "admin/course/create-course";
+        return "admin/course/create";
     }
 
-    @PostMapping("/course/create-course")
+    @PostMapping("/course/create")
     @PreAuthorize("hasRole('ADMIN')")
     public String createCourse(@ModelAttribute("courseFormDto") CourseFormDto dto) {
         adminService.createNewCourse(dto);
@@ -136,30 +136,30 @@ public class AdminController {
     }
 
 
-    @GetMapping("/department/create-department")
+    @GetMapping("/department/create")
     public String showCreateDepartmentForm(Model model) {
         model.addAttribute("departmentFormDto",
                 new DepartmentFormDto.Builder().build());
-        return "admin/department/create-department";
+        return "admin/department/create";
     }
 
-    @PostMapping("/department/create-department")
+    @PostMapping("/department/create")
     public String createDepartment(@ModelAttribute("departmentFormDto") DepartmentFormDto dto) {
         adminService.createNewDepartment(dto);
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/group/create-group")
+    @GetMapping("/group/create")
     public String showCreateGroupForm(Model model, Pageable pageable) {
         model.addAttribute("groupFormDto", new GroupFormDto.Builder().build());
         model.addAttribute("departmentsPage",
                 adminService.findAllDepartmentDtos(pageable));
         model.addAttribute("teachersPage",
                 adminService.findAllTeacherDtosWithoutGroup(pageable));
-        return "admin/group/create-group";
+        return "admin/group/create";
     }
 
-    @PostMapping("/group/create-group")
+    @PostMapping("/group/create")
     public String createGroup(@ModelAttribute("groupFormDto") GroupFormDto dto) {
         adminService.createNewGroup(dto);
         return "redirect:/admin/dashboard";
@@ -167,19 +167,19 @@ public class AdminController {
 
 
 
-    @GetMapping("/room/create-room")
+    @GetMapping("/room/create")
     public String showCreateRoomForm(Model model) {
         model.addAttribute("roomFormDto", new RoomFormDto.Builder().build());
-        return "admin/room/create-room";
+        return "admin/room/create";
     }
 
-    @PostMapping("/room/create-room")
+    @PostMapping("/room/create")
     public String createRoom(@ModelAttribute("roomFormDto") RoomFormDto dto) {
         adminService.createNewRoom(dto);
         return "redirect:/admin/dashboard";
     }
 
-    @GetMapping("/schedule/create-schedule")
+    @GetMapping("/schedule/create")
     public String showCreateScheduleForm(Model model) {
         model.addAttribute("scheduleFormDto", new ScheduleFormDto.Builder().build());
         model.addAttribute("groupsPage",
@@ -190,10 +190,10 @@ public class AdminController {
                 adminService.findAllTeacherDtos(PageRequest.of(0, 10)));
         model.addAttribute("roomsPage",
                 adminService.findAllRoomDtos(PageRequest.of(0, 10)));
-        return "admin/schedule/create-schedule";
+        return "admin/schedule/create";
     }
 
-    @PostMapping("/schedule/create-schedule")
+    @PostMapping("/schedule/create")
     public String createSchedule(@ModelAttribute("scheduleFormDto") ScheduleFormDto dto) {
         adminService.registerNewSchedule(dto);
         return "redirect:/admin/dashboard";

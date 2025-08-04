@@ -7,7 +7,7 @@
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
-<a th:href="@{/course-page/{id}(id=${courseId})}" class="btn-secondary">Back to Course</a>
+<a th:href="@{/course/{id}(id=${courseId})}" class="btn-secondary">Back to Course</a>
 <div class="assign-student">
 
   <form th:action="@{/staff/course/assign-student-to-course/{id}(id=${courseId})}" method="post">

@@ -31,16 +31,16 @@ public class StaffController {
     }
 
 
-    @GetMapping("/course/create-course")
+    @GetMapping("/course/create")
     @PreAuthorize("hasRole('STAFF')")
     public String showCreateCourseForm(Model model, Pageable pageable) {
         model.addAttribute("courseFormDto", new CourseFormDto.Builder().build());
         model.addAttribute("departmentsPage",
                 staffService.findAllDepartmentDtos(pageable));
-        return "staff/course/create-course";
+        return "staff/course/create";
     }
 
-    @PostMapping("/staff/course/create-course")
+    @PostMapping("/course/create")
     @PreAuthorize("hasRole('STAFF')")
     public String createCourse(@ModelAttribute("courseFormDto") CourseFormDto dto) {
         staffService.createNewCourse(dto);
@@ -110,17 +110,17 @@ public class StaffController {
         return "redirect:/staff/home";
     }
 
-    @GetMapping("/group/create-group")
+    @GetMapping("/group/create")
     public String showCreateGroupForm(Model model, Pageable pageable) {
         model.addAttribute("groupFormDto", new GroupFormDto.Builder().build());
         model.addAttribute("departmentsPage",
                 staffService.findAllDepartmentDtos(pageable));
         model.addAttribute("teachersPage",
                 staffService.findAllTeacherDtosWithoutGroup(pageable));
-        return "staff/group/create-group";
+        return "staff/group/create";
     }
 
-    @PostMapping("/group/create-group")
+    @PostMapping("/group/create")
     public String createGroup(@ModelAttribute("groupFormDto") GroupFormDto dto) {
         staffService.createNewGroup(dto);
         return "redirect:/home";

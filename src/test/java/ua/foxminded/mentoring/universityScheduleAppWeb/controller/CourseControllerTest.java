@@ -90,9 +90,9 @@ class CourseControllerTest {
                         .build();
 
         when(adminService.findCourseFormDtoById(any(Long.class))).thenReturn(dto);
-        mockMvc.perform(get("/course-page/1"))
+        mockMvc.perform(get("/course/1"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("course-page"))
+                .andExpect(view().name("course"))
                 .andExpect(model().attributeExists("course"))
                 .andExpect(model().attribute("course", dto));
 
@@ -106,7 +106,7 @@ class CourseControllerTest {
         when(adminService.findCourseFormDtoById(id))
                 .thenThrow(new EntityNotFoundException("Course with id " + id + " not found"));
 
-        mockMvc.perform(get("/course-page/{id}", id))
+        mockMvc.perform(get("/course/{id}", id))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/courses"))
                 .andExpect(flash().attribute("error", "Course with id " + id + " not found"));

@@ -7,7 +7,7 @@
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 
 <div class="create-course">
-    <form th:action="@{/admin/course/create-course}" th:object="${courseFormDto}" method="post">
+    <form th:action="@{/admin/course/create}" th:object="${courseFormDto}" method="post">
         <div th:replace="fragments/csrf :: csrf-token"></div>
         <label>Course Name:</label>
         <input type="text" th:field="*{courseName}" required/><br/>

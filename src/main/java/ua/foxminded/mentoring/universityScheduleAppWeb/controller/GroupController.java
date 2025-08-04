@@ -34,11 +34,11 @@ public class GroupController {
         return "groups";
     }
 
-    @GetMapping("/group/group-page")
+    @GetMapping("/group/page")
     public String showGroupPage(@RequestParam("groupId") Long groupId,
                                 Model model){
         model.addAttribute("group", groupService.findGroupViewDtoById(groupId));
-        return "group/group-page";
+        return "group/page";
     }
 
     @GetMapping("/group/students")

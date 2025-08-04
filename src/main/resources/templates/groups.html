@@ -21,7 +21,7 @@
             <tbody>
                 <tr th:each="group : ${groups}">
                     <td th:text="${group.id}">1</td>
-                    <td><a th:href="@{/group/group-page(groupId=${group.id})}"
+                    <td><a th:href="@{/group/page(groupId=${group.id})}"
                            th:text="${group.groupName}"> Group XX-11</a></td>
                     <td th:text="${group.teacherId}">Teacher</td>
                     <td th:text="${group.departmentId}">Department</td>
