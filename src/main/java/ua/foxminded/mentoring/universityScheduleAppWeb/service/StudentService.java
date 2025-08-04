@@ -83,9 +83,16 @@ public class StudentService {
     public Page<Student> findAllStudentByGroup(Long groupId, Pageable pageable) {
         return studentRepository.findAllByGroup(groupId, pageable);
     }
+    public Page<Student> findAllStudentByCourse(Long courseId, Pageable pageable){
+        return studentRepository.findAllByCourse(courseId, pageable);
+    }
 
     public Page<StudentViewDto> findAllStudentDtosByGroup(Long groupId, Pageable pageable) {
         return studentMapper.toDtoPage(findAllStudentByGroup(groupId, pageable));
+    }
+
+    public Page<StudentViewDto> findAllStudentDtosByCourse(Long courseId, Pageable pageable){
+        return studentMapper.toDtoPage(findAllStudentByCourse(courseId,pageable));
     }
 
     public List<Student> findByCoursesId(Long courseId) {
