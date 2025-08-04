@@ -33,14 +33,6 @@ public class CustomUserDetailsService implements UserDetailsService {
                 .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName()))
                 .collect(Collectors.toSet());
 
-        return org.springframework.security.core.userdetails.User
-                .withUsername(user.getUserName())
-                .password(user.getPassword())
-                .authorities(authorities)
-                .accountLocked(false)
-                .accountExpired(false)
-                .disabled(false)
-                .credentialsExpired(false)
-                .build();
+        return  UserPrincipal.from(user, authorities);
     }
 }

@@ -40,5 +40,16 @@ public class AuditLogService {
         return auditMapper.toDtoPage(page);
     }
 
+    public static String getPastTense(String action) {
+        return switch (action.toLowerCase()) {
+            case "delete" -> "deleted";
+            case "update" -> "updated";
+            case "create" -> "created";
+            case "enroll" -> "enrolled";
+            case "remove" -> "removed";
+            default -> action + "ed";
+        };
+    }
+
 
 }

@@ -98,11 +98,54 @@ table {
     text-align: center;
 }
 
-.login-logout:hover{
+.btn-student-courses{
+     position: fixed;
+     top: 250px;
+     right: 30px;
+     width: 100px;
+     background: rgba(128,128,128,0.8);
+     margin-bottom: 8px;
+     padding: 10px;
+     border-radius: 5px;
+     text-align: center;
+     display: inline-block;
+     border: none;
+     outline: none;
+     padding; 0;
+     margin: 0;
+     color: inherit;
+     font: inherit;
+     text-decoration: none;
+}
+
+
+.btn-student-schedule{
+     position: fixed;
+     top: 330px;
+     right: 30px;
+     width: 100px;
+     background: rgba(128,128,128,0.8);
+     margin-bottom: 8px;
+     padding: 10px;
+     border-radius: 5px;
+     text-align: center;
+     display: inline-block;
+     border: none;
+     outline: none;
+     padding; 0;
+     margin: 0;
+     color: inherit;
+     font: inherit;
+     text-decoration: none;
+}
+
+
+.login-logout:hover,
+.btn-student-courses:hover,
+.btn-student-schedule:hover{
     background: rgba(100,100,100,0.9);
     color: #fff;
 }
-
 
 
 .btn-secondary{
@@ -533,7 +576,8 @@ position: fixed;
 .create-schedule,
 .edit-course,
 .create-user,
-.assign-student
+.assign-student,
+.edit-student
 {
     max-width: 400px;
     margin: 150px auto;
@@ -558,7 +602,9 @@ position: fixed;
 .edit-course input[type="text"],
 .create-user input[type="text"],
 .create-user input[type="password"],
-.assign-student input[type="number"]
+.assign-student input[type="number"],
+.edit-student input[type="text"],
+.edit-student input[type="number"]
 {
     width: 100%;
     font-size: 1rem;
@@ -575,7 +621,8 @@ position: fixed;
 .create-schedule button,
 .edit-course button,
 .create-user button,
-.assign-student button
+.assign-student button,
+.edit-student button
  {
     padding: 10 px;
     margin-top: 30px;
@@ -617,7 +664,9 @@ position: fixed;
 }
 
 .container-course,
-.container-group {
+.container-group,
+.container-student{
+
 position: fixed;
     width: 50%;
     top: 150px;
@@ -625,4 +674,18 @@ position: fixed;
     transform: translateX(-50%);
     background-color: white;
     text-align: center;
+}
+
+.user-data{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: gray;
+    min-width: 200px;
+    max-width: 200px;
+    padding: 20px 30px;
+    font-size: 15px;
+    line-height: 1;
+    border-radius: 12px;
+    text-align: left;
 }

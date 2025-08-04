@@ -19,8 +19,10 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.TeacherRepository;
 
-import java.util.List;
 import java.util.Set;
+
+import static org.springframework.util.StringUtils.capitalize;
+import static ua.foxminded.mentoring.universityScheduleAppWeb.service.AuditLogService.getPastTense;
 
 @Service
 @Transactional(readOnly = true)
@@ -58,48 +60,48 @@ public class TeacherService {
         return teacherRepository.getReferenceById(teacherId);
     }
 
-    public Set<Teacher> findTeachersWithCourse(Set<Long> ids){
-        return teacherRepository.findByIdsWithCourses(ids);
-
-    }
 
     public Teacher findByFirstNameAndLastName(String firstName, String lastName) {
         return teacherRepository.findByFirstNameAndLastName(firstName, lastName)
-                .orElseThrow(() -> new EntityNotFoundException("Teacher with Name " + firstName + lastName + "not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Teacher with Name "
+                        + firstName + lastName + "not found"));
     }
 
     public Page<Teacher> findAllTeacher(Pageable pageable) {
         return teacherRepository.findAll(pageable);
     }
-    public List<Teacher> findAllTeachersAsList(){
-        return teacherRepository.findAll();
+
+    public Page<TeacherViewDto> findAllTeachersDto(Pageable pageable){
+        return findAllTeacher(pageable).map(teacherMapper::toDto);
     }
 
     public Page<Teacher> findAllTeacherWithoutGroup(Pageable pageable){
         return teacherRepository.findByIdsWithoutGroup(pageable);
     }
-    public List<Teacher> findByCoursesId(Long courseId) {
-        return teacherRepository.findByCoursesId(courseId);
+
+    public Page<TeacherViewDto> findAllTeacherDtosWithoutGroup(Pageable pageable){
+        return teacherMapper.toDtoPage(findAllTeacherWithoutGroup(pageable));
     }
 
-    public List<Teacher> findByCoursesCourseName(String courseName) {
-        return teacherRepository.findByCoursesCourseName(courseName);
+    @Transactional
+    @Secured("ROLE_ADMIN")
+    public void createTeacher(TeacherFormDto dto) {
+       Teacher teacher = prepareTeacher(dto);
+        try {
+            Teacher savedTeacher = teacherRepository.save(teacher);
+            logSuccess(savedTeacher.getId(), "create");
+        } catch (DataIntegrityViolationException ex) {
+            logFailure(dto.userName(), "create", ex);
+            throw ex;
+        }
     }
-
-    public List<Teacher> findByDepartmentId(Long departmentId) {
-        return teacherRepository.findByDepartmentId(departmentId);
-    }
-
-    public List<Teacher> findByDepartmentDepartmentName(String departmentName) {
-        return teacherRepository.findByDepartmentDepartmentName(departmentName);
-    }
-
-    public boolean existsByTeacherName(String firstName, String lastName) {
-        return teacherRepository.existsByFirstNameAndLastName(firstName, lastName);
-    }
-
-    public boolean existsByTeacherId(Long id) {
-        return teacherRepository.existsById(id);
+    private Teacher prepareTeacher(TeacherFormDto dto){
+        Department department = departmentService.getReferenceById(dto.departmentId());
+        Teacher teacher = teacherMapper.toEntity(dto, department);
+        Role teacherRole = roleService.getByName("TEACHER");
+        teacher.setRoles(Set.of(teacherRole));
+        teacher.setPassword(passwordEncoder.encode(teacher.getPassword()));
+        return teacher;
     }
 
     @Transactional
@@ -108,44 +110,19 @@ public class TeacherService {
 
         try {
             teacherRepository.deleteById(id);
-            logger.info("Teacher with ID {} successfully deleted.", id);
+            logSuccess(id, "delete");
         } catch (EmptyResultDataAccessException ex) {
             throw new EntityNotFoundException("Teacher with ID " + id + " not found");
         } catch (DataIntegrityViolationException ex) {
-            logger.error("Failed to delete teacher with ID '{}': {} ", id, ex.getMessage());
+           logFailure(id.toString(), "delete", ex);
             throw ex;
         }
     }
 
-
-
     @Transactional
     @Secured("ROLE_ADMIN")
-    public void createTeacher(TeacherFormDto dto) {
-
-        Department department = departmentService.getReferenceById(dto.departmentId());
-
-        Teacher teacher = teacherMapper.toEntity(dto, department);
-
-        Role teacherRole = roleService.getByName("TEACHER");
-        teacher.setRoles(Set.of(teacherRole));
-        teacher.setPassword(passwordEncoder.encode(teacher.getPassword()));
-        try {
-            Teacher savedTeacher = teacherRepository.save(teacher);
-            logger.info("Teacher with username {} successfully create.", savedTeacher.getUserName());
-            auditLogService.log("Create Teacher", "Teacher: " + savedTeacher.getUserName()
-                    ,"Successfully create" );
-
-        } catch (DataIntegrityViolationException ex) {
-            logger.error("Failed to create Teacher '{}': {}", teacher.getUserName(), ex.getMessage());
-            throw ex;
-        }
-    }
-    @Transactional
-    @Secured("ROLE_ADMIN")
-    public Teacher updateTeacher(Long id, Teacher updatedTeacher) {
-        Teacher existing = teacherRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Teacher with ID " + id + " not found"));
+    public void updateTeacher(Long id, Teacher updatedTeacher) {
+        Teacher existing = findById(id);
 
         existing.setFirstName(updatedTeacher.getFirstName());
         existing.setLastName(updatedTeacher.getLastName());
@@ -153,7 +130,31 @@ public class TeacherService {
         existing.setCourses(updatedTeacher.getCourses());
         existing.setUserName(updatedTeacher.getUserName());
 
-        return existing;
+        try{
+            teacherRepository.save(existing);
+            logSuccess(id, "update");
+        } catch (DataIntegrityViolationException ex){
+            logFailure(id.toString(), "update", ex);
+            throw ex;
+        }
+
+    }
+
+
+    private void logSuccess(Long id, String action) {
+        logger.info("Teacher with ID {} successfully {}.", id, action);
+        auditLogService.log(
+                capitalize(action) + " Teacher",
+                "Teacher ID " + id,
+                "Successfully " + getPastTense(action));
+    }
+
+    private void logFailure(String identifier, String action, Exception ex) {
+        logger.error("Failed to {} teacher with ID {}: {} ", action, identifier, ex.getMessage());
+        auditLogService.log(
+                capitalize(action) + " Teacher",
+                "Teacher ID " + identifier,
+                "Failure " + getPastTense(action));
 
     }
 

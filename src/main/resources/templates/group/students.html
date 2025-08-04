@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
 <div th:replace="fragments/head :: head('List of Students')"></div>
 <body class="students-page">
 <div th:replace="~{fragments/header :: siteHeader('Students')}"></div>
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
-<a th:href="@{/groups}" class="btn-secondary">Back to groups</a>
+<a th:href="@{/group/group-page(groupId=${groupId})}" class="btn-secondary">Back to group</a>
 
 <div class="container">
     <h2>All Students</h2>
@@ -20,7 +22,14 @@
         </thead>
         <tbody>
         <tr th:each="student : ${students.content}">
-            <td th:text="${student.id}">1</td>
+            <td>
+                <span sec:authorize="hasRole('STAFF')">
+                     <a th:href="@{/staff/student/description(studentId=${student.id})}"
+                         th:text="${student.id}">1
+                     </a>
+                 </span>
+                <span sec:authorize="!hasRole('STAFF')" th:text="${student.id}">1</span>
+            </td>
             <td th:text="${student.firstName}">FirstName</td>
             <td th:text="${student.lastName}">LastName</td>
         </tr>

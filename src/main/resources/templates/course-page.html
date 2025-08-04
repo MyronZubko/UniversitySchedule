@@ -36,5 +36,6 @@
 
 <div sec:authorize="hasRole('STAFF')" th:replace="fragments/remove-student-from-course-btn :: remove-student-from-course-btn(course=${course})"></div>
 
+<a sec:authorize="hasRole('STAFF')" th:href="@{/course/students(courseId=${course.id})}" class="btn-list-students">List of Students</a>
 </body>
 </html>

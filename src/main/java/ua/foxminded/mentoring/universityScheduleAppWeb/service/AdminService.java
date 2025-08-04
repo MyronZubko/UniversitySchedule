@@ -4,10 +4,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
-import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.*;
 
 import java.util.Set;
 
@@ -22,17 +18,11 @@ public class AdminService {
     private final CourseService courseService;
     private final RoomService roomService;
     private final ScheduleService scheduleService;
-    private final GroupMapper groupMapper;
-    private final DepartmentMapper departmentMapper;
-    private final TeacherMapper teacherMapper;
-    private final CourseMapper courseMapper;
-    private final RoomMapper roomMapper;
-    private final RoleService roleService;
-    private final RoleMapper roleMapper;
-    private final UserService userService;
-    private final UserMapper userMapper;
 
-    ;
+    private final RoleService roleService;
+
+    private final UserService userService;
+
 
     public AdminService(AuditLogService auditLogService,
                         StudentService studentService,
@@ -42,14 +32,7 @@ public class AdminService {
                         CourseService courseService,
                         RoomService roomService,
                         ScheduleService scheduleService,
-                        GroupMapper groupMapper,
-                        DepartmentMapper departmentMapper,
-                        TeacherMapper teacherMapper,
-                        CourseMapper courseMapper,
-                        RoomMapper roomMapper,
                         RoleService roleService,
-                        RoleMapper roleMapper,
-                        UserMapper userMapper,
                         UserService userService) {
         this.auditLogService = auditLogService;
         this.studentService = studentService;
@@ -59,14 +42,7 @@ public class AdminService {
         this.courseService = courseService;
         this.roomService = roomService;
         this.scheduleService = scheduleService;
-        this.groupMapper = groupMapper;
-        this.departmentMapper = departmentMapper;
-        this.teacherMapper = teacherMapper;
-        this.courseMapper = courseMapper;
-        this.roomMapper = roomMapper;
         this.roleService = roleService;
-        this.roleMapper = roleMapper;
-        this.userMapper = userMapper;
         this.userService = userService;
     }
 
@@ -74,16 +50,16 @@ public class AdminService {
         return auditLogService.getHistory(pageable);
     }
 
-    public Page<GroupViewDto> findAllGroups(Pageable pageable) {
-        return groupMapper.toDtoPage(groupService.findAllGroups(pageable));
+    public Page<GroupViewDto> findAllGroupDtos(Pageable pageable) {
+        return groupService.findAllGroupDtos(pageable);
     }
 
-    public StudentViewDto registerNewStudent(StudentFormDto dto) {
-        return studentService.convertAndSaveStudent(dto);
+    public void createNewStudent(StudentFormDto dto) {
+        studentService.createStudent(dto);
     }
 
-    public Page<DepartmentViewDto> findAllDepartments(Pageable pageable) {
-        return departmentMapper.toDtoPage(departmentService.findAllDepartment(pageable));
+    public Page<DepartmentViewDto> findAllDepartmentDtos(Pageable pageable) {
+        return departmentService.findAllDepartmentDtos(pageable);
     }
 
     public void createNewTeacher(TeacherFormDto dto) {
@@ -94,43 +70,40 @@ public class AdminService {
         courseService.createCourse(dto);
     }
 
-    public DepartmentViewDto registerNewDepartment(DepartmentFormDto dto) {
-        Department department = departmentMapper.toEntity(dto);
-        Department savedDepartment = departmentService.createDepartment(department);
-        return departmentMapper.toDto(savedDepartment);
+    public void createNewDepartment(DepartmentFormDto dto) {
+        departmentService.createDepartment(dto);
     }
 
-    public Page<TeacherViewDto> findAllTeachers(Pageable pageable) {
-        return teacherMapper.toDtoPage(teacherService.findAllTeacher(pageable));
+    public Page<TeacherViewDto> findAllTeacherDtos(Pageable pageable) {
+        return teacherService.findAllTeachersDto(pageable);
     }
 
     public void createNewGroup(GroupFormDto dto) {
         groupService.createGroup(dto);
 
     }
-
-    public RoomViewDto registerNewRoom(RoomFormDto dto) {
-        Room room = roomMapper.toEntity(dto);
-        Room savedRoom = roomService.createRoom(room);
-        return roomMapper.toDto(savedRoom);
+    public Page<TeacherViewDto> findAllTeacherDtosWithoutGroup(Pageable pageable){
+        return teacherService.findAllTeacherDtosWithoutGroup(pageable);
     }
 
-    public Page<CourseViewDto> findAllCourses(Pageable pageable) {
-        return courseMapper.toDtoPage(courseService.findAll(pageable));
+    public void createNewRoom(RoomFormDto dto) {
+        roomService.createRoom(dto);
+    }
+
+    public Page<CourseViewDto> findAllCourseDto(Pageable pageable) {
+        return courseService.findAllCoursesDtos(pageable);
     }
 
     public void deleteCourseById(Long id) {
         courseService.deleteCourseById(id);
     }
 
-    public CourseFormDto findCourseById(Long id) {
-        Course course = courseService.findByIdWithTeacher(id);
-        return courseMapper.toFormDto(course);
+    public CourseFormDto findCourseFormDtoById(Long id) {
+        return courseService.findCourseFormDtoById(id);
     }
 
-    public CourseUpdateDto findCourseByIdUpdate(Long id) {
-        Course course = courseService.findByIdWithTeacher(id);
-        return courseMapper.toUpdateDto(course);
+    public CourseUpdateDto findCourseUpdateDtoById(Long id) {
+        return courseService.findCourseUpdateDtoById(id);
     }
 
     public void updateCourseDescriptionById(Long id, CourseUpdateDto dto) {
@@ -142,16 +115,16 @@ public class AdminService {
     }
 
 
-    public Page<RoomViewDto> findAllRooms(Pageable pageable) {
-        return roomMapper.toDtoPage(roomService.findAllRooms(pageable));
+    public Page<RoomViewDto> findAllRoomDtos(Pageable pageable) {
+        return roomService.findAllRoomDtos(pageable);
     }
 
     public ScheduleFormDto registerNewSchedule(ScheduleFormDto dto) {
         return scheduleService.convertAndSaveSchedule(dto);
     }
 
-    public Page<RoleFormDto> findAllRoles(Pageable pageable) {
-        return roleMapper.toDtoPage(roleService.findAll(pageable));
+    public Page<RoleFormDto> findAllRoleDtos(Pageable pageable) {
+        return roleService.findAllRolesDtos(pageable);
     }
 
     public void createNewUser(UserCreateDto dto) {

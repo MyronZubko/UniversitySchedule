@@ -78,23 +78,7 @@ class GroupServiceTest {
         verifyNoMoreInteractions(groupRepository);
     }
 
-    @Test
-    void existsById_ShouldReturnTrue_WhenExists() {
-        Long id = 10L;
-        when(groupRepository.existsById(id)).thenReturn(true);
-        assertTrue(groupService.existsById(id));
-        verify(groupRepository).existsById(id);
-        verifyNoMoreInteractions(groupRepository);
-    }
 
-    @Test
-    void existsById_ShouldReturnFalse_WhenNotExists() {
-        Long id = 12L;
-        when(groupRepository.existsById(id)).thenReturn(false);
-        assertFalse(groupService.existsById(id));
-        verify(groupRepository).existsById(id);
-        verifyNoMoreInteractions(groupRepository);
-    }
 
     @Test
     void createGroup_ShouldReturnSavedGroup() {
@@ -203,7 +187,7 @@ class GroupServiceTest {
         when(departmentService.getReferenceById(dto.departmentId())).thenReturn(department);
         when(groupRepository.findById(groupId)).thenReturn(Optional.ofNullable(existing));
 
-        groupService.updateGroup(groupId, dto);
+        groupService.updateGroupDescription(groupId, dto);
 
         assertEquals(dto.groupName(), existing.getGroupName());
         assertEquals(department, existing.getDepartment());
@@ -229,7 +213,7 @@ class GroupServiceTest {
         when(groupRepository.findById(groupId)).thenReturn(Optional.empty());
         EntityNotFoundException ex = assertThrows(
                 EntityNotFoundException.class,
-                () -> groupService.updateGroup(groupId, dto)
+                () -> groupService.updateGroupDescription(groupId, dto)
         );
         assertTrue(ex.getMessage().contains("Group with ID " + groupId + " not found"));
         verify(groupRepository).findById(groupId);

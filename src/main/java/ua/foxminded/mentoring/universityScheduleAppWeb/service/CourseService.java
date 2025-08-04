@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
@@ -20,9 +21,11 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.CourseRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 
-import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import static org.springframework.util.StringUtils.capitalize;
+import static ua.foxminded.mentoring.universityScheduleAppWeb.service.AuditLogService.getPastTense;
 
 @Service
 @Transactional(readOnly = true)
@@ -57,8 +60,8 @@ public class CourseService {
         return courseRepository.findAll(pageable);
     }
 
-    public List<Course> findAll() {
-        return courseRepository.findAll();
+    public Page<CourseViewDto> findAllCoursesDtos(Pageable pageable){
+        return courseMapper.toDtoPage(findAll(pageable));
     }
 
     public Course findById(Long id) {
@@ -71,61 +74,54 @@ public class CourseService {
                 .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
     }
 
+    public CourseUpdateDto findCourseUpdateDtoById(Long courseId){
+        return courseMapper.toUpdateDto(findByIdWithTeacher(courseId));
+    }
+
+    public CourseFormDto findCourseFormDtoById(Long id){
+        return courseMapper.toFormDto(findByIdWithTeacher(id));
+    }
+
     public Course getReferenceById(Long courseId) {
         return courseRepository.getReferenceById(courseId);
     }
 
-    public Course findByCourseName(String courseName) {
-        return courseRepository.findByCourseName(courseName)
-                .orElseThrow(() -> new EntityNotFoundException("Course with Name " + courseName + " not found"));
-    }
-
-    public boolean existsById(Long id) {
-        return courseRepository.existsById(id);
-    }
-
-    public boolean existsByCourseName(String courseName) {
-        return courseRepository.existsByCourseName(courseName);
-    }
 
     private boolean isStudentEnrolledInCourse(Long courseId, Long studentId) {
         return courseRepository.existsByIdAndStudentsId(courseId, studentId);
     }
 
+
     @Transactional
     @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
     public void createCourse(CourseFormDto dto) {
-
-        Department department = departmentService.getReferenceById(dto.departmentId());
-        Course course = courseMapper.toEntity(dto, department);
+        Course course = prepareCourse(dto);
 
         try {
             Course addedCourse = courseRepository.save(course);
-            logger.info("Course {} successfully added with description: {}", addedCourse.getCourseName(),
-                    addedCourse.getCourseDescription());
-            auditLogService.log("Create course", "ID " + addedCourse.getId()
-                    + ", Name: " + addedCourse.getCourseName(), "Success");
-
+            logSuccess(addedCourse.getId(), "create");
         } catch (DataIntegrityViolationException ex) {
-            logger.warn("Failed to add course: {}. Error: {}", course.getCourseName(), ex.getMessage());
-            auditLogService.log("Create course", "Name: " + course.getCourseName(), "Failed");
+            logFailure(dto.courseName(), "create", ex);
             throw ex;
         }
     }
 
+    private Course prepareCourse(CourseFormDto dto){
+        Department department = departmentService.getReferenceById(dto.departmentId());
+        return  courseMapper.toEntity(dto, department);
+    }
+
     @Transactional
     @Secured("ROLE_ADMIN")
-    public void deleteCourseById(Long courseId) {
+    public void deleteCourseById(Long id) {
 
         try {
-            courseRepository.deleteById(courseId);
-            logger.info("Course with ID {} successfully deleted.", courseId);
-            auditLogService.log("Delete course", "ID " + courseId, "Success");
+            courseRepository.deleteById(id);
+            logSuccess(id, "delete");
         } catch (EmptyResultDataAccessException ex) {
-            throw new EntityNotFoundException("Course with ID " + courseId + " not found", ex);
+            throw new EntityNotFoundException("Course with ID " + id + " not found", ex);
         } catch (DataIntegrityViolationException ex) {
-            logger.error("Failed to delete course '{}': {}", courseId, ex.getMessage());
-            auditLogService.log("Failed to delete course", "ID: " + courseId, "Failed");
+            logFailure(id.toString(), "delete", ex);
             throw ex;
         }
     }
@@ -133,18 +129,20 @@ public class CourseService {
     @Transactional
     @Secured({"ROLE_ADMIN", "ROLE_STAFF"})
     public void updateCourseDescription(Long id, CourseUpdateDto dto) {
-        Course existing = courseRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
-
+        Course existing = findById(id);
         Department department = departmentService.getReferenceById(dto.departmentId());
 
         existing.setCourseName(dto.courseName());
         existing.setCourseDescription(dto.courseDescription());
         existing.setDepartment(department);
 
-        auditLogService.log("Update course description", "ID " + existing.getId()
-                + ", Name: " + existing.getCourseName(), "Success");
-
+        try {
+            courseRepository.save(existing);
+            logSuccess(id, "update");
+        } catch (DataIntegrityViolationException ex){
+            logFailure(id.toString(), "update", ex);
+            throw ex;
+        }
     }
 
     @Transactional
@@ -153,15 +151,24 @@ public class CourseService {
 
         Course updateCourse = findById(courseId);
 
-        Set<Teacher> teacherInstructor = teachersInstructorIds.stream()
-                .map(teacherService::getReferenceById)
-                .collect(Collectors.toSet());
+        Set<Teacher> teacherInstructor = getTeachers(teachersInstructorIds);
 
         updateCourse.setTeacherInstructor(teacherInstructor);
 
-        auditLogService.log("Update teachers in Course",
-                "Course ID: " + updateCourse.getId(),
-                "Success");
+       try {
+           courseRepository.save(updateCourse);
+           logSuccess(courseId, "update");
+       } catch (DataIntegrityViolationException ex){
+           logFailure(courseId.toString(), "update", ex);
+           throw ex;
+       }
+    }
+
+    private Set<Teacher> getTeachers(Set<Long> teachersInstructorIds) {
+         return teachersInstructorIds.stream()
+                .map(teacherService::getReferenceById)
+                .collect(Collectors.toSet());
+
     }
 
 
@@ -179,9 +186,7 @@ public class CourseService {
         courseRepository.findById(courseId)
                 .ifPresent(course -> {
                     course.addStudent(student);
-                    logger.info("Student {} successfully enrolled in course {}", studentId, courseId);
-                    auditLogService.log("Add student to course", "Student ID " + studentId
-                            + ", Course ID " + courseId, "Success");
+                    logStudentCourseAction(studentId, courseId, "enroll", true );
                 });
 
     }
@@ -192,20 +197,14 @@ public class CourseService {
 
         Student student = studentRepository.getReferenceById(studentId);
 
-        Course course = courseRepository.findById(courseId).
-                orElseThrow(() -> new EntityNotFoundException("Course with ID " + courseId + " not found."));
+        Course course = findById(courseId);
 
         if (isStudentEnrolledInCourse(courseId, studentId)) {
             try {
                 course.removeStudent(student);
-                logger.info("Student with ID {} removed from course with ID {}", studentId, courseId);
-                auditLogService.log("Remove student from course", "Student ID " + studentId
-                        + ", Course ID " + courseId, "Success");
+                logStudentCourseAction(studentId, courseId, "remove", true);
             } catch (DataIntegrityViolationException ex) {
-                logger.error("Failed to remove student with ID {} from course with ID {}: {}",
-                        studentId, courseId, ex.getMessage());
-                auditLogService.log("Remove student from course", "Student ID " + studentId
-                        + ", Course ID " + courseId, "Failed");
+                logStudentCourseAction(studentId, courseId, "remove", false);
                 throw ex;
             }
         } else {
@@ -216,12 +215,41 @@ public class CourseService {
         }
     }
 
-    public List<Course> findCoursesByStudentsId(Long studentId) {
-        return courseRepository.findByStudentsId(studentId);
+
+    private void logStudentCourseAction(Long studentId, Long courseId, String action, boolean success){
+        String status = success ? "Successfully" : "Failed to";
+        String actionPast = getPastTense(action);
+
+        if (success) {
+            logger.info("Student with ID {} successfully {} course with ID {}", studentId, actionPast, courseId);
+        } else {
+            logger.error("Failed to {} student {} in course {}", action, studentId, courseId);
+        }
+
+        auditLogService.log(
+                capitalize(action) + " Student",
+                "Student ID " + studentId + ", Course ID " + courseId,
+                status + " " + actionPast + " course");
     }
 
-    public List<Course> findCoursesByTeacherInstructorId(Long teacherId) {
-        return courseRepository.findByTeacherInstructorId(teacherId);
+
+    private void logSuccess(Long id, String action) {
+        logger.info("Course with ID {} successfully {}.", id, getPastTense(action));
+        auditLogService.log(
+                capitalize(action) + " Course",
+                "Course ID " + id,
+                "Successfully " + getPastTense(action));
     }
+
+    private void logFailure(String identifier, String action, Exception ex) {
+        logger.error("Failed to {} Course with ID {}: {} ", action, identifier, ex.getMessage());
+        auditLogService.log(
+                capitalize(action) + " Course",
+                "Course ID " + identifier,
+                "Failure " + getPastTense(action));
+
+    }
+
+
 
 }

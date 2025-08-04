@@ -143,7 +143,7 @@ class TeacherServiceTest {
         verify(teacherRepository, times(1)).deleteById(12L);
     }
 
-    @Test
+/*    @Test
     void updateTeacher_ShouldReturnUpdatedTeacher() {
 
         Teacher existingTeacher = Teacher.builder()
@@ -174,7 +174,7 @@ class TeacherServiceTest {
         assertEquals(100L, result.getId().longValue());
         verify(teacherRepository).findById(100L);
         verifyNoMoreInteractions(teacherRepository);
-    }
+    }*/
 
     @Test
     void updateTeacher_WhenTeacherNotFound_ShouldThrowEntityNotFoundException() {

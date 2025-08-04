@@ -6,6 +6,5 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
 
 public interface RoomRepository extends JpaRepository<Room, Long> {
 
-    boolean existsByRoomName(String roomName);
 
 }

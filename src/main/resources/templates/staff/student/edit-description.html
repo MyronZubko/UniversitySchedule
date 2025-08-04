@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="en">
+<head th:replace="fragments/head :: head('Edit Student Description')"></head>
+<body>
+<div th:replace="fragments/header :: siteHeader('Edit Student Description')"></div>
+<div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
+
+<div class="edit-student">
+    <form th:action="@{/staff/student/edit-description(studentId=${studentId})}" th:object="${studentUpdateDto}" method="post">
+        <div th:replace="fragments/csrf :: csrf-token"></div>
+
+        <label>ID</label>
+        <input type="number" th:field="${studentUpdateDto.id}" readonly/><br/>
+
+        <label>First Name: </label>
+        <input type="text" th:field="${studentUpdateDto.firstName}" required/><br/>
+
+        <label>Last Name: </label>
+        <input type="text" th:field="${studentUpdateDto.lastName}" required/><br/>
+
+        <label class="list-group">Group: </label>
+        <select th:field="${studentUpdateDto.groupId}">
+
+            <option value="">Without group</option>
+            <option th:each="group : ${groups.content}"
+                    th:value="${group.id}"
+                    th:text="${group.groupName}">
+            </option>
+        </select><br/>
+
+        <button type="submit">Edit</button>
+    </form>
+</div>
+</body>
+</html>

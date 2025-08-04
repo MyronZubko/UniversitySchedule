@@ -4,11 +4,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
-import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 
@@ -21,40 +17,31 @@ public class StaffService {
 
     private final CourseService courseService;
 
-    private final DepartmentMapper departmentMapper;
-    private final DepartmentService departmentService;
-
-    private final CourseMapper courseMapper;
-
     private final TeacherService teacherService;
-    private final TeacherMapper teacherMapper;
 
     private final GroupService groupService;
 
     private final StudentService studentService;
-    private final GroupMapper groupMapper;
+    private final DepartmentService departmentService;
+
 
 
     public StaffService(AuditLogService auditLogService,
                         CourseService courseService,
-                        DepartmentMapper departmentMapper,
-                        DepartmentService departmentService,
                         CourseMapper courseMapper,
                         TeacherService teacherService,
                         TeacherMapper teacherMapper,
                         GroupService groupService,
                         StudentService studentService,
-                        GroupMapper groupMapper) {
+                        GroupMapper groupMapper,
+                        DepartmentService departmentService) {
         this.auditLogService = auditLogService;
         this.courseService = courseService;
-        this.departmentMapper = departmentMapper;
-        this.departmentService = departmentService;
-        this.courseMapper = courseMapper;
         this.teacherService = teacherService;
-        this.teacherMapper = teacherMapper;
         this.groupService = groupService;
         this.studentService = studentService;
-        this.groupMapper = groupMapper;
+        this.departmentService = departmentService;
+
     }
 
     public Page<AuditDto> getHistory(Pageable pageable) {
@@ -69,27 +56,26 @@ public class StaffService {
         courseService.removeStudentFromCourse(studentId, courseId);
     }
 
-    public Page<DepartmentViewDto> findAllDepartments(Pageable pageable) {
-        return departmentMapper.toDtoPage(departmentService.findAllDepartment(pageable));
+    public Page<DepartmentViewDto> findAllDepartmentDtos(Pageable pageable) {
+        return departmentService.findAllDepartmentDtos(pageable);
     }
 
     public void createNewCourse(CourseFormDto dto) {
         courseService.createCourse(dto);
     }
 
-    public CourseUpdateDto findCourseByIdUpdate(Long id){
-        Course course = courseService.findByIdWithTeacher(id);
-        return courseMapper.toUpdateDto(course);
+    public CourseUpdateDto findCourseUpdateDtoById(Long courseId){
+        return courseService.findCourseUpdateDtoById(courseId);
     }
-    public GroupUpdateDto findGroupById(Long groupId){
-        return groupMapper.toGroupUpdateDto(groupService.findGroupById(groupId));
+    public GroupUpdateDto findGroupUpdateDtoById(Long groupId){
+        return groupService.findGroupUpdateDtoById(groupId);
     }
 
-    public Page<TeacherViewDto> findAllTeachers(Pageable pageable) {
-        return teacherMapper.toDtoPage(teacherService.findAllTeacher(pageable));
+    public Page<TeacherViewDto> findAllTeacherDtos(Pageable pageable) {
+        return teacherService.findAllTeachersDto(pageable);
     }
     public void updateGroupDescription(Long groupId, GroupUpdateDto dto){
-        groupService.updateGroup(groupId, dto);
+        groupService.updateGroupDescription(groupId, dto);
     }
 
     public void updateCourseById(Long id, CourseUpdateDto dto){
@@ -110,15 +96,30 @@ public class StaffService {
         studentService.removeStudentFromGroup(studentId);
     }
 
-    public Page<TeacherViewDto> findAllTeacherWithout(Pageable pageable){
-        return teacherMapper.toDtoPage(teacherService.findAllTeacherWithoutGroup(pageable));
+    public Page<TeacherViewDto> findAllTeacherDtosWithoutGroup(Pageable pageable){
+        return teacherService.findAllTeacherDtosWithoutGroup(pageable);
     }
     public void changeAcademicAdvisor(Long groupId, Long teacherId){
         groupService.changeAcademicAdvisor(groupId, teacherId);
     }
 
-    public Page<Student> findAllStudentByGroup(Long groupId, Pageable pageable){
-        return studentService.findAllStudentBuGroup(groupId, pageable);
+    public StudentViewDto findStudentViewDtoById(Long studentId){
+        return studentService.findStudentViewDtoById(studentId);
+    }
+    public StudentUpdateDto findStudentUpdateDto(Long studentId){
+        return studentService.findStudentUpdateDto(studentId);
+    }
+
+    public Page<CourseViewDto> findAllCourseDtosByStudentId(Long studentId, Pageable pageable){
+        return studentService.findAllCourseDtosByStudentId(studentId, pageable);
+    }
+
+    public Page<GroupViewDto> findAllGroupDtos(Pageable pageable) {
+        return groupService.findAllGroupDtos(pageable);
+    }
+
+    public void  updateStudentDescription(Long id, StudentUpdateDto dto){
+        studentService.updateStudent(id, dto);
     }
 
 

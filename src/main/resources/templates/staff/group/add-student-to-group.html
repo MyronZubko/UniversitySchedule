@@ -9,7 +9,7 @@
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
-<a th:href="@{/group/group-page(${groupId})}" class="btn-secondary">Back to Group</a>
+<a th:href="@{/group/group-page(groupId = ${groupId})}" class="btn-secondary">Back to Group</a>
 <div class="assign-student">
 
   <form th:action="@{/staff/group/add-student-to-group(groupId=${groupId})}" method="post">

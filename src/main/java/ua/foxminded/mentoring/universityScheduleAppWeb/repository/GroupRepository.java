@@ -6,8 +6,5 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 
 public interface GroupRepository extends JpaRepository<Group, Long> {
 
-    boolean existsByGroupName(String groupName);
-
-
 
 }

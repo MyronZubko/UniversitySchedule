@@ -15,18 +15,17 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.service.RoomService;
 public class RoomController {
 
     private final RoomService roomService;
-    private final RoomMapper roomMapper;
 
-    public RoomController(RoomService roomService, RoomMapper roomMapper) {
+
+    public RoomController(RoomService roomService) {
         this.roomService = roomService;
-        this.roomMapper = roomMapper;
     }
 
     @GetMapping("/rooms")
     public String listRoom(
             @PageableDefault(size = 10, sort = "roomNumber") Pageable pageable,
             Model model) {
-        Page<RoomViewDto> page = roomService.findAllRooms(pageable).map(roomMapper::toDto);
+        Page<RoomViewDto> page = roomService.findAllRoomDtos(pageable);
 
         model.addAttribute("rooms", page.getContent());
         model.addAttribute("page", page);

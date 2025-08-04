@@ -2,15 +2,18 @@
 <html xmlns:th="http://www.thymeleaf.org"
       lang="en">
 <head th:replace="fragments/head :: head('Student Home')"></head>
-<body class="student-home">
+<body class="student-page">
 
 <div th:replace="fragments/header :: siteHeader('Student Home')"></div>
 <div th:replace="~{fragments/login-out-btn :: login-out-btn}"></div>
 <div th:replace="fragments/index-page-btn :: index-page-btn"></div>
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
+<div th:replace="~{fragments/user-data :: user-data}"></div>
 
-</div>
+<a th:href="@{/student/courses(studentId=${student.id})}" class="btn-student-courses">My Courses</a>
+<a th:href="@{/student/schedule(studentId=${student.id})}" class="btn-student-schedule">My Schedule</a>
 
 </body>
 </html>
+

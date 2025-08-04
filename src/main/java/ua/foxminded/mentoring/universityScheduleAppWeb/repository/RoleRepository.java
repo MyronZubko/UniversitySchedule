@@ -14,7 +14,5 @@ import java.util.Optional;
 public interface RoleRepository extends JpaRepository<Role, Long> {
     Optional<Role> findByName(String name);
 
-    @Query("SELECT r FROM Role r JOIN r.users u WHERE u = :user")
-    List<Role> findByUser(@Param("user") User user);
 
 }
