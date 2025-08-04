@@ -134,4 +134,12 @@ public class AdminService {
     public void deleteGroupById(Long courseId) {
         groupService.deleteGroup(courseId);
     }
+
+    public StudentViewDto findStudentViewDtoById(Long studentId){
+        return studentService.findStudentViewDtoById(studentId);
+    }
+
+    public void deleteStudentById(Long studentId) {
+        studentService.deleteById(studentId);
+    }
 }

@@ -34,11 +34,11 @@ public class CourseController {
         return "courses";
     }
 
-    @GetMapping("/course/{id}")
-    public String viewCourse(@PathVariable("id") Long id, Model model) {
+    @GetMapping("/course/page")
+    public String viewCourse(@RequestParam("courseId") Long id, Model model) {
         CourseFormDto dto = courseService.findCourseFormDtoById(id);
         model.addAttribute("course", dto);
-        return "course";
+        return "course/page";
     }
 
     @GetMapping("/test-exception")

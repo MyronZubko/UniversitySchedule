@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head('Group view')}"></head>
+
+<body class="student-description">
+
+<div th:replace="~{fragments/header :: siteHeader('Student Description')}"></div>
+<div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <div class="container-student">
+    <h2>Student</h2>
+    <p><strong>ID: </strong><span th:text="${student.id}"></span></p>
+    <p><strong>First Name: </strong><span th:text="${student.firstName}"></span></p>
+    <p><strong>Last Name: </strong><span th:text="${student.lastName}"></span></p>
+    <p><strong>Group: </strong><span th:text="${student.groupName}"></span></p>
+    </div>
+
+<div sec:authorize="hasRole('ADMIN')" th:replace="admin/student/delete :: delete(${student.id})"></div>
+</body>
+</html>

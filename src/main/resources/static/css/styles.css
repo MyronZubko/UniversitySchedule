@@ -281,7 +281,8 @@ position: fixed;
 }
 
 .delete-course,
-.delete-group-btn {
+.delete-group-btn,
+.delete-student {
 position: fixed;
     top: 650px;
     right: 30px;

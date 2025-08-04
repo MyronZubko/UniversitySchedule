@@ -121,18 +121,24 @@ public class AdminController {
         return "redirect:/admin/dashboard";
     }
 
-    @PostMapping("/course/delete-course")
+    @PostMapping("/course/delete")
     @PreAuthorize("hasRole('ADMIN')")
     public String deleteCourse(@RequestParam("courseId") Long courseId) {
         adminService.deleteCourseById(courseId);
         return "redirect:/courses";
     }
 
-    @PostMapping("/group/delete-group")
+    @PostMapping("/group/delete")
     @PreAuthorize("hasRole('ADMIN')")
     public String deleteGroup(@RequestParam("groupId") Long groupId){
         adminService.deleteGroupById(groupId);
         return "redirect:/groups";
+    }
+    @PostMapping("/student/delete")
+    @PreAuthorize("hasRole('ADMIN')")
+    public String deleteStudent(@RequestParam("studentId") Long studentId){
+        adminService.deleteStudentById(studentId);
+        return "redirect:/students";
     }
 
 
@@ -197,5 +203,14 @@ public class AdminController {
     public String createSchedule(@ModelAttribute("scheduleFormDto") ScheduleFormDto dto) {
         adminService.registerNewSchedule(dto);
         return "redirect:/admin/dashboard";
+    }
+
+    @GetMapping("/student/description")
+    public String showStudentDescription(@RequestParam("studentId") Long studentId,
+                                         Model model){
+        StudentViewDto student = adminService.findStudentViewDtoById(studentId);
+        model.addAttribute("student", student);
+        return "admin/student/description";
+
     }
 }

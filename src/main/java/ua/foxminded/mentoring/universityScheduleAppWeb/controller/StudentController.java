@@ -36,13 +36,13 @@ public class StudentController {
         return "students";
     }
 
-    @GetMapping("/student/student-page")
+    @GetMapping("/student/home")
     public String studentHome(@AuthenticationPrincipal UserPrincipal principal,
                               Model model) {
 
         model.addAttribute("student", studentService.findStudentViewDtoById(principal.getId()));
 
-        return "student/student-page";
+        return "student/home";
     }
 
     @GetMapping("/student/courses")
