@@ -59,10 +59,6 @@ class CourseServiceTest {
         inputCourse.setId(null);
     }
 
-
-
-
-
     @Test
     void createCourse_ShouldCallSave() {
         TeacherViewDto teacherViewDto = new TeacherViewDto(
@@ -86,7 +82,6 @@ class CourseServiceTest {
         addedCourse.setCourseName(dto.courseName());
         addedCourse.setCourseDescription(dto.courseDescription());
         addedCourse.setDepartment(department);
-
 
         when(courseRepository.save(any(Course.class))).thenReturn(addedCourse);
         when(courseMapper.toEntity(any(CourseFormDto.class),any(Department.class))).thenReturn(addedCourse);
@@ -343,6 +338,5 @@ class CourseServiceTest {
         assertEquals(ex.getMessage(), "Course with ID " + courseId + " not found");
         verify(courseRepository).findById(courseId);
         verifyNoMoreInteractions(auditLogService);
-
     }
 }

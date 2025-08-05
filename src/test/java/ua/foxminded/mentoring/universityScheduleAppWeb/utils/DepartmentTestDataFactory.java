@@ -1,6 +1,7 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.utils;
 
 import com.github.javafaker.Faker;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 
@@ -25,6 +26,13 @@ public class DepartmentTestDataFactory {
     public static DepartmentViewDto createRandomDepartmentViewDto (){
         return DepartmentViewDto.builder()
                 .id(faker.number().numberBetween(1L, 50L))
+                .departmentName(faker.educator().course() + "Department")
+                .departmentDescription(faker.lorem().sentence(10))
+                .build();
+    }
+
+    public static DepartmentFormDto createRandomDepartmentFormDto (){
+        return DepartmentFormDto.builder()
                 .departmentName(faker.educator().course() + "Department")
                 .departmentDescription(faker.lorem().sentence(10))
                 .build();
