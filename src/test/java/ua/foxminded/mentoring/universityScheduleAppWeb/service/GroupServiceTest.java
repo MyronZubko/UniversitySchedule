@@ -102,7 +102,9 @@ class GroupServiceTest {
         groupService.createGroup(dto);
 
         verify(groupRepository).save(group);
-        verify(auditLogService).log(eq("Create group"), eq("Group: " + dto.groupName()), eq("Successfully create"));
+        verify(auditLogService).log(eq("Create group"),
+                eq("Group: " + dto.groupName()),
+                eq("Successfully create"));
     }
 
     @Test

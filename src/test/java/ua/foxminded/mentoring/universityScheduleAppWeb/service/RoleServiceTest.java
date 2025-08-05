@@ -52,7 +52,8 @@ class RoleServiceTest {
 
         String expectedMessage = "Role with name STUDENT not found";
         assertTrue(ex.getMessage().contains(expectedMessage),
-                "Expected exception message to contain: " + expectedMessage + " but was: " + ex.getMessage() + "");
+                "Expected exception message to contain: "
+                        + expectedMessage + " but was: " + ex.getMessage() + "");
 
         verify(roleRepository).findByName("STUDENT");
         verifyNoMoreInteractions(roleRepository);
