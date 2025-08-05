@@ -95,10 +95,6 @@ public class StudentService {
         return studentMapper.toDtoPage(findAllStudentByCourse(courseId,pageable));
     }
 
-    public List<Student> findByCoursesId(Long courseId) {
-        return studentRepository.findByCoursesId(courseId);
-    }
-
     public Page<CourseViewDto> findAllCourseDtosByStudentId(Long studentId, Pageable pageable) {
         return courseMapper.toDtoPage(studentRepository.findCoursesByStudentId(studentId, pageable));
     }

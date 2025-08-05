@@ -81,6 +81,7 @@ public class StudentTestDataFactory {
     public static StudentViewDto createRandomStudentViewDto(){
 
         return StudentViewDto.builder()
+                .id(faker.number().numberBetween(2L, 56L))
                 .firstName(faker.name().firstName())
                 .lastName(faker.name().lastName())
                 .groupName(faker.letterify("??-##"))

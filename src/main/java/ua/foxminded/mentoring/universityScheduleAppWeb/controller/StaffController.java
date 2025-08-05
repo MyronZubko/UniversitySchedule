@@ -217,7 +217,7 @@ public class StaffController {
         model.addAttribute("studentUpdateDto", dto);
         model.addAttribute("groups", groups);
 
-        return "/staff/student/edit-description";
+        return "staff/student/edit-description";
     }
 
     @PostMapping("/student/edit-description")
@@ -226,6 +226,7 @@ public class StaffController {
         staffService.updateStudentDescription(studentId,dto);
         return "redirect:/staff/home";
     }
+
 
 
 }

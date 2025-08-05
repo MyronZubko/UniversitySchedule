@@ -36,7 +36,7 @@ public class GroupTestDataFactory {
                 .build();
     }
 
-    public static GroupViewDto randomGroupViewDto(){
+    public static GroupViewDto createRandomGroupViewDto(){
         return GroupViewDto.builder()
                 .id(faker.number().numberBetween(1L,10L))
                 .groupName(faker.letterify("??-##"))

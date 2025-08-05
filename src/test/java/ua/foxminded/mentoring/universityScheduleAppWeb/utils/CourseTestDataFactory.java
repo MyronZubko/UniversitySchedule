@@ -3,6 +3,7 @@ package ua.foxminded.mentoring.universityScheduleAppWeb.utils;
 import com.github.javafaker.Faker;
 import org.testcontainers.shaded.org.checkerframework.checker.units.qual.C;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
 
 import java.util.Random;
@@ -51,4 +52,12 @@ public class CourseTestDataFactory {
                 .build();
     }
 
+    public static CourseViewDto createRandomCourseViewDto(){
+
+        return CourseViewDto.builder()
+                .id(faker.number().numberBetween(1L,100L))
+                .courseName(faker.educator().course())
+                .courseDescription(faker.lorem().sentence(10))
+                .build();
+    }
 }

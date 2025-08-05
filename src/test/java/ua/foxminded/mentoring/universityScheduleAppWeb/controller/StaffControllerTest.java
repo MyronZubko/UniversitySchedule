@@ -13,9 +13,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StaffService;
-import ua.foxminded.mentoring.universityScheduleAppWeb.utils.DepartmentTestDataFactory;
-import ua.foxminded.mentoring.universityScheduleAppWeb.utils.GroupTestDataFactory;
-import ua.foxminded.mentoring.universityScheduleAppWeb.utils.TeacherTestDataFactory;
+import ua.foxminded.mentoring.universityScheduleAppWeb.utils.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -242,6 +240,61 @@ class StaffControllerTest {
         verify(staffService).findAllDepartmentDtos(any(Pageable.class));
     }
 
+    @Test
+    void showStudentDescription_ShouldReturnViewAndModel() throws Exception {
+        StudentViewDto dto = StudentTestDataFactory.createRandomStudentViewDto();
+
+        when(staffService.findStudentViewDtoById(any(Long.class))).thenReturn(dto);
+
+        mockMvc.perform(get("/staff/student/description").param("studentId", dto.id().toString()))
+                .andExpect(status().isOk())
+                .andExpect(view().name("staff/student/description"))
+                .andExpect(model().attribute("student", dto));
+        verify(staffService).findStudentViewDtoById(dto.id());
+    }
+
+    @Test
+    void showStudentCourses_ShouldReturnViewAndModel() throws Exception {
+        Long studentId = 45L;
+        CourseViewDto dto = CourseTestDataFactory.createRandomCourseViewDto();
+        CourseViewDto dtoTwo = CourseTestDataFactory.createRandomCourseViewDto();
+
+        PageImpl<CourseViewDto> courses = new PageImpl<>(List.of(dtoTwo, dto));
+
+        when(staffService.findAllCourseDtosByStudentId(any(Long.class), any(Pageable.class))).thenReturn(courses);
+        mockMvc.perform(get("/staff/student/courses")
+                        .param("studentId", studentId.toString() ))
+                .andExpect(status().isOk())
+                .andExpect(view().name("student/courses"))
+                .andExpect(model().attributeExists("studentId", "courses"))
+                .andExpect(model().attribute("courses", courses));
+
+        verify(staffService).findAllCourseDtosByStudentId(any(Long.class), any(Pageable.class));
+
+    }
+
+    @Test
+    void showEditStudentDescription_ShouldReturnViewAdnModel() throws Exception {
+        Long studentId = 45L;
+        StudentUpdateDto studentDto = StudentTestDataFactory.createRandomStudentUpdateDto();
+        GroupViewDto groupDto = GroupTestDataFactory.createRandomGroupViewDto();
+        GroupViewDto groupDtoTwo = GroupTestDataFactory.createRandomGroupViewDto();
+        PageImpl<GroupViewDto> page = new PageImpl<>(List.of(groupDtoTwo, groupDto));
+
+        when(staffService.findStudentUpdateDto(any(Long.class))).thenReturn(studentDto);
+        when(staffService.findAllGroupDtos(any(Pageable.class))).thenReturn(page);
+
+        mockMvc.perform(get("/staff/student/edit-description")
+                .param("studentId", studentId.toString()))
+                .andExpect(status().isOk())
+                .andExpect(view().name("staff/student/edit-description"))
+                .andExpect(model().attributeExists("studentId", "studentUpdateDto", "groups"))
+                .andExpect(model().attribute("studentUpdateDto", studentDto))
+                .andExpect(model().attribute("groups", page));
+
+        verify(staffService).findStudentUpdateDto(any(Long.class));
+        verify(staffService).findAllGroupDtos(any(Pageable.class));
+    }
 }
 
 

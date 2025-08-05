@@ -1,19 +1,14 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.controller;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
-import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.GroupService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StudentService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.GroupTestDataFactory;
@@ -48,7 +43,7 @@ public class GroupControllerTest {
     @Test
     void showGroupPage_ShouldReturnViewModelAttributes() throws Exception{
 
-        GroupViewDto dto = groupTestDataFactory.randomGroupViewDto();
+        GroupViewDto dto = groupTestDataFactory.createRandomGroupViewDto();
 
         when(groupService.findGroupViewDtoById(any(Long.class))).thenReturn(dto);
 

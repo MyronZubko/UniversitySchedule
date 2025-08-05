@@ -14,10 +14,12 @@ public class UserPrincipal implements UserDetails {
 
     private final boolean enabled;
 
-    public UserPrincipal(Long id, String userName,
-                         String password,
-                         Collection<? extends GrantedAuthority> authorities,
-                         boolean enabled) {
+    public UserPrincipal(
+            Long id,
+            String userName,
+            String password,
+            Collection<? extends GrantedAuthority> authorities,
+            boolean enabled) {
         this.id = id;
         this.userName = userName;
         this.password = password;
