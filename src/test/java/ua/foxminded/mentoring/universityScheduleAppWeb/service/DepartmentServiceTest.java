@@ -12,7 +12,6 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.DepartmentRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.DepartmentTestDataFactory;
@@ -71,8 +70,8 @@ class DepartmentServiceTest {
                 .build();
 
         when(departmentMapper.toEntity(dto)).thenReturn(department);
-        when(departmentRepository.save(any(Department.class)))
 
+        when(departmentRepository.save(any(Department.class)))
                 .thenThrow(new DataIntegrityViolationException("Constraint violation"));
         DataIntegrityViolationException ex = assertThrows(
                 DataIntegrityViolationException.class,
@@ -110,6 +109,7 @@ class DepartmentServiceTest {
         verifyNoMoreInteractions(departmentRepository);
 
     }
+
     @Test
     void updateDepartment_WhenNotFound_ShouldThrowEntityNotFoundException() {
         Long id = 8L;
