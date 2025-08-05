@@ -4,6 +4,9 @@ import com.github.javafaker.Faker;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentUpdateDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
@@ -52,6 +55,35 @@ public class StudentTestDataFactory {
                 .lastName(faker.name().lastName())
                 .group(group)
                 .roles(roles)
+                .build();
+    }
+
+    public static StudentFormDto createRandomStudentFormDto(){
+
+        return StudentFormDto.builder()
+                .userName(faker.letterify("?????###"))
+                .firstName(faker.name().firstName())
+                .lastName(faker.name().lastName())
+                .groupId(faker.number().numberBetween(1L,34L))
+                .password(faker.internet().password())
+                .build();
+    }
+
+    public static StudentUpdateDto createRandomStudentUpdateDto(){
+
+        return StudentUpdateDto.builder()
+                .firstName(faker.name().firstName())
+                .lastName(faker.name().lastName())
+                .groupId(faker.number().numberBetween(1L,34L))
+                .build();
+    }
+
+    public static StudentViewDto createRandomStudentViewDto(){
+
+        return StudentViewDto.builder()
+                .firstName(faker.name().firstName())
+                .lastName(faker.name().lastName())
+                .groupName(faker.letterify("??-##"))
                 .build();
     }
 

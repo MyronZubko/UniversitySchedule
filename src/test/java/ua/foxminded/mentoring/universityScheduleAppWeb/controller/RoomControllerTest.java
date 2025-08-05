@@ -33,31 +33,15 @@ public class RoomControllerTest {
     @MockitoBean
     private RoomService roomService;
 
-    @MockitoBean
-    private RoomMapper roomMapper;
-
-    private Room room;
-    private RoomViewDto dto;
-    private Page<Room> roomPage;
-
-    @BeforeEach
-    void setUp() {
-        room = RoomTestDataFactory.createDefaultRoom();
-        room.setId(1L);
-
-        dto = new RoomViewDto(room.getId(),
-                room.getRoomNumber(),
-                room.getRoomName(),
-                room.getRoomDescription());
-
-        roomPage = new PageImpl<>(List.of(room));
-    }
 
     @Test
     void listRooms_ShouldReturnViewWithModelAttributes() throws Exception {
 
-        when(roomService.findAllRooms(any(Pageable.class))).thenReturn(roomPage);
-        when(roomMapper.toDto(room)).thenReturn(dto);
+        RoomViewDto dto = RoomTestDataFactory.createRandomRoomViewDto();
+        Page<RoomViewDto> page = new PageImpl<>(List.of(dto));
+
+        when(roomService.findAllRoomDtos(any(Pageable.class))).thenReturn(page);
+
 
         mockMvc.perform(get("/rooms"))
                 .andExpect(status().isOk())
@@ -65,7 +49,7 @@ public class RoomControllerTest {
                 .andExpect(model().attributeExists("rooms", "page"))
                 .andExpect(model().attribute("rooms", contains(dto)));
 
-        verify(roomService).findAllRooms(any(Pageable.class));
-        verify(roomMapper).toDto(room);
+        verify(roomService).findAllRoomDtos(any(Pageable.class));
+
     }
 }

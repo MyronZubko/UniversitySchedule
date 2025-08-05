@@ -20,6 +20,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.CourseService;
+import ua.foxminded.mentoring.universityScheduleAppWeb.service.StudentService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.CourseTestDataFactory;
 
 import java.util.List;
@@ -42,10 +43,7 @@ class CourseControllerTest {
     private CourseService courseService;
 
     @MockitoBean
-    private CourseMapper courseMapper;
-
-    @MockitoBean
-    private AdminService adminService;
+    private StudentService studentService;
 
 
     @Test
@@ -60,7 +58,7 @@ class CourseControllerTest {
         Page<Course> coursePage = new PageImpl<>(List.of(course));
 
         Page<CourseViewDto> dtoPage = new PageImpl<>(List.of(dto));
-        when(adminService.findAllCourseDto(any(Pageable.class))).thenReturn(dtoPage);
+        when(courseService.findAllCoursesDtos(any(Pageable.class))).thenReturn(dtoPage);
 
         mockMvc.perform(get("/courses"))
                 .andExpect(status().isOk())
@@ -68,7 +66,7 @@ class CourseControllerTest {
                 .andExpect(model().attributeExists("courses", "page"))
                 .andExpect(model().attribute("courses", contains(dto)));
 
-        verify(adminService).findAllCourseDto(any(Pageable.class));
+        verify(courseService).findAllCoursesDtos(any(Pageable.class));
     }
 
     @Test
@@ -89,24 +87,24 @@ class CourseControllerTest {
                         .teacherInstructor(Set.of(teacherDto))
                         .build();
 
-        when(adminService.findCourseFormDtoById(any(Long.class))).thenReturn(dto);
-        mockMvc.perform(get("/course/1"))
+        when(courseService.findCourseFormDtoById(any(Long.class))).thenReturn(dto);
+        mockMvc.perform(get("/course/page").param("courseId", "1"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("course"))
+                .andExpect(view().name("course/page"))
                 .andExpect(model().attributeExists("course"))
                 .andExpect(model().attribute("course", dto));
 
-        verify(adminService).findCourseFormDtoById(any(Long.class));
+        verify(courseService).findCourseFormDtoById(any(Long.class));
 
     }
 
     @Test
     void whenEntityNotFound_ShouldReturns404() throws Exception {
         Long id = 952L;
-        when(adminService.findCourseFormDtoById(id))
+        when(courseService.findCourseFormDtoById(id))
                 .thenThrow(new EntityNotFoundException("Course with id " + id + " not found"));
 
-        mockMvc.perform(get("/course/{id}", id))
+        mockMvc.perform(get("/course/page").param("courseId", id.toString()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/courses"))
                 .andExpect(flash().attribute("error", "Course with id " + id + " not found"));

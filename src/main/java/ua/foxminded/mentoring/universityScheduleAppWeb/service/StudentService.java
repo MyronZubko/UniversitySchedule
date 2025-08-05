@@ -141,7 +141,7 @@ public class StudentService {
         Student existing = findById(id);
         Group group = groupService.getReferenceById(dto.groupId());
         existing.setFirstName(dto.firstName());
-        existing.setLastName(dto.firstName());
+        existing.setLastName(dto.lastName());
         existing.setGroup(group);
         try {
             studentRepository.save(existing);

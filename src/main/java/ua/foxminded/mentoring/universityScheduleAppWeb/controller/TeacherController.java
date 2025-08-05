@@ -14,11 +14,10 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.service.TeacherService;
 public class TeacherController {
 
     private final TeacherService teacherService;
-    private final TeacherMapper teacherMapper;
 
-    public TeacherController(TeacherService teacherService, TeacherMapper teacherMapper) {
+    public TeacherController(TeacherService teacherService) {
         this.teacherService = teacherService;
-        this.teacherMapper = teacherMapper;
+
     }
 
     @GetMapping("/teachers")

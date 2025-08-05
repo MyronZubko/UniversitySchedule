@@ -33,31 +33,11 @@ public class TeacherControllerTest {
     @MockitoBean
     private TeacherService teacherService;
 
-    @MockitoBean
-    private TeacherMapper teacherMapper;
-
-    private Teacher teacher;
-    private TeacherViewDto dto;
-    private Page<Teacher> teachersPage;
-
-    @BeforeEach
-    void setUp() {
-        teacher = TeacherTestDataFactory.createDefaultTeacher();
-        teacher.setId(1L);
-
-        dto = new TeacherViewDto(teacher.getId(),
-                teacher.getFirstName(),
-                teacher.getLastName(),
-                teacher.getDepartment().getDepartmentName()
-        );
-
-        teachersPage = new PageImpl<>(List.of(teacher));
-    }
-
     @Test
     void listStudents_ShouldReturnViewWithModelAttributes() throws Exception {
-        when(teacherService.findAllTeacher(any(Pageable.class))).thenReturn(teachersPage);
-        when(teacherMapper.toDto(teacher)).thenReturn(dto);
+        TeacherViewDto dto = TeacherTestDataFactory.createRandomTeacherViewDto();
+        Page<TeacherViewDto> page = new PageImpl<>(List.of(dto));
+        when(teacherService.findAllTeachersDto(any(Pageable.class))).thenReturn(page);
 
         mockMvc.perform(get("/teachers"))
                 .andExpect(status().isOk())
@@ -65,7 +45,6 @@ public class TeacherControllerTest {
                 .andExpect(model().attributeExists("teachers", "page"))
                 .andExpect(model().attribute("teachers", contains(dto)));
 
-        verify(teacherService).findAllTeacher(any(Pageable.class));
-        verify(teacherMapper).toDto(teacher);
+        verify(teacherService).findAllTeachersDto(any(Pageable.class));
     }
 }

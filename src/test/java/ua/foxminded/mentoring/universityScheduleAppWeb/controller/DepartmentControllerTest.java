@@ -34,32 +34,15 @@ public class DepartmentControllerTest {
     @MockitoBean
     private DepartmentService departmentService;
 
-    @MockitoBean
-    private DepartmentMapper departmentMapper;
-
-    private Department department;
-    private DepartmentViewDto dto;
-    private Page<Department> departmentsPage;
-
-    @BeforeEach
-     void setUp() {
-        department = DepartmentTestDataFactory.createDefaultDepartment();
-        department.setId(7L);
-
-        dto = new DepartmentViewDto(
-                7L,
-                department.getDepartmentName(),
-                department.getDepartmentDescription());
-
-        departmentsPage = new PageImpl<>(List.of(department));
-
-    }
 
     @Test
     void listDepartments_ShouldReturnViewWithModelAttributes() throws Exception{
 
-        when(departmentService.findAllDepartments(any(Pageable.class))).thenReturn(departmentsPage);
-        when(departmentMapper.toDto(department)).thenReturn(dto);
+        DepartmentViewDto dto = DepartmentTestDataFactory.createRandomDepartmentViewDto();
+        PageImpl<DepartmentViewDto> page = new PageImpl<>(List.of(dto));
+
+        when(departmentService.findAllDepartmentDtos(any(Pageable.class))).thenReturn(page);
+
 
         mockMvc.perform(get("/departments"))
                 .andExpect(status().isOk())
@@ -67,8 +50,8 @@ public class DepartmentControllerTest {
                 .andExpect(model().attributeExists("departments", "page"))
                 .andExpect(model().attribute("departments", contains(dto)));
 
-        verify(departmentService).findAllDepartments(any(Pageable.class));
-        verify(departmentMapper).toDto(department);
+        verify(departmentService).findAllDepartmentDtos(any(Pageable.class));
+
     }
 
 }

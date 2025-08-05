@@ -111,7 +111,7 @@ class StaffControllerTest {
         ));
 
         when(staffService.findAllDepartmentDtos(any(Pageable.class))).thenReturn(departmentsPage);
-        when(staffService.findAllTeacherDtos(any(Pageable.class))).thenReturn(teachersPage);
+        when(staffService.findAllTeacherDtosWithoutGroup(any(Pageable.class))).thenReturn(teachersPage);
 
         mockMvc.perform(get("/staff/group/create"))
                 .andExpect(status().isOk())
@@ -123,7 +123,7 @@ class StaffControllerTest {
                 .andExpect(model().attribute("teachersPage", teachersPage));
 
         verify(staffService).findAllDepartmentDtos(any(Pageable.class));
-        verify(staffService).findAllTeacherDtos(any(Pageable.class));
+        verify(staffService).findAllTeacherDtosWithoutGroup(any(Pageable.class));
 
 
     }

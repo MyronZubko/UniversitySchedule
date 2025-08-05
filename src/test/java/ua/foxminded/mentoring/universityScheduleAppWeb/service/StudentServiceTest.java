@@ -13,11 +13,14 @@ import org.mockito.quality.Strictness;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
+import ua.foxminded.mentoring.universityScheduleAppWeb.utils.GroupTestDataFactory;
+import ua.foxminded.mentoring.universityScheduleAppWeb.utils.RoleTestDataFactory;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.StudentTestDataFactory;
 
 import java.util.Optional;
@@ -48,65 +51,79 @@ class StudentServiceTest {
     private Role studentRole;
     private Student inputStudent;
 
-    @BeforeEach
-    void setUp() {
-        studentRole = Role.builder()
-                .id(2L)
-                .name("STUDENT")
+
+    @Test
+    void createStudent_ShouldSavedStudent() {
+        StudentFormDto dto = StudentTestDataFactory.createRandomStudentFormDto();
+        Group group = GroupTestDataFactory.createDefaultGroup();
+        Role studentRole = RoleTestDataFactory.createStudentRole();
+        String encodedPass = "encodedPass";
+
+        Student mappedStudent = Student.builder()
+                .userName(dto.userName())
+                .firstName(dto.firstName())
+                .lastName(dto.lastName())
+                .password(dto.password())
+                .group(group)
                 .build();
 
-        inputStudent = StudentTestDataFactory.createDefaultStudent();
-        inputStudent.setId(null);
+        when(groupService.getReferenceById(dto.groupId())).thenReturn(group);
+        when(roleService.getByName("STUDENT")).thenReturn(studentRole);
+        when(passwordEncoder.encode(dto.password())).thenReturn(encodedPass);
+        when(studentMapper.toEntity(dto, group)).thenReturn(mappedStudent);
+        when(studentRepository.save(any(Student.class))).thenReturn(mappedStudent);
+
+        studentService.createStudent(dto);
+
+        ArgumentCaptor<Student> studentCaptor = ArgumentCaptor.forClass(Student.class);
+        verify(studentRepository).save(studentCaptor.capture());
+
+        Student captured = studentCaptor.getValue();
+        assertEquals(dto.userName(), captured.getUserName());
+        assertEquals(dto.firstName(), captured.getFirstName());
+        assertEquals(dto.lastName(), captured.getLastName());
+        assertEquals(group, captured.getGroup());
+        assertEquals(Set.of(studentRole), captured.getRoles());
+        assertEquals(encodedPass, captured.getPassword());
     }
 
-   /* @Test
-    void createStudent_ShouldReturnsSavedStudent() {
-        when(roleService.getByName("STUDENT")).thenReturn(studentRole);
-        Student savedStudent = Student.builder()
-                .id(100L)
-                .userName(inputStudent.getUserName())
-                .roles(Set.of(studentRole))
-                .password("encodedPwd")
-                .firstName(inputStudent.getFirstName())
-                .lastName(inputStudent.getLastName())
-                .group(inputStudent.getGroup())
-                .courses(inputStudent.getCourses())
+    @Test
+    void createStudent_WhenServiceReturnNull_ShouldThrowException() {
+        StudentFormDto dto = StudentTestDataFactory.createRandomStudentFormDto();
+        when(roleService.getByName("STUDENT")).thenReturn(null);
+        assertThrows(NullPointerException.class, () -> studentService.createStudent(dto));
+    }
+
+    @Test
+    void createStudent_WhenRepositoryThrowsDataException_ShouldPropagateException() {
+        StudentFormDto dto = StudentTestDataFactory.createRandomStudentFormDto();
+        Group group = GroupTestDataFactory.createDefaultGroup();
+        Role studentRole = RoleTestDataFactory.createStudentRole();
+        String encodedPass = "encodedPass";
+
+        Student mappedStudent = Student.builder()
+                .userName(dto.userName())
+                .firstName(dto.firstName())
+                .lastName(dto.lastName())
+                .password(dto.password())
+                .group(group)
                 .build();
 
-        when(studentRepository.save(any(Student.class))).thenReturn(savedStudent);
-        when(passwordEncoder.encode("password")).thenReturn("encodedPwd");
-        Student result = studentService.createStudent(inputStudent);
-
-        assertNotNull(result);
-        assertEquals(100L, result.getId().longValue());
-        assertTrue(result.getRoles().contains(studentRole));
-        assertEquals("encodedPwd", result.getPassword());
-        assertEquals(inputStudent.getUserName(), result.getUserName());
-        verify(roleService, times(1)).getByName("STUDENT");
-        ArgumentCaptor<Student> captor = ArgumentCaptor.forClass(Student.class);
-        verify(studentRepository, times(1)).save(captor.capture());
-    }*/
-
-   /* @Test
-    void createStudent_WhenServiceReturnNull_ShouldThrowException() {
-        when(roleService.getByName("STUDENT")).thenReturn(null);
-        assertThrows(NullPointerException.class, () -> studentService.createStudent(inputStudent));
-    }*/
-
-   /* @Test
-    void createStudent_WhenRepositoryThrowsDataException_ShouldPropagateException() {
+        when(groupService.getReferenceById(dto.groupId())).thenReturn(group);
         when(roleService.getByName("STUDENT")).thenReturn(studentRole);
+        when(passwordEncoder.encode(dto.password())).thenReturn(encodedPass);
+        when(studentMapper.toEntity(dto, group)).thenReturn(mappedStudent);
         when(studentRepository.save(any(Student.class)))
                 .thenThrow(new DataIntegrityViolationException("Duplicate key"));
 
         DataIntegrityViolationException ex = assertThrows(DataIntegrityViolationException.class,
-                () -> studentService.createStudent(inputStudent));
+                () -> studentService.createStudent(dto));
         assertTrue(ex.getMessage().contains("Duplicate key"));
 
         verify(studentRepository, times(1)).save(any(Student.class));
         verifyNoMoreInteractions(studentRepository);
 
-    }*/
+    }
 
     @Test
     void deleteById_ShouldDeleteStudent() {
@@ -121,54 +138,45 @@ class StudentServiceTest {
         verify(studentRepository, times(1)).deleteById(32L);
     }
 
- /*   @Test
-    void updateStudent_ShouldReturnUpdatedStudent() {
+    @Test
+    void updateStudent_ShouldUpdateStudentSuccessfully() {
 
-        Student existingStudent = Student.builder()
-                .id(100L)
-                .userName("old_userName")
-                .roles(Set.of(studentRole))
-                .firstName("old_first Name")
-                .lastName("old_lastName")
-                .group(inputStudent.getGroup())
-                .courses(Set.of())
-                .build();
+        Group group = GroupTestDataFactory.createDefaultGroup();
+        Student existing = StudentTestDataFactory.createRandomStudent();
+        StudentUpdateDto dto = StudentTestDataFactory.createRandomStudentUpdateDto();
+
+        when(studentRepository.findById(existing.getId())).thenReturn(Optional.of(existing));
+        when(groupService.getReferenceById(dto.groupId())).thenReturn(group);
+        when(studentRepository.save(any(Student.class))).thenReturn(existing);
 
 
-        Student updatedStudent = Student.builder()
-                .id(100L)
-                .userName(inputStudent.getUserName())
-                .roles(Set.of(studentRole))
-                .firstName(inputStudent.getFirstName())
-                .lastName(inputStudent.getLastName())
-                .group(inputStudent.getGroup())
-                .courses(Set.of())
-                .build();
+        studentService.updateStudent(existing.getId(), dto);
 
 
-        when(studentRepository.findById(100L)).thenReturn(Optional.of(existingStudent));
-        Student result = studentService.updateStudent(100L, updatedStudent);
-        assertEquals(updatedStudent.getUserName(), result.getUserName());
-        assertEquals(updatedStudent.getFirstName(), result.getFirstName());
-        assertEquals(updatedStudent.getLastName(), result.getLastName());
-        assertEquals(100L, result.getId().longValue());
-        verify(studentRepository).findById(100L);
-        verifyNoMoreInteractions(studentRepository);
-    }*/
+        assertEquals(dto.firstName(), existing.getFirstName());
+        assertEquals(dto.lastName(), existing.getLastName());
+        assertEquals(group, existing.getGroup());
 
-   /* @Test
-    void updateTeacher_WhenTeacherNotFound_ShouldThrowEntityNotFoundException() {
-
-        when(studentRepository.findById(897L)).thenReturn(Optional.empty());
-        EntityNotFoundException ex = assertThrows(EntityNotFoundException.class,
-                () -> studentService.updateStudent(897L, inputStudent));
-
-        assertTrue(ex.getMessage().contains("Student with ID 897 not found"));
-
-        verify(studentRepository).findById(897L);
-        verify(studentRepository, never()).save(any());
-        verifyNoMoreInteractions(studentRepository);
+        verify(studentRepository).save(existing);
     }
-*/
+
+    @Test
+    void updateStudent_ShouldThrowException_WhenDataIntegrityViolationOccurs() {
+        Group group = GroupTestDataFactory.createDefaultGroup();
+        Student existing = StudentTestDataFactory.createRandomStudent();
+        StudentUpdateDto dto = StudentTestDataFactory.createRandomStudentUpdateDto();
+
+        when(studentRepository.findById(existing.getId())).thenReturn(Optional.of(existing));
+        when(groupService.getReferenceById(dto.groupId())).thenReturn(group);
+        when(studentRepository.save(any(Student.class))).thenThrow(new DataIntegrityViolationException("Unique constraint"));
+
+        assertThrows(DataIntegrityViolationException.class, () -> studentService.updateStudent(existing.getId(), dto));
+
+        verify(studentRepository).save(existing);
+    }
+
+
+
+
 
 }

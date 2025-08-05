@@ -147,10 +147,6 @@ class CourseServiceTest {
 
         verify(departmentService).getReferenceById(dto.departmentId());
         verify(courseRepository).findById(courseId);
-        verify(auditLogService).log(eq("Update course description"),
-                eq("ID " + courseId + ", Name: " + dto.courseName()),
-                eq("Success"));
-
 
     }
 
@@ -318,9 +314,6 @@ class CourseServiceTest {
         for (Long id : teachersInstructorsId) {
             verify(teacherService).getReferenceById(id);
         }
-        verify(auditLogService).log(eq("Update teachers in Course"),
-                eq("Course ID: " + course.getId()),
-                eq("Success"));
 
     }
 

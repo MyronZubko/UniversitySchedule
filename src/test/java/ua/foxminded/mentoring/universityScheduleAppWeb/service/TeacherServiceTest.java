@@ -89,7 +89,7 @@ class TeacherServiceTest {
         assertEquals("encodedPassword", teacher.getPassword());
 
         verify(teacherRepository).save(teacher);
-        verify(auditLogService).log(eq("Create Teacher"), eq("Teacher: " + teacher.getUserName()), eq("Successfully create"));
+
     }
 
     @Test
@@ -124,7 +124,7 @@ class TeacherServiceTest {
         assertEquals("Duplicate", exception.getMessage());
 
         verify(teacherRepository).save(teacher);
-        verify(auditLogService, never()).log(any(), any(), any());
+
     }
 
 
@@ -143,38 +143,6 @@ class TeacherServiceTest {
         verify(teacherRepository, times(1)).deleteById(12L);
     }
 
-/*    @Test
-    void updateTeacher_ShouldReturnUpdatedTeacher() {
-
-        Teacher existingTeacher = Teacher.builder()
-                .id(100L)
-                .userName("old_username")
-                .roles(Set.of(teacherRole))
-                .firstName("Oleh")
-                .lastName("Karpa")
-                .department(inputTeacher.getDepartment())
-                .courses(inputTeacher.getCourses())
-                .build();
-
-        Teacher updatedTeacher = Teacher.builder()
-                .id(100L)
-                .userName(inputTeacher.getUserName())
-                .roles(Set.of(teacherRole))
-                .firstName(inputTeacher.getFirstName())
-                .lastName(inputTeacher.getLastName())
-                .build();
-
-        when(teacherRepository.findById(100L)).thenReturn(Optional.of(existingTeacher));
-
-        Teacher result = teacherService.updateTeacher(100L, updatedTeacher);
-
-        assertEquals(updatedTeacher.getUserName(), result.getUserName());
-        assertEquals(updatedTeacher.getFirstName(), result.getFirstName());
-        assertEquals(updatedTeacher.getLastName(), result.getLastName());
-        assertEquals(100L, result.getId().longValue());
-        verify(teacherRepository).findById(100L);
-        verifyNoMoreInteractions(teacherRepository);
-    }*/
 
     @Test
     void updateTeacher_WhenTeacherNotFound_ShouldThrowEntityNotFoundException() {

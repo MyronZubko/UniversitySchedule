@@ -10,6 +10,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
@@ -35,9 +36,6 @@ public class GroupControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private GroupMapper groupMapper;
-
-    @MockitoBean
     private GroupService groupService;
 
     @MockitoBean
@@ -45,22 +43,13 @@ public class GroupControllerTest {
 
     private GroupTestDataFactory groupTestDataFactory;
 
-    private Group group;
-    private GroupViewDto dto;
-    private Page<Group> groupPage;
-
-    @BeforeEach
-    void setUp(){
-        groupTestDataFactory = new GroupTestDataFactory();
-    }
-
-
 
 
     @Test
     void showGroupPage_ShouldReturnViewModelAttributes() throws Exception{
 
         GroupViewDto dto = groupTestDataFactory.randomGroupViewDto();
+
         when(groupService.findGroupViewDtoById(any(Long.class))).thenReturn(dto);
 
         mockMvc.perform(get("/group/page")
@@ -75,9 +64,10 @@ public class GroupControllerTest {
 
     @Test
     void showStudentInGroup_ShouldReturnViewModelAttributes() throws Exception {
-        Page<Student> page = StudentTestDataFactory.createStudentPage(2);
+        StudentViewDto dto = StudentTestDataFactory.createRandomStudentViewDto();
+        PageImpl<StudentViewDto> page = new PageImpl<>(List.of(dto));
         Long groupId = 2L;
-        when(studentService.findAllStudentByGroup(any(Long.class), any(Pageable.class))).thenReturn(page);
+        when(studentService.findAllStudentDtosByGroup(any(Long.class), any(Pageable.class))).thenReturn(page);
 
         mockMvc.perform(get("/group/students")
                 .param("groupId", String.valueOf(groupId)))
@@ -88,6 +78,6 @@ public class GroupControllerTest {
                 .andExpect(model().attribute("students", page))
                 .andExpect(model().attribute("page", page));
 
-        verify(studentService).findAllStudentByGroup(any(Long.class), any(Pageable.class));
+        verify(studentService).findAllStudentDtosByGroup(any(Long.class), any(Pageable.class));
     }
 }

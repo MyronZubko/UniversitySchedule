@@ -10,4 +10,12 @@ public class RoleTestDataFactory {
                 .build();
 
     }
+
+    public static Role createStudentRole() {
+        return Role.builder()
+                .id(1L)
+                .name("STUDENT")
+                .build();
+
+    }
 }

@@ -26,6 +26,8 @@ class RoomServiceTest {
 
     @Mock
     private RoomRepository roomRepository;
+    @Mock
+    private AuditLogService auditLogService;
 
     @Mock
     private RoomMapper roomMapper;
