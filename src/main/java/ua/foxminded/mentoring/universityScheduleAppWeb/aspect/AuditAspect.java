@@ -13,9 +13,7 @@ public class AuditAspect {
 
     private final AuditLogger auditLogger;
 
-    @Around("execution(* ua.foxminded.mentoring.universityScheduleAppWeb.service..*.create*(..)) || " +
-            "execution(* ua.foxminded.mentoring.universityScheduleAppWeb.service..*.update*(..)) || " +
-            "execution(* ua.foxminded.mentoring.universityScheduleAppWeb.service..*.delete*(..))")
+    @Around("@annotation(ua.foxminded.mentoring.universityScheduleAppWeb.anotation.Auditable)")
     public Object logAction(ProceedingJoinPoint joinPoint) throws  Throwable{
         String method = joinPoint.getSignature().getName();
         String action = extractAction(method);
