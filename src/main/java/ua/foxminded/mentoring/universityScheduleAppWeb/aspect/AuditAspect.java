@@ -14,7 +14,8 @@ public class AuditAspect {
 
     private final AuditLogger auditLogger;
 
-    @AfterReturning(pointcut = "@annotation(ua.foxminded.mentoring.universityScheduleAppWeb.annotation.Auditable)", returning = "result")
+    @AfterReturning(pointcut = "@annotation(ua.foxminded.mentoring.universityScheduleAppWeb.annotation.Auditable)",
+            returning = "result")
     public void logSuccess(JoinPoint joinPoint, Object result) {
         String method = joinPoint.getSignature().getName();
         String action = extractAction(method);
@@ -24,7 +25,8 @@ public class AuditAspect {
         auditLogger.logSuccess(entity, id, action);
     }
 
-    @AfterThrowing(pointcut = "@annotation(ua.foxminded.mentoring.universityScheduleAppWeb.annotation.Auditable)", throwing = "ex")
+    @AfterThrowing(pointcut = "@annotation(ua.foxminded.mentoring.universityScheduleAppWeb.annotation.Auditable)",
+            throwing = "ex")
     public void logFailure(JoinPoint joinPoint, Exception ex) {
         String method = joinPoint.getSignature().getName();
         String action = extractAction(method);

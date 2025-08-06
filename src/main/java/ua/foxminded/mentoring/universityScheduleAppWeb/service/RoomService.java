@@ -58,6 +58,7 @@ public class RoomService {
 
     @Transactional
     @Secured("ROLE_ADMIN")
+    @Auditable
     public void updateRoom(Long id, Room room) {
         Room existingRoom = findById(id);
 
@@ -69,6 +70,7 @@ public class RoomService {
 
     @Transactional
     @Secured("ROLE_ADMIN")
+    @Auditable
     public void deleteRoom(Long id) {
         roomRepository.deleteById(id);
     }
