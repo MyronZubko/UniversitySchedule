@@ -1,8 +1,9 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.aspect;
 
 import lombok.RequiredArgsConstructor;
-import org.aspectj.lang.ProceedingJoinPoint;
-import org.aspectj.lang.annotation.Around;
+import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.AfterReturning;
+import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
 import ua.foxminded.mentoring.universityScheduleAppWeb.logging.AuditLogger;
@@ -13,21 +14,24 @@ public class AuditAspect {
 
     private final AuditLogger auditLogger;
 
-    @Around("@annotation(ua.foxminded.mentoring.universityScheduleAppWeb.anotation.Auditable)")
-    public Object logAction(ProceedingJoinPoint joinPoint) throws  Throwable{
+    @AfterReturning(pointcut = "@annotation(ua.foxminded.mentoring.universityScheduleAppWeb.annotation.Auditable)", returning = "result")
+    public void logSuccess(JoinPoint joinPoint, Object result) {
         String method = joinPoint.getSignature().getName();
         String action = extractAction(method);
         String entity = extractEntity(joinPoint);
-        String id = extractId(joinPoint);
+        String id = extractId(joinPoint.getArgs());
 
-        try {
-            Object result = joinPoint.proceed();
-            auditLogger.logSuccess(entity, id, action);
-            return result;
-        } catch (Exception ex) {
-            auditLogger.logFailure(entity, id, action, ex);
-            throw ex;
-        }
+        auditLogger.logSuccess(entity, id, action);
+    }
+
+    @AfterThrowing(pointcut = "@annotation(ua.foxminded.mentoring.universityScheduleAppWeb.annotation.Auditable)", throwing = "ex")
+    public void logFailure(JoinPoint joinPoint, Exception ex) {
+        String method = joinPoint.getSignature().getName();
+        String action = extractAction(method);
+        String entity = extractEntity(joinPoint);
+        String id = extractId(joinPoint.getArgs());
+
+        auditLogger.logFailure(entity, id, action, ex);
     }
 
     private String extractAction(String method) {
@@ -37,17 +41,16 @@ public class AuditAspect {
         return "action";
     }
 
-    private String extractEntity(ProceedingJoinPoint joinPoint) {
+    private String extractEntity(JoinPoint joinPoint) {
         return joinPoint.getTarget().getClass().getSimpleName().replace("Service", "");
     }
 
-    private String extractId(ProceedingJoinPoint joinPoint) {
-        for (Object arg : joinPoint.getArgs()) {
+    private String extractId(Object[] args) {
+        for (Object arg : args) {
             if (arg instanceof Long) return arg.toString();
         }
         return "N/A";
     }
-
-
-
 }
+
+

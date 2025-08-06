@@ -1,13 +1,11 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ua.foxminded.mentoring.universityScheduleAppWeb.anotation.Auditable;
+import ua.foxminded.mentoring.universityScheduleAppWeb.annotation.Auditable;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Room;
