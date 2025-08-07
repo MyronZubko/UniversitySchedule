@@ -4,7 +4,6 @@ import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -36,6 +35,7 @@ class TeacherServiceTest {
     private TeacherRepository teacherRepository;
     @Mock
     private RoleService roleService;
+
     @Mock
     private AuditLogService auditLogService;
     @Mock
@@ -51,10 +51,7 @@ class TeacherServiceTest {
 
     @BeforeEach
     void setUp() {
-        teacherRole = Role.builder()
-                .id(1L)
-                .name("TEACHER")
-                .build();
+        teacherRole = Role.builder().id(1L).name("TEACHER").build();
 
         inputTeacher = TeacherTestDataFactory.createDefaultTeacher();
         inputTeacher.setId(null);
@@ -64,24 +61,19 @@ class TeacherServiceTest {
     void createTeacher_ShouldSaveTeacherSuccessfully() {
         TeacherFormDto dto = TeacherTestDataFactory.createRandomTeacherFormDto();
         Department department = DepartmentTestDataFactory.createFullDepartment();
-        Teacher teacher = Teacher.builder()
-                .firstName(dto.firstName())
-                .lastName(dto.lastName())
-                .department(department)
-                .userName(dto.userName())
-                .password(dto.password())
-                .build();
+        Teacher teacher = Teacher.builder().firstName(dto.firstName()).lastName(dto.lastName()).department(department).userName(dto.userName()).password(dto.password()).build();
 
-        Role teacherRole = Role.builder()
-                .id(2L)
-                .name("TEACHER")
-                .build();
+        Role teacherRole = Role.builder().id(2L).name("TEACHER").build();
 
         when(departmentService.getReferenceById(dto.departmentId())).thenReturn(department);
         when(teacherMapper.toEntity(dto, department)).thenReturn(teacher);
         when(roleService.getByName("TEACHER")).thenReturn(teacherRole);
         when(passwordEncoder.encode(anyString())).thenReturn("encodedPassword");
-        when(teacherRepository.save(teacher)).thenReturn(teacher);
+
+        when(teacherRepository.save(teacher)).thenAnswer(invocation -> {
+            teacher.setId(46L);
+            return teacher;
+        });
 
         teacherService.createTeacher(dto);
 
@@ -96,18 +88,9 @@ class TeacherServiceTest {
     void createTeacher_ShouldThrowException() {
         TeacherFormDto dto = TeacherTestDataFactory.createRandomTeacherFormDto();
         Department department = DepartmentTestDataFactory.createFullDepartment();
-        Teacher teacher = Teacher.builder()
-                .firstName(dto.firstName())
-                .lastName(dto.lastName())
-                .department(department)
-                .userName(dto.userName())
-                .password(dto.password())
-                .build();
+        Teacher teacher = Teacher.builder().firstName(dto.firstName()).lastName(dto.lastName()).department(department).userName(dto.userName()).password(dto.password()).build();
 
-        Role teacherRole = Role.builder()
-                .id(2L)
-                .name("TEACHER")
-                .build();
+        Role teacherRole = Role.builder().id(2L).name("TEACHER").build();
 
         when(departmentService.getReferenceById(dto.departmentId())).thenReturn(department);
         when(teacherMapper.toEntity(dto, department)).thenReturn(teacher);
@@ -116,17 +99,13 @@ class TeacherServiceTest {
 
         when(teacherRepository.save(teacher)).thenThrow(new DataIntegrityViolationException("Duplicate"));
 
-        DataIntegrityViolationException exception = assertThrows(
-                DataIntegrityViolationException.class,
-                () -> teacherService.createTeacher(dto)
-        );
+        DataIntegrityViolationException exception = assertThrows(DataIntegrityViolationException.class, () -> teacherService.createTeacher(dto));
 
         assertEquals("Duplicate", exception.getMessage());
 
         verify(teacherRepository).save(teacher);
 
     }
-
 
 
     @Test
@@ -149,8 +128,7 @@ class TeacherServiceTest {
 
         when(teacherRepository.findById(897L)).thenReturn(Optional.empty());
 
-        EntityNotFoundException ex = assertThrows(EntityNotFoundException.class,
-                () -> teacherService.updateTeacher(897L, inputTeacher));
+        EntityNotFoundException ex = assertThrows(EntityNotFoundException.class, () -> teacherService.updateTeacher(897L, inputTeacher));
 
         assertTrue(ex.getMessage().contains("Teacher with ID 897 not found"));
 
@@ -164,15 +142,9 @@ class TeacherServiceTest {
 
         String firstName = "Oleh";
         String lastName = "Karpa";
-        Teacher existing = Teacher.builder()
-                .id(42L)
-                .firstName(firstName)
-                .lastName(lastName)
-                .userName("oleh.karpa")
-                .build();
+        Teacher existing = Teacher.builder().id(42L).firstName(firstName).lastName(lastName).userName("oleh.karpa").build();
 
-        when(teacherRepository.findByFirstNameAndLastName(firstName, lastName))
-                .thenReturn(Optional.of(existing));
+        when(teacherRepository.findByFirstNameAndLastName(firstName, lastName)).thenReturn(Optional.of(existing));
 
         Teacher result = teacherService.findByFirstNameAndLastName(firstName, lastName);
 
@@ -189,21 +161,15 @@ class TeacherServiceTest {
 
         String firstName = "Non";
         String lastName = "Existent";
-        when(teacherRepository.findByFirstNameAndLastName(firstName, lastName))
-                .thenReturn(Optional.empty());
+        when(teacherRepository.findByFirstNameAndLastName(firstName, lastName)).thenReturn(Optional.empty());
 
-        EntityNotFoundException ex = assertThrows(
-                EntityNotFoundException.class,
-                () -> teacherService.findByFirstNameAndLastName(firstName, lastName)
-        );
+        EntityNotFoundException ex = assertThrows(EntityNotFoundException.class, () -> teacherService.findByFirstNameAndLastName(firstName, lastName));
         String expectedMessage = "Teacher with Name " + firstName + lastName + "not found";
-        assertTrue(ex.getMessage().contains(expectedMessage),
-                "Expected exception message to contain: " + expectedMessage + " but was: " + ex.getMessage() + "");
+        assertTrue(ex.getMessage().contains(expectedMessage), "Expected exception message to contain: " + expectedMessage + " but was: " + ex.getMessage() + "");
 
         verify(teacherRepository).findByFirstNameAndLastName(firstName, lastName);
         verifyNoMoreInteractions(teacherRepository);
     }
-
 
 
 }

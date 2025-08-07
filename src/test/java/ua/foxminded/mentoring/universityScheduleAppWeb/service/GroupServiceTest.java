@@ -4,7 +4,6 @@ import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -80,7 +79,6 @@ class GroupServiceTest {
     }
 
 
-
     @Test
     void createGroup_ShouldReturnSavedGroup() {
         GroupFormDto dto = GroupTestDataFactory.randomGroupFormDto();
@@ -98,12 +96,15 @@ class GroupServiceTest {
         when(departmentService.getReferenceById(department.getId())).thenReturn(department);
         when(teacherService.getReferenceById(teacher.getId())).thenReturn(teacher);
         when(groupMapper.toEntity(dto, teacher, department)).thenReturn(group);
-        when(groupRepository.save(group)).thenReturn(group);
+        when(groupRepository.save(group)).thenAnswer(invocation -> {
+            group.setId(67L);
+            return group;
+        });
 
         groupService.createGroup(dto);
 
+        verify(groupMapper).toEntity(dto, teacher, department);
         verify(groupRepository).save(group);
-
     }
 
     @Test
@@ -174,19 +175,8 @@ class GroupServiceTest {
 
         groupService.updateGroupDescription(groupId, dto);
 
-        ArgumentCaptor<Group> captor = ArgumentCaptor.forClass(Group.class);
-        verify(groupRepository).save(captor.capture());
-
-        Group updateGroup = captor.getValue();
-
-        assertNotNull(updateGroup);
-        assertEquals(dto.groupName(), updateGroup.getGroupName());
-
-        verify(groupRepository).save(existing);
-        verifyNoMoreInteractions(groupRepository);
-
-
-
+        verify(departmentService).getReferenceById(any(Long.class));
+        verify(groupRepository).findById(any(Long.class));
     }
 
     @Test

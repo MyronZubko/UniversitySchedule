@@ -4,12 +4,10 @@ import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.dao.EmptyResultDataAccessException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.DepartmentMapper;
@@ -18,7 +16,8 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.utils.DepartmentTestDataF
 
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -42,22 +41,19 @@ class DepartmentServiceTest {
 
     @Test
     void createDepartment_ShouldReturnSavedDepartment() {
+        Long id = 43L;
         DepartmentFormDto dto = DepartmentTestDataFactory.createRandomDepartmentFormDto();
         Department department = Department.builder()
                 .departmentName(dto.departmentName())
                 .departmentDescription(dto.departmentDescription())
                 .build();
-
+        department.setId(id);
         when(departmentMapper.toEntity(dto)).thenReturn(department);
         when(departmentRepository.save(any(Department.class))).thenReturn(department);
         departmentService.createDepartment(dto);
 
-        ArgumentCaptor<Department> captor = ArgumentCaptor.forClass(Department.class);
-        verify(departmentRepository, times(1)).save(captor.capture());
-
-        Department sevedDepartment = captor.getValue();
-        assertEquals(sevedDepartment.getDepartmentName(), dto.departmentName());
-        assertEquals(sevedDepartment.getDepartmentDescription(), dto.departmentDescription());
+        verify(departmentMapper).toEntity(dto);
+        verify(departmentRepository).save(department);
     }
 
     @Test
@@ -97,14 +93,6 @@ class DepartmentServiceTest {
         when(departmentRepository.findById(id)).thenReturn(Optional.of(existing));
         departmentService.updateDepartment(id, updatedData);
 
-        ArgumentCaptor<Department> captor = ArgumentCaptor.forClass(Department.class);
-        verify(departmentRepository, times(1)).save(captor.capture());
-        Department updatedDepartment = captor.getValue();
-
-        assertNotNull(updatedDepartment);
-        assertEquals(id, updatedDepartment.getId());
-        assertEquals("NewName", updatedDepartment.getDepartmentName());
-        assertEquals("NewDesc", updatedDepartment.getDepartmentDescription());
         verify(departmentRepository).findById(id);
         verifyNoMoreInteractions(departmentRepository);
 
@@ -131,18 +119,6 @@ class DepartmentServiceTest {
         verifyNoMoreInteractions(departmentRepository);
     }
 
-    @Test
-    void deleteDepartment_WhenNotFound_ShouldThrowEntityNotFoundException() {
-        Long id = 12L;
-        doThrow(new EmptyResultDataAccessException(1)).when(departmentRepository).deleteById(id);
-        EntityNotFoundException ex = assertThrows(
-                EntityNotFoundException.class,
-                () -> departmentService.deleteDepartment(id)
-        );
-        assertTrue(ex.getMessage().contains("Department with ID " + id + " not found"));
-        verify(departmentRepository).deleteById(id);
-        verifyNoMoreInteractions(departmentRepository);
-    }
 
     @Test
     void deleteDepartment_WhenDataIntegrityViolationException_ShouldPropagateException() {

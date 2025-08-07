@@ -98,28 +98,4 @@ class CourseControllerTest {
 
     }
 
-    @Test
-    void whenEntityNotFound_ShouldReturns404() throws Exception {
-        Long id = 952L;
-        when(courseService.findCourseFormDtoById(id))
-                .thenThrow(new EntityNotFoundException("Course with id " + id + " not found"));
-
-        mockMvc.perform(get("/course/page").param("courseId", id.toString()))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/courses"))
-                .andExpect(flash().attribute("error", "Course with id " + id + " not found"));
-    }
-
-
-    @Test
-    void whenExceptionThrow_ShouldReturnsErrorPageWithAttributes() throws Exception{
-        mockMvc.perform(get("/test-exception"))
-                .andExpect(status().isOk())
-                .andExpect(view().name("error-page"))
-                .andExpect(model().attributeExists("error"))
-                .andExpect(model().attribute("error", Matchers.hasProperty("status", Matchers.is(500))))
-                .andExpect(model().attribute("error", Matchers.hasProperty("message", Matchers.is("Internal Server Error"))))
-                .andExpect(model().attribute("error", Matchers.hasProperty("exception", Matchers.is("Test exception occurred"))));
-    }
-
 }

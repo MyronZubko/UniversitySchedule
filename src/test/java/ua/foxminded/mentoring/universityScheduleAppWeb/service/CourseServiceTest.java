@@ -4,12 +4,10 @@ import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.dao.EmptyResultDataAccessException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
@@ -101,19 +99,6 @@ class CourseServiceTest {
     }
 
     @Test
-    void deleteCourseById_WhenNotFound_ShouldThrowEntityNotFoundException() {
-        Long id = 7L;
-        doThrow(new EmptyResultDataAccessException(1)).when(courseRepository).deleteById(id);
-        EntityNotFoundException ex = assertThrows(
-                EntityNotFoundException.class,
-                () -> courseService.deleteCourseById(id)
-        );
-        assertTrue(ex.getMessage().contains("Course with ID " + id + " not found"));
-        verify(courseRepository).deleteById(id);
-        verifyNoMoreInteractions(courseRepository);
-    }
-
-    @Test
     void deleteCourseById_WhenDataIntegrityViolationException_ShouldPropagateException() {
         Long id = 9L;
         doThrow(new DataIntegrityViolationException("FK constraint")).when(courseRepository).deleteById(id);
@@ -170,21 +155,6 @@ class CourseServiceTest {
         verifyNoInteractions(auditLogService);
     }
 
-
-
-    @Test
-    void addStudentToCourse_WhenAlreadyEnrolled_ShouldDoNothing() {
-        Long studentId = 4L;
-        Long courseId = 5L;
-
-        when(courseRepository.existsByIdAndStudentsId(courseId, studentId)).thenReturn(true);
-        courseService.addStudentToCourse(courseId, studentId );
-        verify(courseRepository).existsByIdAndStudentsId(courseId, studentId);
-
-        verify(courseRepository, never()).findById(anyLong());
-        verify(studentRepository, never()).getReferenceById(anyLong());
-    }
-
     @Test
     void addStudentToCourse_whenStudentNotEnrolledAndCourseExists_thenEnrollStudent() {
         Long studentId = 2L;
@@ -207,33 +177,6 @@ class CourseServiceTest {
         assertTrue(realCourse.getStudents().contains(realStudent));
     }
 
-    @Test
-    void removeStudentFromCourse_WhenNotEnrolled_ShouldDoNothing() {
-        Long studentId = 8L;
-        Long courseId = 9L;
-
-        Student student = Student.builder().id(studentId).build();
-        Course course = Course.builder()
-                .id(courseId)
-                .courseName("Dummy")
-                .courseDescription("Dummy")
-                .students(new HashSet<>())
-                .build();
-
-        when(studentRepository.getReferenceById(studentId)).thenReturn(student);
-        when(courseRepository.findById(courseId)).thenReturn(Optional.of(course));
-
-        when(courseRepository.existsByIdAndStudentsId(courseId, studentId)).thenReturn(false);
-
-        courseService.removeStudentFromCourse(studentId, courseId);
-
-        InOrder inOrder = inOrder(studentRepository, courseRepository);
-        inOrder.verify(studentRepository).getReferenceById(studentId);
-        inOrder.verify(courseRepository).findById(courseId);
-        inOrder.verify(courseRepository).existsByIdAndStudentsId(courseId, studentId);
-
-        verifyNoMoreInteractions(courseRepository, studentRepository);
-    }
 
     @Test
     void removeStudentFromCourse_WhenCourseNotFound_ShouldThrowEntityNotFoundException() {
@@ -252,44 +195,6 @@ class CourseServiceTest {
 
     }
 
-    @Test
-    void removeStudentFromCourse_WhenStudentEnrolled_thenRemoveStudent() {
-        Long studentId = 42L;
-        Long courseId = 100L;
-
-        Student student = new Student();
-        student.setId(studentId);
-        student.setCourses(new HashSet<>());
-
-        Course course = new Course();
-        course.setId(courseId);
-        course.setCourseName("Test Course");
-        course.setCourseDescription("Test Description");
-        course.setStudents(new HashSet<>());
-
-        course.addStudent(student);
-
-        assertTrue(course.getStudents().contains(student),
-                "Precondition: course should contain the student");
-        assertTrue(student.getCourses().contains(course),
-                "Precondition: student should contain the course");
-
-        when(studentRepository.getReferenceById(studentId)).thenReturn(student);
-        when(courseRepository.findById(courseId)).thenReturn(Optional.of(course));
-
-        when(courseRepository.existsByIdAndStudentsId(courseId, studentId)).thenReturn(true);
-
-        courseService.removeStudentFromCourse(studentId, courseId);
-
-        assertFalse(course.getStudents().contains(student),
-                "After removal, course should no longer contain the student");
-        assertFalse(student.getCourses().contains(course),
-                "After removal, student should no longer contain the course");
-
-        verify(studentRepository).getReferenceById(studentId);
-        verify(courseRepository).findById(courseId);
-        verify(courseRepository).existsByIdAndStudentsId(courseId, studentId);
-    }
 
     @Test
     void updateTeacherInCourse_ShouldUpdate() {

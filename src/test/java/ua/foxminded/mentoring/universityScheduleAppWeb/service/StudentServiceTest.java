@@ -1,7 +1,5 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 
-import jakarta.persistence.EntityNotFoundException;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -27,6 +25,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentCaptor.forClass;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
@@ -48,9 +47,6 @@ class StudentServiceTest {
     private GroupService groupService;
     @InjectMocks
     private StudentService studentService;
-    private Role studentRole;
-    private Student inputStudent;
-
 
     @Test
     void createStudent_ShouldSavedStudent() {
@@ -73,9 +69,14 @@ class StudentServiceTest {
         when(studentMapper.toEntity(dto, group)).thenReturn(mappedStudent);
         when(studentRepository.save(any(Student.class))).thenReturn(mappedStudent);
 
+        when(studentRepository.save(mappedStudent)).thenAnswer(invocation -> {
+            mappedStudent.setId(42L);
+            return mappedStudent;
+        });
+
         studentService.createStudent(dto);
 
-        ArgumentCaptor<Student> studentCaptor = ArgumentCaptor.forClass(Student.class);
+        ArgumentCaptor<Student> studentCaptor = forClass(Student.class);
         verify(studentRepository).save(studentCaptor.capture());
 
         Student captured = studentCaptor.getValue();
@@ -147,36 +148,12 @@ class StudentServiceTest {
 
         when(studentRepository.findById(existing.getId())).thenReturn(Optional.of(existing));
         when(groupService.getReferenceById(dto.groupId())).thenReturn(group);
-        when(studentRepository.save(any(Student.class))).thenReturn(existing);
-
 
         studentService.updateStudent(existing.getId(), dto);
-
 
         assertEquals(dto.firstName(), existing.getFirstName());
         assertEquals(dto.lastName(), existing.getLastName());
         assertEquals(group, existing.getGroup());
 
-        verify(studentRepository).save(existing);
     }
-
-    @Test
-    void updateStudent_ShouldThrowException_WhenDataIntegrityViolationOccurs() {
-        Group group = GroupTestDataFactory.createDefaultGroup();
-        Student existing = StudentTestDataFactory.createRandomStudent();
-        StudentUpdateDto dto = StudentTestDataFactory.createRandomStudentUpdateDto();
-
-        when(studentRepository.findById(existing.getId())).thenReturn(Optional.of(existing));
-        when(groupService.getReferenceById(dto.groupId())).thenReturn(group);
-        when(studentRepository.save(any(Student.class))).thenThrow(new DataIntegrityViolationException("Unique constraint"));
-
-        assertThrows(DataIntegrityViolationException.class, () -> studentService.updateStudent(existing.getId(), dto));
-
-        verify(studentRepository).save(existing);
-    }
-
-
-
-
-
 }

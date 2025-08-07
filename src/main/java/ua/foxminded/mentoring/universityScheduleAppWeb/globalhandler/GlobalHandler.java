@@ -9,7 +9,6 @@ import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ErrorResponse;
 import ua.foxminded.mentoring.universityScheduleAppWeb.exception.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.AuditLogService;
@@ -20,12 +19,6 @@ import java.time.LocalDateTime;
 public class GlobalHandler {
 
     private final Logger logger = LoggerFactory.getLogger(GlobalHandler.class);
-
-    private final AuditLogService auditLogService;
-
-    public GlobalHandler(AuditLogService auditLogService) {
-        this.auditLogService = auditLogService;
-    }
 
     @ExceptionHandler(EntityNotFoundException.class)
     public String handleEntityNotFoundException(EntityNotFoundException ex,
