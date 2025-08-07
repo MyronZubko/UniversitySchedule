@@ -1,10 +1,5 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 
-import jakarta.persistence.EntityNotFoundException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.annotation.Secured;
@@ -20,9 +15,6 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.exception.GroupNotFoundEx
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.GroupRepository;
 
-import static org.springframework.util.StringUtils.capitalize;
-import static ua.foxminded.mentoring.universityScheduleAppWeb.service.AuditLogService.getPastTense;
-
 @Service
 @Transactional(readOnly = true)
 public class GroupService {
@@ -33,7 +25,6 @@ public class GroupService {
     private final GroupMapper groupMapper;
     private final AuditLogService auditLogService;
 
-    private final Logger logger = LoggerFactory.getLogger(GroupService.class);
 
     public GroupService(GroupRepository groupRepository, DepartmentService departmentService,
                         TeacherService teacherService, GroupMapper groupMapper,
@@ -75,14 +66,8 @@ public class GroupService {
     @Secured("ROLE_ADMIN")
     public void createGroup(GroupFormDto dto) {
         Group group = prepareGroup(dto);
-        try {
-            Group savedGroup = groupRepository.save(group);
-           logSuccess(savedGroup.getId(), "create");
-        } catch (DataIntegrityViolationException ex) {
-            logFailure(group.getGroupName(), "create", ex);
-            throw ex;
-        }
-
+        Group savedGroup = groupRepository.save(group);
+        auditLogService.logSuccess("Group", savedGroup.getId().toString(), "create");
     }
 
     private Group prepareGroup(GroupFormDto dto){
@@ -98,17 +83,10 @@ public class GroupService {
     public void deleteGroup(Long id) {
         Group group = findGroupById(id);
         setAcademicAdvisorNull(group);
-        try {
-            groupRepository.delete(group);
-            logSuccess(id, "delete");
-        } catch (EmptyResultDataAccessException ex) {
-            auditLogService.log("Delete group", "Group: " + id,
-                    "Group not found" );
-            throw new EntityNotFoundException("Group with ID " + id + " not found");
-        } catch (DataIntegrityViolationException ex) {
-            logFailure(id.toString(), "delete", ex);
-            throw ex;
-        }
+
+        groupRepository.delete(group);
+
+        auditLogService.logSuccess("Group", id.toString(), "delete");
     }
 
     private void setAcademicAdvisorNull(Group group){
@@ -118,7 +96,6 @@ public class GroupService {
             advisor.setGroup(null);
         }
         group.setAcademicAdvisor(null);
-
     }
 
     @Transactional
@@ -130,14 +107,7 @@ public class GroupService {
         existing.setGroupName(dto.groupName());
         existing.setDepartment(department);
 
-        try{
-            groupRepository.save(existing);
-            logSuccess(id, "update");
-        } catch (DataIntegrityViolationException ex){
-            logFailure(id.toString(), "update", ex);
-            throw ex;
-        }
-
+        auditLogService.logSuccess("Group", id.toString(), "update");
     }
 
     @Transactional
@@ -146,31 +116,9 @@ public class GroupService {
         Teacher teacher = teacherService.getReferenceById(teacherId);
         Group group = findGroupById(groupId);
         group.setAcademicAdvisor(teacher);
-        logger.info("Changed academic advisor in group with ID {} ", groupId);
+
         auditLogService.log("Change Academic Advisor", "Group: " + groupId,
                 "Success" );
-
     }
-
-    private void logSuccess(Long id, String action) {
-        logger.info("Group with ID {} successfully {}.", id, action);
-        auditLogService.log(
-                capitalize(action) + " Group",
-                "Group ID " + id,
-                "Successfully " + getPastTense(action));
-    }
-
-    private void logFailure(String identifier, String action, Exception ex) {
-        logger.error("Failed to {} Group with ID {}: {} ", action, identifier, ex.getMessage());
-        auditLogService.log(
-                capitalize(action) + " Group",
-                "Group ID " + identifier,
-                "Failure " + getPastTense(action));
-
-    }
-
-
-
-
 
 }

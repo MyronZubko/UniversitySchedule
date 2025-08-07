@@ -1,10 +1,6 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 
 import jakarta.persistence.EntityNotFoundException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.annotation.Secured;
@@ -23,11 +19,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
 
-import java.util.List;
 import java.util.Set;
-
-import static org.springframework.util.StringUtils.capitalize;
-import static ua.foxminded.mentoring.universityScheduleAppWeb.service.AuditLogService.getPastTense;
 
 @Service
 @Transactional(readOnly = true)
@@ -55,7 +47,6 @@ public class StudentService {
         this.courseMapper = courseMapper;
     }
 
-    private final Logger logger = LoggerFactory.getLogger(StudentService.class);
 
     public Student findById(Long id) {
         return studentRepository.findById(id).
@@ -108,14 +99,9 @@ public class StudentService {
     @Secured("ROLE_ADMIN")
     public void createStudent(StudentFormDto dto) {
         Student student = prepareStudent(dto);
+        Student savedStudent = studentRepository.save(student);
 
-        try {
-            Student savedStudent = studentRepository.save(student);
-            logSuccess(savedStudent.getId(), "create");
-        } catch (DataIntegrityViolationException ex) {
-            logFailure(student.getUserName(), "create", ex);
-            throw ex;
-        }
+        auditLogService.logSuccess("Student",savedStudent.getId().toString(), "create");
     }
 
     private Student prepareStudent(StudentFormDto dto) {
@@ -140,27 +126,17 @@ public class StudentService {
         existing.setFirstName(dto.firstName());
         existing.setLastName(dto.lastName());
         existing.setGroup(group);
-        try {
-            studentRepository.save(existing);
-            logSuccess(id, "update");
-        } catch (DataIntegrityViolationException ex) {
-            logFailure(id.toString(), "update", ex);
-            throw ex;
-        }
+
+        auditLogService.logSuccess("Student", id.toString(),"update");
+
     }
 
     @Transactional
     @Secured("ROLE_ADMIN")
     public void deleteById(Long id) {
-        try {
-            studentRepository.deleteById(id);
-            logSuccess(id, "delete");
-        } catch (EmptyResultDataAccessException ex) {
-            throw new EntityNotFoundException("Student with ID" + id + " not found");
-        } catch (DataIntegrityViolationException ex) {
-            logFailure(id.toString(), "delete", ex);
-            throw ex;
-        }
+        studentRepository.deleteById(id);
+
+        auditLogService.logSuccess("Student",id.toString(), "delete");
     }
 
     @Transactional
@@ -168,45 +144,23 @@ public class StudentService {
     public void addStudentToGroup(Long studentId, Long groupId) {
         Group group = groupService.getReferenceById(groupId);
 
-        studentRepository.findById(studentId)
-                .ifPresent(student -> {
-                    student.setGroup(group);
-                    logger.info("Student {} successfully enrolled in group {}", studentId, groupId);
-                    auditLogService.log("Add student to group", "Student ID " + studentId
-                            + ", Group ID " + groupId, "Success");
-                });
+        Student student = findById(studentId);
+
+        student.setGroup(group);
+
+        auditLogService.log("Add student to group", "Student ID " + studentId
+                + ", Group ID " + groupId, "Success");
     }
 
     @Transactional
     @Secured("ROLE_STAFF")
     public void removeStudentFromGroup(Long studentId) {
-        studentRepository.findById(studentId)
-                .ifPresent(student -> {
-                    Long groupId = student.getGroup() != null ? student.getGroup().getId() : null;
-                    student.setGroup(null);
-                    logger.info("Student {} successfully remove from group {}", studentId, groupId);
-                    auditLogService.log("Remove student from group", "Student ID " + studentId
-                            + ", Group ID " + groupId, "Success");
-                });
+
+        Student student = findById(studentId);
+        Long groupId = student.getGroup() != null ? student.getGroup().getId() : null;
+        student.setGroup(null);
+        auditLogService.log("Remove student from group", "Student ID " + studentId
+                + ", Group ID " + groupId, "Success");
     }
-
-
-    private void logSuccess(Long id, String action) {
-        logger.info("Student with ID {} successfully {}.", id, action);
-        auditLogService.log(
-                capitalize(action) + " Student",
-                "Student ID " + id,
-                "Successfully " + getPastTense(action));
-    }
-
-    private void logFailure(String identifier, String action, Exception ex) {
-        logger.error("Failed to {} student with ID {}: {} ", action, identifier, ex.getMessage());
-        auditLogService.log(
-                capitalize(action) + " Student",
-                "Student ID " + identifier,
-                "Failure " + getPastTense(action));
-
-    }
-
 
 }
