@@ -16,6 +16,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
+import ua.foxminded.mentoring.universityScheduleAppWeb.exception.GroupNotFoundException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.GroupMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.GroupRepository;
 
@@ -55,7 +56,7 @@ public class GroupService {
 
     public Group findGroupById(Long groupId) {
         return groupRepository.findById(groupId).orElseThrow(() ->
-                new EntityNotFoundException("Failed to find group with ID: " + groupId));
+                new GroupNotFoundException("Failed to find group with ID: " + groupId));
     }
 
     public GroupViewDto findGroupViewDtoById(Long groupId){

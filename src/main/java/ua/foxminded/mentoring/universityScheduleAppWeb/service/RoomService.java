@@ -50,15 +50,14 @@ public class RoomService {
 
     @Transactional
     @Secured("ROLE_ADMIN")
-    @Auditable
     public void createRoom(RoomFormDto dto) {
         Room room = roomMapper.toEntity(dto);
-        roomRepository.save(room);
+        Room savedRoom = roomRepository.save(room);
+        auditLogService.logSuccess("Room", savedRoom.getId().toString(), "create");
     }
 
     @Transactional
     @Secured("ROLE_ADMIN")
-    @Auditable
     public void updateRoom(Long id, Room room) {
         Room existingRoom = findById(id);
 
@@ -66,14 +65,14 @@ public class RoomService {
         existingRoom.setRoomName(room.getRoomName());
         existingRoom.setRoomDescription(room.getRoomDescription());
 
+        auditLogService.logSuccess("Room", id.toString(), "update");
     }
 
     @Transactional
     @Secured("ROLE_ADMIN")
-    @Auditable
     public void deleteRoom(Long id) {
         roomRepository.deleteById(id);
+        auditLogService.logSuccess("Room", id.toString(), "delete");
     }
-
 
 }

@@ -18,6 +18,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
+import ua.foxminded.mentoring.universityScheduleAppWeb.exception.StudentNotFoundException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
@@ -58,7 +59,7 @@ public class StudentService {
 
     public Student findById(Long id) {
         return studentRepository.findById(id).
-                orElseThrow(() -> new EntityNotFoundException("Student with ID " + id + " not found"));
+                orElseThrow(() -> new StudentNotFoundException("Student with ID " + id + " not found"));
     }
 
     public Student findByFirstNameAndLastName(String firstName, String lastName) {

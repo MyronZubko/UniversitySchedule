@@ -16,6 +16,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
+import ua.foxminded.mentoring.universityScheduleAppWeb.exception.TeacherNotFoundException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.TeacherRepository;
 
@@ -54,7 +55,7 @@ public class TeacherService {
 
     public Teacher findById(Long id) {
         return teacherRepository.findById(id).
-                orElseThrow(() -> new EntityNotFoundException("Teacher with ID " + id + " not found"));
+                orElseThrow(() -> new TeacherNotFoundException("Teacher with ID " + id + " not found"));
     }
     public Teacher getReferenceById(Long teacherId) {
         return teacherRepository.getReferenceById(teacherId);

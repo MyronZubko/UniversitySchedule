@@ -1,5 +1,7 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -11,12 +13,16 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.security.AuthenticationFa
 
 import java.time.LocalDateTime;
 
+import static org.springframework.util.StringUtils.capitalize;
+
 @Service
 public class AuditLogService {
     private final AuditLogRepository auditLogRepository;
     private final AuthenticationFacade auth;
 
     private final AuditMapper auditMapper;
+
+    private final Logger logger = LoggerFactory.getLogger(AuditLogService.class);
 
     public AuditLogService(AuditLogRepository auditLogRepository, AuthenticationFacade auth,
                            AuditMapper auditMapper) {
@@ -38,6 +44,24 @@ public class AuditLogService {
     public Page<AuditDto> getHistory(Pageable pageable) {
         Page<AuditLog> page = auditLogRepository.findAllByOrderByTimestampDesc(pageable);
         return auditMapper.toDtoPage(page);
+    }
+
+    public void logSuccess(String entity, String id, String action) {
+        logger.info("{} with ID {} successfully {}.", entity, id, action);
+        log(
+                capitalize(action) + " " + entity,
+                entity + " ID " + id,
+                "Successfully " + getPastTense(action)
+        );
+    }
+
+    public void logFailure(String entity, String id, String action, Exception ex) {
+        logger.error("Failed to {} {} with ID {}: {}", action, entity, id, ex.getMessage());
+        log(
+                capitalize(action) + " " + entity,
+                entity + " ID " + id,
+                "Failure " + getPastTense(action)
+        );
     }
 
     public static String getPastTense(String action) {

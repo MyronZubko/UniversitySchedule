@@ -17,6 +17,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
+import ua.foxminded.mentoring.universityScheduleAppWeb.exception.CourseNotFoundException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.CourseRepository;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
@@ -66,12 +67,12 @@ public class CourseService {
 
     public Course findById(Long id) {
         return courseRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
+                .orElseThrow(() -> new CourseNotFoundException("Course with ID " + id + " not found"));
     }
 
     public Course findByIdWithTeacher(Long id) {
         return courseRepository.findByIdWithTeachers(id)
-                .orElseThrow(() -> new EntityNotFoundException("Course with ID " + id + " not found"));
+                .orElseThrow(() -> new CourseNotFoundException("Course with ID " + id + " not found"));
     }
 
     public CourseUpdateDto findCourseUpdateDtoById(Long courseId){
