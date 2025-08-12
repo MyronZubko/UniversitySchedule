@@ -7,12 +7,15 @@ import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Department;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.exception.TeacherNotFoundException;
+import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.TeacherRepository;
 
@@ -28,19 +31,22 @@ public class TeacherService {
     private final DepartmentService departmentService;
     private final TeacherMapper teacherMapper;
     private final AuditLogService auditLogService;
+    private final CourseMapper courseMapper;
 
     public TeacherService(TeacherRepository teacherRepository,
                           RoleService roleService,
                           PasswordEncoder passwordEncoder,
                           DepartmentService departmentService,
                           TeacherMapper teacherMapper,
-                          AuditLogService auditLogService) {
+                          AuditLogService auditLogService,
+                          CourseMapper courseMapper) {
         this.teacherRepository = teacherRepository;
         this.roleService = roleService;
         this.passwordEncoder = passwordEncoder;
         this.departmentService = departmentService;
         this.teacherMapper = teacherMapper;
         this.auditLogService = auditLogService;
+        this.courseMapper = courseMapper;
     }
 
     public Teacher findById(Long id) {
@@ -72,6 +78,15 @@ public class TeacherService {
 
     public Page<TeacherViewDto> findAllTeacherDtosWithoutGroup(Pageable pageable) {
         return teacherMapper.toDtoPage(findAllTeacherWithoutGroup(pageable));
+    }
+
+    public TeacherViewDto findTeacherViewDtoById(Long teacherId) {
+        return teacherMapper.toDto(findById(teacherId));
+
+    }
+
+    public Page<CourseViewDto> findAllCourseDtosByTeacherId(Long studentId, Pageable pageable) {
+        return courseMapper.toDtoPage(teacherRepository.findCoursesByTeacherId(studentId, pageable));
     }
 
     @Transactional

@@ -9,6 +9,10 @@
 <div th:replace="fragments/index-page-btn :: index-page-btn"></div>
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
+<div th:replace="~{fragments/user-data :: user-data(${teacher})}"></div>
+
+<a th:href="@{/teacher/courses(teacherId=${teacher.id})}" class="btn-student-courses">My Courses</a>
+<a th:href="@{/teacher/schedule(teacherId=${teacher.id})}" class="btn-student-schedule">My Schedule</a>
 
 </div>
 

@@ -1,10 +1,11 @@
 <div xmlns:th="http://www.thymeleaf.org"
-     th:fragment="user-data"
+     xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+     th:fragment="user-data(user)"
      class="user-data">
 
-    <a>ID: <span th:text="${student.id}">ID</span></a><br>
-    <a>First Name: <span th:text="${student.firstName}">First Name</span></a><br>
-    <a>Last Name: <span th:text="${student.lastName}">Last Name</span></a><br>
-    <a>Group: <span th:text="${student.groupName}">Group</span></a><br>
-
+    <a>ID: <span th:text="${user.id}">ID</span></a><br>
+    <a>First Name: <span th:text="${user.firstName}">First Name</span></a><br>
+    <a>Last Name: <span th:text="${user.lastName}">Last Name</span></a><br>
+    <a sec:authorize="hasRole('STUDENT')">Group: <span th:text="${user.groupName}">Group</span></a><br>
+    <a sec:authorize="hasRole('TEACHER')">Department: <span th:text="${user.departmentName}">Department</span></a><br>
 </div>

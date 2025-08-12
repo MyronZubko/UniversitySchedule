@@ -2,13 +2,7 @@ package ua.foxminded.mentoring.universityScheduleAppWeb.entity;
 
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import org.springframework.stereotype.Indexed;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.HashSet;
