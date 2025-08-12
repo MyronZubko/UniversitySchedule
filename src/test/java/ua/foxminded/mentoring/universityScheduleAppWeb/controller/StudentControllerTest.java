@@ -51,7 +51,7 @@ public class StudentControllerTest {
     }
 
     @Test
-    void showStudentCourses() throws Exception {
+    void showStudentCourses_ShouldReturnViewWithModelAttributes() throws Exception {
         Long studentId = 5L;
 
         CourseViewDto dto = CourseTestDataFactory.createRandomCourseViewDto();
