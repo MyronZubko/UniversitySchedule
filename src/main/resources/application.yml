@@ -47,6 +47,20 @@ spring:
     ansi:
       enabled: always
 
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: email@gmail.com
+    password: app_password
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+
 logging:
    level:
      net.ttddyy.dsproxy.listener: debug
@@ -55,4 +69,6 @@ logging:
      org.hibernate.SQL: DEBUG
      org.hibernate.type.descriptor.sql.BasicBinder: TRACE
      org.springframework.aop: DEBUG
+
+
 

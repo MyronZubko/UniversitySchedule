@@ -47,19 +47,6 @@ public class UserService {
         auditLogService.logSuccess("User", sevedUser.getId().toString(), "create");
     }
 
-    private User prepareUser(UserCreateDto dto) {
-        Set<Role> roles = getRoles(dto);
-        User user = userMapper.toEntity(dto, roles);
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-        return user;
-    }
-
-    private Set<Role> getRoles(UserCreateDto dto) {
-        return dto.roles().stream()
-                .map(roleService::getByName)
-                .collect(Collectors.toSet());
-    }
-
     @Transactional
     @Secured("ROLE_ADMIN")
     public void deleteById(Long id) {
@@ -87,5 +74,17 @@ public class UserService {
         user.setPassword(passwordEncoder.encode(newPassword));
     }
 
+    private User prepareUser(UserCreateDto dto) {
+        Set<Role> roles = getRoles(dto);
+        User user = userMapper.toEntity(dto, roles);
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        return user;
+    }
+
+    private Set<Role> getRoles(UserCreateDto dto) {
+        return dto.roles().stream()
+                .map(roleService::getByName)
+                .collect(Collectors.toSet());
+    }
 
 }
