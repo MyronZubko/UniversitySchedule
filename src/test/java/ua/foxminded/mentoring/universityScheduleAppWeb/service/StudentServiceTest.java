@@ -11,6 +11,7 @@ import org.mockito.quality.Strictness;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentRegistrationDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
@@ -155,5 +156,40 @@ class StudentServiceTest {
         assertEquals(dto.lastName(), existing.getLastName());
         assertEquals(group, existing.getGroup());
 
+    }
+    @Test
+    void registryStudent_ShouldSavedStudent() {
+        StudentRegistrationDto dto = StudentTestDataFactory.createRandomStudentRegistrationDto();
+        Role studentRole = RoleTestDataFactory.createStudentRole();
+        String encodedPass = "encodedPass";
+
+        Student mappedStudent = Student.builder()
+                .userName(dto.userName())
+                .firstName(dto.firstName())
+                .lastName(dto.lastName())
+                .password(dto.password())
+                .build();
+
+
+        when(roleService.getByName("STUDENT")).thenReturn(studentRole);
+        when(passwordEncoder.encode(dto.password())).thenReturn(encodedPass);
+        when(studentMapper.toEntity(dto, null)).thenReturn(mappedStudent);
+
+        when(studentRepository.save(mappedStudent)).thenAnswer(invocation -> {
+            mappedStudent.setId(42L);
+            return mappedStudent;
+        });
+
+        studentService.registryStudent(dto);
+
+        ArgumentCaptor<Student> studentCaptor = forClass(Student.class);
+        verify(studentRepository).save(studentCaptor.capture());
+
+        Student captured = studentCaptor.getValue();
+        assertEquals(dto.userName(), captured.getUserName());
+        assertEquals(dto.firstName(), captured.getFirstName());
+        assertEquals(dto.lastName(), captured.getLastName());
+        assertEquals(Set.of(studentRole), captured.getRoles());
+        assertEquals(encodedPass, captured.getPassword());
     }
 }

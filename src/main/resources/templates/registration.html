@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="fragments/head :: head('Student registration')"></head>
+<body class="login-page">
+<div th:replace="fragments/header :: siteHeader('Student registration')"></div>
+
+<div th:replace="fragments/index-page-btn :: index-page-btn"></div>
+
+<div class="registration-form">
+
+    <form th:action="@{/registration}" th:object="${studentRegistrationDto}" method="post" enctype="utf-8">
+        <div th:replace="fragments/csrf :: csrf-token"></div>
+        <div>
+            <label>First Name</label>
+            <input type="text" th:field="*{firstName}"/>
+            <p th:each="error: ${#fields.errors('firstName')}"
+               th:text="${error}">Validation error</p>
+        </div>
+        <div>
+            <label>Last Name</label>
+            <input type="text" th:field="*{lastName}"/>
+            <p th:each="error : ${#fields.errors('lastName')}"
+               th:text="${error}">Validation error</p>
+        </div>
+
+        <div>
+            <label>User Name</label>
+            <input type="text" th:field="*{userName}"/>
+            <p th:each="error : ${#fields.errors('userName')}"
+               th:text="${error}">Validation error</p>
+        </div>
+
+        <div>
+            <label>Password</label>
+            <input type="password" th:field="*{password}"/>
+            <p th:each="error : ${#fields.errors('password')}"
+               th:text="${error}">Validation error</p>
+        </div>
+        <div>
+            <label>Confirm password</label>
+            <input type="password" th:field="*{matchingPassword}"/>
+        </div>
+        <button type="submit">Registration</button>
+    </form>
+</div>
+</body>
+</html>

@@ -289,7 +289,8 @@ position: fixed;
     width: 100px;
 }
 
-.index-page-btn{
+.index-page-btn,
+.btn-registration{
     position: fixed;
     top: 200px;
     right: 30px;
@@ -299,6 +300,9 @@ position: fixed;
     padding: 10px;
     border-radius: 5px;
     text-align: center;
+    text-decoration: none;
+    color: inherit;
+    font: inherit;
 }
 
 .index-btn{
@@ -317,7 +321,9 @@ position: fixed;
     background: rgba(100,100,100,0.9);
     color: #fff;
 }
-.my-page-btn{
+.my-page-btn,
+.btn-registration
+{
     position: fixed;
     top: 200px;
     right: 30px;
@@ -343,7 +349,8 @@ position: fixed;
     text-decoration: none;
 }
 
-.my-page-btn:hover{
+.my-page-btn:hover,
+.btn-registration:hover{
     background: rgba(100,100,100,0.9);
     color: #fff;
 }
@@ -578,7 +585,8 @@ position: fixed;
 .edit-course,
 .create-user,
 .assign-student,
-.edit-student
+.edit-student,
+.registration-form
 {
     max-width: 400px;
     margin: 150px auto;
@@ -605,7 +613,9 @@ position: fixed;
 .create-user input[type="password"],
 .assign-student input[type="number"],
 .edit-student input[type="text"],
-.edit-student input[type="number"]
+.edit-student input[type="number"],
+.registration-form input[type="text"],
+.registration-form input[type="password"]
 {
     width: 100%;
     font-size: 1rem;
@@ -623,7 +633,8 @@ position: fixed;
 .edit-course button,
 .create-user button,
 .assign-student button,
-.edit-student button
+.edit-student button,
+.registration-form button
  {
     padding: 10 px;
     margin-top: 30px;
@@ -646,7 +657,8 @@ position: fixed;
 .create-schedule button:hover,
 .edit-course button:hover,
 .create-user button:hover,
-.assign-student button:hover
+.assign-student button:hover,
+.registration-form button:hover
 {
     background: rgba(100,100,100,0.9);
 }

@@ -34,7 +34,7 @@ public class SecurityConfig {
                 .userDetailsService(userDetailsService)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/index", "/index.html", "/login", "/perform_login",
-                                "/webjars/**", "/css/**"
+                                "/webjars/**", "/css/**", "/registration", "/registration/**", "/registration.html"
                         ).permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/student/**").hasRole("STUDENT")

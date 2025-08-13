@@ -4,6 +4,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.springframework.data.domain.Page;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentRegistrationDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
@@ -28,5 +29,8 @@ public interface StudentMapper {
     @Mapping(target = "group", source = "group")
     Student toEntity(StudentFormDto dto, Group group);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "group", source = "group")
+    Student toEntity(StudentRegistrationDto dto, Group group);
 
 }

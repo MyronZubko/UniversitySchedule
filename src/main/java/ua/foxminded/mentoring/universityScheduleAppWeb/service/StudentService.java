@@ -7,10 +7,7 @@ import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentUpdateDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
@@ -69,7 +66,6 @@ public class StudentService {
 
     public StudentViewDto findStudentViewDtoById(Long studentId) {
         return studentMapper.toDto(findById(studentId));
-
     }
 
     public Page<Student> findAllStudentByGroup(Long groupId, Pageable pageable) {
@@ -104,19 +100,11 @@ public class StudentService {
         auditLogService.logSuccess("Student",savedStudent.getId().toString(), "create");
     }
 
-    private Student prepareStudent(StudentFormDto dto) {
-        Group group = null;
-        if (dto.groupId() != null) {
-            group = groupService.getReferenceById(dto.groupId());
-        }
-        Student student = studentMapper.toEntity(dto, group);
-
-        Role studentRole = roleService.getByName("STUDENT");
-        student.setRoles(Set.of(studentRole));
-        student.setPassword(passwordEncoder.encode(student.getPassword()));
-        return student;
+    @Transactional
+    public void registryStudent(StudentRegistrationDto dto){
+        Student student = prepareRegistryStudent(dto);
+        studentRepository.save(student);
     }
-
 
     @Transactional
     @Secured({"ROLE_ADMIN","ROLE_STAFF"})
@@ -128,7 +116,6 @@ public class StudentService {
         existing.setGroup(group);
 
         auditLogService.logSuccess("Student", id.toString(),"update");
-
     }
 
     @Transactional
@@ -161,6 +148,36 @@ public class StudentService {
         student.setGroup(null);
         auditLogService.log("Remove student from group", "Student ID " + studentId
                 + ", Group ID " + groupId, "Success");
+    }
+
+    private Student prepareStudent(StudentFormDto dto) {
+        Group group = null;
+        if (dto.groupId() != null) {
+            group = groupService.getReferenceById(dto.groupId());
+        }
+        Student student = studentMapper.toEntity(dto, group);
+
+        Role studentRole = roleService.getByName("STUDENT");
+        student.setRoles(Set.of(studentRole));
+        student.setPassword(passwordEncoder.encode(student.getPassword()));
+        return student;
+    }
+
+    private Student prepareRegistryStudent(StudentRegistrationDto dto) {
+        validatePasswords(dto);
+
+        Student student = studentMapper.toEntity(dto, null);
+
+        Role studentRole = roleService.getByName("STUDENT");
+        student.setRoles(Set.of(studentRole));
+        student.setPassword(passwordEncoder.encode(student.getPassword()));
+        return student;
+    }
+
+    private void validatePasswords(StudentRegistrationDto dto) {
+        if (!dto.password().equals(dto.matchingPassword())){
+            throw new IllegalArgumentException("Passwords do not match");
+        }
     }
 
 }
