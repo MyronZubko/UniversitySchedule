@@ -15,6 +15,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.exception.StudentNotFound
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.StudentRepository;
+import ua.foxminded.mentoring.universityScheduleAppWeb.security.PasswordGenerator;
 
 import java.util.Set;
 
@@ -28,13 +29,16 @@ public class StudentService {
     private final StudentMapper studentMapper;
     private final GroupService groupService;
     private final CourseMapper courseMapper;
+    private final PasswordGenerator passwordGenerator;
 
+    private final EmailService emailService;
     private final AuditLogService auditLogService;
 
     public StudentService(StudentRepository studentRepository,
                           RoleService roleService, PasswordEncoder passwordEncoder,
                           StudentMapper studentMapper, GroupService groupService,
-                          AuditLogService auditLogService, CourseMapper courseMapper) {
+                          AuditLogService auditLogService, CourseMapper courseMapper,
+                          PasswordGenerator passwordGenerator, EmailService emailService) {
         this.studentRepository = studentRepository;
         this.roleService = roleService;
         this.passwordEncoder = passwordEncoder;
@@ -42,6 +46,8 @@ public class StudentService {
         this.groupService = groupService;
         this.auditLogService = auditLogService;
         this.courseMapper = courseMapper;
+        this.passwordGenerator = passwordGenerator;
+        this.emailService = emailService;
     }
 
 
@@ -97,6 +103,18 @@ public class StudentService {
         Student student = prepareStudent(dto);
         Student savedStudent = studentRepository.save(student);
 
+        auditLogService.logSuccess("Student",savedStudent.getId().toString(), "create");
+    }
+
+    @Transactional
+    @Secured("ROLE_ADMIN")
+    public void createStudentSentEmail(StudentFormDto dto, String email) {
+        String generatedPassword = passwordGenerator.generate();
+
+        Student student = prepareStudentWithEmail(dto, generatedPassword);
+        Student savedStudent = studentRepository.save(student);
+
+        emailService.sendPasswordEmail(email, generatedPassword);
         auditLogService.logSuccess("Student",savedStudent.getId().toString(), "create");
     }
 
@@ -160,6 +178,20 @@ public class StudentService {
         Role studentRole = roleService.getByName("STUDENT");
         student.setRoles(Set.of(studentRole));
         student.setPassword(passwordEncoder.encode(student.getPassword()));
+        return student;
+    }
+    private Student prepareStudentWithEmail(StudentFormDto dto, String generatedPassword) {
+        Group group = null;
+        if (dto.groupId() != null) {
+            group = groupService.getReferenceById(dto.groupId());
+        }
+
+        Student student = studentMapper.toEntity(dto, group);
+        student.setPassword(passwordEncoder.encode(generatedPassword));
+
+        Role studentRole = roleService.getByName("STUDENT");
+        student.setRoles(Set.of(studentRole));
+
         return student;
     }
 

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="en">
+<div th:replace="fragments/head :: head('Create New Student')"></div>
+<body>
+<div th:replace="fragments/header :: siteHeader('Create New Student')"></div>
+<div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
+
+<div class="create-student">
+    <form th:action="@{/admin/student/create}" th:object="${studentDto}" method="post">
+        <div th:replace="fragments/csrf :: csrf-token"></div>
+        <label>First Name:</label>
+        <input type="text" th:field="*{firstName}" required/><br/>
+
+        <label>Last Name:</label>
+        <input type="text" th:field="*{lastName}" required/><br/>
+
+        <label>Username:</label>
+        <input type="text" th:field="*{userName}" required/><br/>
+
+        <label>Password:</label>
+        <input type="password" th:field="*{password}" readonly/><br/>
+
+        <label>Email:</label>
+        <input type="email" name="email" required/><br/>
+
+
+       <label class="list-group">Group</label>
+        <select th:field="*{groupId}">
+
+            <option value="">Without group</option>
+
+            <option th:each="group : ${groupsPage.content}"
+                    th:value="${group.id}"
+                    th:utext="${group.groupName}">
+            </option>
+        </select>
+
+
+        <button type="submit">Create</button>
+    </form>
+</div>
+</body>
+</html>
