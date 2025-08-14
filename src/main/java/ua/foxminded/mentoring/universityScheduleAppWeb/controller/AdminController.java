@@ -61,7 +61,7 @@ public class AdminController {
     public String showCreateStudentFormWithEmail(Model model, Pageable pageable) {
         model.addAttribute("studentDto", new StudentFormDto.Builder().build());
         model.addAttribute("groupsPage", adminService.findAllGroupDtos(pageable));
-        return "admin/student/create";
+        return "admin/student/create-send-pass";
     }
 
     @PostMapping("/student/create-send-pass")

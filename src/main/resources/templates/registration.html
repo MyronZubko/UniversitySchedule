@@ -13,32 +13,27 @@
         <div>
             <label>First Name</label>
             <input type="text" th:field="*{firstName}"/>
-            <p th:each="error: ${#fields.errors('firstName')}"
-               th:text="${error}">Validation error</p>
         </div>
         <div>
             <label>Last Name</label>
             <input type="text" th:field="*{lastName}"/>
-            <p th:each="error : ${#fields.errors('lastName')}"
-               th:text="${error}">Validation error</p>
         </div>
 
         <div>
             <label>User Name</label>
-            <input type="text" th:field="*{userName}"/>
-            <p th:each="error : ${#fields.errors('userName')}"
-               th:text="${error}">Validation error</p>
+            <input type="text" th:field="*{userName}" required minlength="4" maxlength="20"/>
+            <div th:if="${#fields.hasErrors('userName')}" th:errors="*{userName}"></div>
         </div>
 
         <div>
             <label>Password</label>
             <input type="password" th:field="*{password}"/>
-            <p th:each="error : ${#fields.errors('password')}"
-               th:text="${error}">Validation error</p>
+            <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
         </div>
         <div>
             <label>Confirm password</label>
             <input type="password" th:field="*{matchingPassword}"/>
+            <div th:if="${#fields.hasErrors('matchingPassword')}" th:errors="*{matchingPassword}"></div>
         </div>
         <button type="submit">Registration</button>
     </form>

@@ -1,9 +1,20 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import ua.foxminded.mentoring.universityScheduleAppWeb.validation.PasswordMatches;
+
+@PasswordMatches
 public record StudentRegistrationDto (
+        @NotBlank(message = "First name is required")
         String firstName,
+        @NotBlank(message = "Last name is required")
         String lastName,
+        @NotBlank(message = "UserName is required")
+        @Size(min = 4, max = 20, message = "UserName must be between 4 and 20 characters")
         String userName,
+        @NotBlank(message = "Password is required")
+        @Size(min = 8, message = "Password must be at least 8 characters")
         String password,
         String matchingPassword
 ) {

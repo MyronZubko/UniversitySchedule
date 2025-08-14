@@ -1,7 +1,9 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,7 +26,11 @@ public class RegistrationController {
     }
 
     @PostMapping("/registration")
-    public String registryStudent(@ModelAttribute("studentRegistrationDto") StudentRegistrationDto dto) {
+    public String registryStudent(@Valid @ModelAttribute("studentRegistrationDto") StudentRegistrationDto dto,
+                                  BindingResult result, Model model) {
+        if(result.hasErrors()){
+            return "registration";
+        }
         studentService.registryStudent(dto);
         return "redirect:/login";
     }

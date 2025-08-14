@@ -546,7 +546,8 @@ position: fixed;
 
 
 .create-student input[type="text"],
-.create-student input[type="password"]{
+.create-student input[type="password"],
+.create-student input[type="email"]{
     width: 100%;
     font-size: 1rem;
     border: 1px solid #ccc;
