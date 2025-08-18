@@ -33,6 +33,8 @@ public class Schedule {
     @EqualsAndHashCode.Include
     @Column(name = "id")
     private Long id;
+    @Column(name = "lesson_date", nullable = false)
+    private LocalDate lessonDate;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "day_of_week", nullable = false)
