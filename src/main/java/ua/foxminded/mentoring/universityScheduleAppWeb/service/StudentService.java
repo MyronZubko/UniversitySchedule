@@ -108,13 +108,13 @@ public class StudentService {
 
     @Transactional
     @Secured("ROLE_ADMIN")
-    public void createStudentSentEmail(StudentFormDto dto, String email) {
+    public void createStudentSentEmail(StudentFormWithEmailDto dto) {
         String generatedPassword = passwordGenerator.generate();
 
         Student student = prepareStudentWithEmail(dto, generatedPassword);
         Student savedStudent = studentRepository.save(student);
 
-        emailService.sendPasswordEmail(email, generatedPassword);
+        emailService.sendPasswordEmail(dto.email(), generatedPassword);
         auditLogService.logSuccess("Student",savedStudent.getId().toString(), "create");
     }
 
@@ -180,7 +180,7 @@ public class StudentService {
         student.setPassword(passwordEncoder.encode(student.getPassword()));
         return student;
     }
-    private Student prepareStudentWithEmail(StudentFormDto dto, String generatedPassword) {
+    private Student prepareStudentWithEmail(StudentFormWithEmailDto dto, String generatedPassword) {
         Group group = null;
         if (dto.groupId() != null) {
             group = groupService.getReferenceById(dto.groupId());

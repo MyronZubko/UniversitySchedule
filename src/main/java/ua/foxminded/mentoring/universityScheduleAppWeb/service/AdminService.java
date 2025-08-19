@@ -58,8 +58,8 @@ public class AdminService {
         studentService.createStudent(dto);
     }
 
-    public void createNewStudentWithEmail(StudentFormDto dto, String email) {
-        studentService.createStudent(dto);
+    public void createNewStudentWithEmail(StudentFormWithEmailDto dto) {
+        studentService.createStudentSentEmail(dto);
     }
 
     public Page<DepartmentViewDto> findAllDepartmentDtos(Pageable pageable) {

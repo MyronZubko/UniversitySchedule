@@ -59,15 +59,14 @@ public class AdminController {
 
     @GetMapping("/student/create-send-pass")
     public String showCreateStudentFormWithEmail(Model model, Pageable pageable) {
-        model.addAttribute("studentDto", new StudentFormDto.Builder().build());
+        model.addAttribute("studentDto", new StudentFormWithEmailDto.Builder().build());
         model.addAttribute("groupsPage", adminService.findAllGroupDtos(pageable));
         return "admin/student/create-send-pass";
     }
 
     @PostMapping("/student/create-send-pass")
-    public String createStudentWithEmail(@ModelAttribute("studentDto") StudentFormDto dto,
-                                         @RequestParam("email") String email) {
-        adminService.createNewStudentWithEmail(dto, email);
+    public String createStudentWithEmail(@ModelAttribute("studentDto") StudentFormWithEmailDto dto) {
+        adminService.createNewStudentWithEmail(dto);
         return "redirect:/admin/dashboard";
     }
 
