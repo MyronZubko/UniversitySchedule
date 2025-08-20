@@ -214,7 +214,7 @@ public class AdminController {
 
     @PostMapping("/schedule/create")
     public String createSchedule(@ModelAttribute("scheduleFormDto") ScheduleFormDto dto) {
-        adminService.registerNewSchedule(dto);
+        adminService.createNewSchedule(dto);
         return "redirect:/admin/dashboard";
     }
 

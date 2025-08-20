@@ -123,8 +123,8 @@ public class AdminService {
         return roomService.findAllRoomDtos(pageable);
     }
 
-    public ScheduleFormDto registerNewSchedule(ScheduleFormDto dto) {
-        return scheduleService.convertAndSaveSchedule(dto);
+    public void createNewSchedule(ScheduleFormDto dto) {
+        scheduleService.createSchedule(dto);
     }
 
     public Page<RoleFormDto> findAllRoleDtos(Pageable pageable) {
