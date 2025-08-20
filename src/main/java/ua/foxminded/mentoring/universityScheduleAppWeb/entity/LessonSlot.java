@@ -5,7 +5,7 @@ import lombok.*;
 
 import java.time.LocalTime;
 @Entity
-@Table(name = "lesson_slot")
+@Table(name = "lesson_slots")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
@@ -19,11 +19,13 @@ public class LessonSlot {
     @EqualsAndHashCode.Include
     @Column(name = "id")
     private Long id;
+
+    @Column(name = "slot_number", nullable = false)
+    private Long slotNumber;
+
     @Column(name = "start_time", nullable = false)
     private LocalTime startTime;
+
     @Column(name = "end_time", nullable = false)
     private LocalTime endTime;
-    @Column(name = "description")
-    private String description;
-
 }

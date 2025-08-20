@@ -41,7 +41,7 @@ public class Schedule {
     private DayOfWeek dayOfWeek;
 
     @ManyToOne
-    @JoinColumn(name = "lesson_slot_id")
+    @JoinColumn(name = "lesson_slot_id", nullable = false)
     private LessonSlot lessonSlot;
 
     @ManyToOne
@@ -49,7 +49,7 @@ public class Schedule {
     private Course course;
 
     @ManyToOne
-    @JoinColumn(name = "group_id", nullable = false)
+    @JoinColumn(name = "group_id")
     private Group group;
 
     @ManyToOne
@@ -59,6 +59,5 @@ public class Schedule {
     @ManyToOne
     @JoinColumn(name = "teacher_id", nullable = false)
     private Teacher teacher;
-
 
 }

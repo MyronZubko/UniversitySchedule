@@ -6,6 +6,7 @@ CREATE SEQUENCE schedule_sequence START WITH 1 INCREMENT BY 1;
 CREATE SEQUENCE user_sequence START WITH 1 INCREMENT BY 1;
 CREATE SEQUENCE role_sequence START WITH 1 INCREMENT BY 1;
 CREATE SEQUENCE audit_log_sequence START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE lesson_slot_sequence START WITH 1 INCREMENT BY 1;
 
 
 CREATE TABLE IF NOT EXISTS departments (
@@ -109,19 +110,28 @@ CREATE TABLE IF NOT EXISTS user_roles (
     CONSTRAINT fk_user_roles_role FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS lesson_slots(
+    id BIGINT PRIMARY KEY DEFAULT nextval('lesson_slot_sequence'),
+    slot_number BIGINT NOT NULL UNIQUE,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS schedule (
     id BIGINT PRIMARY KEY DEFAULT nextval('schedule_sequence'),
-    lesson_date DATE,
-    start_time TIME,
-    end_time TIME,
+    lesson_date DATE NOT NULL,
+    day_of_week VARCHAR(20) NOT NULL,
+    lesson_slot_id BIGINT NOT NULL,
     course_id BIGINT NOT NULL,
-    group_id BIGINT NOT NULL,
+    group_id BIGINT,
     room_id BIGINT NOT NULL,
     teacher_id BIGINT NOT NULL,
     CONSTRAINT fk_course_schedule FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE,
     CONSTRAINT fk_group_schedule FOREIGN KEY (group_id) REFERENCES groups(id) ON DELETE CASCADE,
     CONSTRAINT fk_room_schedule FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE,
-    CONSTRAINT fk_teacher_schedule FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE CASCADE
+    CONSTRAINT fk_teacher_schedule FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE CASCADE,
+    CONSTRAINT fk_lesson_slot_schedule FOREIGN KEY (lesson_slot_id) REFERENCES lesson_slots(id) ON DELETE CASCADE
+
 );
 
 
