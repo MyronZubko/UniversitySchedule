@@ -5,8 +5,7 @@ import java.time.LocalTime;
 
 public record ScheduleFormDto(
         LocalDate lessonDate,
-        LocalTime startTime,
-        LocalTime endTime,
+        Long lessonSlotId,
         Long courseId,
         Long groupId,
         Long teacherId,
@@ -18,8 +17,7 @@ public record ScheduleFormDto(
 
     public static class Builder {
         private LocalDate lessonDate;
-        private LocalTime startTime;
-        private LocalTime endTime;
+        private Long lessonSlotId;
         private Long courseId;
         private Long groupId;
         private Long teacherId;
@@ -30,13 +28,8 @@ public record ScheduleFormDto(
             return this;
         }
 
-        public Builder startTime(LocalTime startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public Builder endTime(LocalTime endTime) {
-            this.endTime = endTime;
+        public Builder lessonSlotId(Long lessonSlotId) {
+            this.lessonSlotId = lessonSlotId;
             return this;
         }
 
@@ -63,8 +56,7 @@ public record ScheduleFormDto(
         public ScheduleFormDto build() {
             return new ScheduleFormDto(
                     lessonDate,
-                    startTime,
-                    endTime,
+                    lessonSlotId,
                     courseId,
                     groupId,
                     teacherId,

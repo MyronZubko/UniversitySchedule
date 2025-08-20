@@ -4,27 +4,33 @@ import org.mapstruct.Mapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+
 @Mapper(componentModel = "spring")
 public interface ScheduleMapper {
 
-    default ScheduleFormDto toDto(Schedule schedule) {
+   /* default ScheduleFormDto toDto(Schedule schedule) {
         return new ScheduleFormDto(
                 schedule.getLessonDate(),
-                schedule.getStartTime(),
-                schedule.getEndTime(),
+                schedule.getDayOfWeek().name(),
+                schedule.getLessonSlot() != null ? schedule.getLessonSlot().getId() : null,
                 schedule.getCourse() != null ? schedule.getCourse().getId() : null,
                 schedule.getGroup() != null ? schedule.getGroup().getId() : null,
                 schedule.getTeacher() != null ? schedule.getTeacher().getId() : null,
                 schedule.getRoom() != null ? schedule.getRoom().getId() : null
         );
-    }
+    }*/
 
 
-    default Schedule toEntity(ScheduleFormDto dto, Course course, Group group, Teacher teacher, Room room) {
+    default Schedule toEntity(ScheduleFormDto dto, LessonSlot lessonSlot, Course course,
+                              Group group, Teacher teacher, Room room) {
+        LocalDate lessonDate = dto.lessonDate();
+
         Schedule schedule = new Schedule();
-        schedule.setLessonDate(dto.lessonDate());
-        schedule.setStartTime(dto.startTime());
-        schedule.setEndTime(dto.endTime());
+        schedule.setLessonDate(lessonDate);
+        schedule.setDayOfWeek(lessonDate.getDayOfWeek());
+        schedule.setLessonSlot(lessonSlot);
         schedule.setCourse(course);
         schedule.setGroup(group);
         schedule.setTeacher(teacher);

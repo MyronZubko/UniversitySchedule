@@ -1,13 +1,11 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
 
 public record ScheduleUpdateDto(
         Long id,
         LocalDate lessonDate,
-        LocalTime startTime,
-        LocalTime endTime,
+        Long lessonSlotId,
         Long courseId,
         Long groupId,
         Long teacherId,
@@ -20,8 +18,7 @@ public record ScheduleUpdateDto(
     public static class Builder {
         private Long id;
         private LocalDate lessonDate;
-        private LocalTime startTime;
-        private LocalTime endTime;
+        private Long lessonSlotId;
         private Long courseId;
         private Long groupId;
         private Long teacherId;
@@ -37,13 +34,8 @@ public record ScheduleUpdateDto(
             return this;
         }
 
-        public Builder startTime(LocalTime startTime) {
-            this.startTime = startTime;
-            return this;
-        }
-
-        public Builder endTime(LocalTime endTime) {
-            this.endTime = endTime;
+        public Builder lessonSlotId(Long lessonSlotId) {
+            this.lessonSlotId = lessonSlotId;
             return this;
         }
 
@@ -71,8 +63,7 @@ public record ScheduleUpdateDto(
             return new ScheduleUpdateDto(
                     id,
                     lessonDate,
-                    startTime,
-                    endTime,
+                    lessonSlotId,
                     courseId,
                     groupId,
                     teacherId,

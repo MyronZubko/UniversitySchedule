@@ -34,10 +34,17 @@ public class ScheduleTestDataFactory {
                 .department(dept)
                 .build();
 
-        return Schedule.builder()
-                .lessonDate(LocalDate.of(2025, 12, 5))
+        LessonSlot lessonSlot = LessonSlot.builder()
+                .slotNumber(6L)
                 .startTime(LocalTime.of(16, 0))
                 .endTime(LocalTime.of(17, 45))
+                .build();
+        LocalDate localDate = LocalDate.of(2025, 12, 5);
+
+        return Schedule.builder()
+                .lessonDate(localDate)
+                .dayOfWeek(localDate.getDayOfWeek())
+                .lessonSlot(lessonSlot)
                 .course(course)
                 .group(group)
                 .room(room)

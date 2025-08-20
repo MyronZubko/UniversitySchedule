@@ -27,7 +27,6 @@ public interface StudentMapper {
     Student toEntity(StudentFormDto dto, Group group);
 
     @Mapping(target = "id", ignore = true)
-    @Mapping(target = "email", ignore = true)
     @Mapping(target = "group", source = "group")
     Student toEntity(StudentFormWithEmailDto dto, Group group);
 

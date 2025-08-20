@@ -1,14 +1,12 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 
-import jakarta.persistence.EntityNotFoundException;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
+import ua.foxminded.mentoring.universityScheduleAppWeb.exception.ScheduleNotFoundException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.ScheduleMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.ScheduleRepository;
 
@@ -26,11 +24,13 @@ public class ScheduleService {
     private final AuditLogService auditLogService;
     private final ScheduleMapper scheduleMapper;
     private final RoomService roomService;
+    private final LessonSlotService lessonSlotService;
 
 
     public ScheduleService(ScheduleRepository scheduleRepository, CourseService courseService,
                            GroupService groupService, TeacherService teacherService, AuditLogService auditLogService,
-                           ScheduleMapper scheduleMapper, RoomService roomService) {
+                           ScheduleMapper scheduleMapper, RoomService roomService,
+                           LessonSlotService lessonSlotService) {
         this.scheduleRepository = scheduleRepository;
         this.courseService = courseService;
         this.groupService = groupService;
@@ -38,11 +38,12 @@ public class ScheduleService {
         this.auditLogService = auditLogService;
         this.scheduleMapper = scheduleMapper;
         this.roomService = roomService;
+        this.lessonSlotService = lessonSlotService;
     }
 
     public Schedule findById(Long id) {
         return scheduleRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Entity with ID " + id + " not found."));
+                .orElseThrow(() -> new ScheduleNotFoundException("Schedule with ID " + id + " not found."));
     }
 
     public List<Schedule> findByTeacherId(Long teacherId) {
@@ -86,11 +87,12 @@ public class ScheduleService {
         Course course = courseService.getReferenceById(dto.courseId());
         Teacher teacher = teacherService.getReferenceById(dto.teacherId());
         Room room = roomService.getReferenceById(dto.roomId());
+        LessonSlot lessonSlot = lessonSlotService.getReferenceById(dto.lessonSlotId());
+        LocalDate localDate = dto.lessonDate();
 
-        existing.setLessonDate(dto.lessonDate());
-        existing.setStartTime(dto.startTime());
-        existing.setEndTime(dto.endTime());
-
+        existing.setLessonDate(localDate);
+        existing.setDayOfWeek(localDate.getDayOfWeek());
+        existing.setLessonSlot(lessonSlot);
         existing.setCourse(course);
         existing.setGroup(group);
         existing.setRoom(room);
@@ -116,8 +118,9 @@ public class ScheduleService {
         Course course = courseService.getReferenceById(dto.courseId());
         Teacher teacher = teacherService.getReferenceById(dto.teacherId());
         Room room = roomService.getReferenceById(dto.roomId());
+        LessonSlot lessonSlot =  lessonSlotService.getReferenceById(dto.lessonSlotId());
 
-        return scheduleMapper.toEntity(dto, course, group, teacher, room);
+        return scheduleMapper.toEntity(dto, lessonSlot, course, group, teacher, room);
 
     }
 
