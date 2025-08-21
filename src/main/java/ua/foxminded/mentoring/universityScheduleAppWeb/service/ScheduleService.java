@@ -1,8 +1,13 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFilterForStudent;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFilterForTeacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
@@ -25,12 +30,12 @@ public class ScheduleService {
     private final ScheduleMapper scheduleMapper;
     private final RoomService roomService;
     private final LessonSlotService lessonSlotService;
-
+    private final StudentService studentService;
 
     public ScheduleService(ScheduleRepository scheduleRepository, CourseService courseService,
                            GroupService groupService, TeacherService teacherService, AuditLogService auditLogService,
                            ScheduleMapper scheduleMapper, RoomService roomService,
-                           LessonSlotService lessonSlotService) {
+                           LessonSlotService lessonSlotService, StudentService studentService) {
         this.scheduleRepository = scheduleRepository;
         this.courseService = courseService;
         this.groupService = groupService;
@@ -39,6 +44,7 @@ public class ScheduleService {
         this.scheduleMapper = scheduleMapper;
         this.roomService = roomService;
         this.lessonSlotService = lessonSlotService;
+        this.studentService = studentService;
     }
 
     public Schedule findById(Long id) {
@@ -46,8 +52,30 @@ public class ScheduleService {
                 .orElseThrow(() -> new ScheduleNotFoundException("Schedule with ID " + id + " not found."));
     }
 
-    public List<Schedule> findByTeacherId(Long teacherId) {
-        return scheduleRepository.findByTeacherId(teacherId);
+ /*   public Page<Schedule> findAllForTeacher(Long teacherId, Pageable pageable) {
+        return scheduleRepository.findAllForTeacher(teacherId, pageable);
+    }
+    public Page<Schedule> findAllForStudent(Long studentId, Pageable pageable){
+        Student student = studentService.findById(studentId);
+        Long groupId = student.getGroup() != null ? student.getGroup().getId() : null;
+        Set<Long> courseIds = student.getCourses().stream()
+                .map(Course::getId)
+                .collect(Collectors.toSet());
+
+        return scheduleRepository.findAllForStudentThisWeek(groupId, courseIds, pageable);
+    }
+
+    public Page<ScheduleViewDto> findAllViewDtosForTeacher(Long teacherId, Pageable pageable){
+        return scheduleMapper.toDtoPage(findAllForTeacher(teacherId,pageable));
+    }
+
+    public Page<ScheduleViewDto> findAllViewDtosForStudent(Long studentId, Pageable pageable){
+        return scheduleMapper.toDtoPage(findAllForStudent(studentId,pageable));
+    }*/
+
+    public Page<Schedule> searchSchedule(ScheduleFilterForTeacher filter, Pageable pageable) {
+        Specification<Schedule> spec = buildFromFilter(filter);
+        return scheduleRepository.findAll(spec, pageable);
     }
 
     public List<Schedule> findByGroupId(Long groupId) {
@@ -122,6 +150,19 @@ public class ScheduleService {
 
         return scheduleMapper.toEntity(dto, lessonSlot, course, group, teacher, room);
 
+    }
+
+    private Specification<Schedule> buildFromFilterForTeacher(ScheduleFilterForTeacher filter){
+        return Specification
+                .where(ScheduleSpecifications.hasGroupIds(filter.groupIds()))
+                .and(ScheduleSpecifications.hasCourseIds(filter.courseIds()))
+                .and(ScheduleSpecifications.hasRoomIds(filter.roomIds()))
+                .and(ScheduleSpecifications.lessonDateBetween(filter.from(), filter.to()));
+    }
+
+    private Specification<Schedule> buildFromFilterForStudent(ScheduleFilterForStudent filter){
+        return Specification
+                .where()
     }
 
 }

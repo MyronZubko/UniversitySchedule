@@ -3,6 +3,7 @@ package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -10,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Schedule;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
 import ua.foxminded.mentoring.universityScheduleAppWeb.exception.StudentNotFoundException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
@@ -33,12 +35,14 @@ public class StudentService {
 
     private final EmailService emailService;
     private final AuditLogService auditLogService;
+    private final ScheduleSpecifications scheduleSpecifications;
 
     public StudentService(StudentRepository studentRepository,
                           RoleService roleService, PasswordEncoder passwordEncoder,
                           StudentMapper studentMapper, GroupService groupService,
                           AuditLogService auditLogService, CourseMapper courseMapper,
-                          PasswordGenerator passwordGenerator, EmailService emailService) {
+                          PasswordGenerator passwordGenerator, EmailService emailService,
+                          ScheduleSpecifications scheduleSpecifications) {
         this.studentRepository = studentRepository;
         this.roleService = roleService;
         this.passwordEncoder = passwordEncoder;
@@ -48,6 +52,8 @@ public class StudentService {
         this.courseMapper = courseMapper;
         this.passwordGenerator = passwordGenerator;
         this.emailService = emailService;
+        this.scheduleSpecifications = scheduleSpecifications;
+
     }
 
 
@@ -211,5 +217,6 @@ public class StudentService {
             throw new IllegalArgumentException("Passwords do not match");
         }
     }
+
 
 }

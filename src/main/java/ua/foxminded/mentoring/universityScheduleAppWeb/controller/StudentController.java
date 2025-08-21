@@ -9,19 +9,22 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.security.UserPrincipal;
+import ua.foxminded.mentoring.universityScheduleAppWeb.service.ScheduleService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StudentService;
 
 @Controller
 public class StudentController {
     private final StudentService studentService;
+    private final ScheduleService scheduleService;
 
-
-    public StudentController(StudentService studentService) {
+    public StudentController(StudentService studentService,
+                             ScheduleService scheduleService) {
         this.studentService = studentService;
-
+        this.scheduleService = scheduleService;
     }
 
     @GetMapping("/students")
@@ -59,6 +62,7 @@ public class StudentController {
 
     @GetMapping("/student/schedule")
     public String showStudentSchedule(@RequestParam("studentId") Long studentId, Pageable pageable, Model model) {
+
         return "student/schedule";
     }
 

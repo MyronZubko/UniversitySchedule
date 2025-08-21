@@ -10,6 +10,44 @@
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 
+<div class="week-nav">
+    <a th:href="@{|/student/schedule?studentId=${studentId}&weekStart=${prevWeekStart}|}">Previously week</a>
+    <span th:text="${#temporals.format(weekStart, 'dd.MM.yyyy')} + ' — ' + ${#temporals.format(weekEnd, 'dd.MM.yyyy')}"></span>
+    <a th:href="@{|/student/schedule?studentId=${studentId}&weekStart=${nextWeekStart}|}">Next week →</a>
+</div>
+
+<div th:if="${#maps.isEmpty(grouped)}" class="empty">
+    Schedule is empty
+</div>
+
+<div th:each="entry : ${grouped}">
+    <section class="day-section">
+        <h2 class="day-title">
+            <span th:text="${#temporals.format(entry.key, 'EEEE, dd MMMM')}"></span>
+        </h2>
+
+        <table class="schedule-table">
+            <thead>
+            <tr>
+                <th>Slot</th>
+                <th>Course</th>
+                <th>Group</th>
+                <th>Room</th>
+                <th>Teacher</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="row : ${entry.value}">
+                <td th:text="${row.lessonSlot}"></td>
+                <td th:text="${row.course}"></td>
+                <td th:text="${row.group}">—</td>
+                <td th:text="${row.room}"></td>
+                <td th:text="${row.teacher}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
 
 </body>
 </html>

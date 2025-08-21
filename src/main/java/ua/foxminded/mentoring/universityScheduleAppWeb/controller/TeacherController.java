@@ -12,16 +12,19 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.security.UserPrincipal;
+import ua.foxminded.mentoring.universityScheduleAppWeb.service.ScheduleService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.TeacherService;
 
 @Controller
 public class TeacherController {
 
     private final TeacherService teacherService;
+    private final ScheduleService scheduleService;
 
-    public TeacherController(TeacherService teacherService) {
+    public TeacherController(TeacherService teacherService,
+                             ScheduleService scheduleService) {
         this.teacherService = teacherService;
-
+        this.scheduleService = scheduleService;
     }
 
     @GetMapping("/teachers")
