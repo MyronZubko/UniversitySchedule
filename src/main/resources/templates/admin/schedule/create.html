@@ -13,13 +13,6 @@
         <label>Date:</label>
         <input type="date" th:field="*{lessonDate}" required/><br/>
 
-        <label>Start Time:</label>
-        <input type="time" th:field="*{startTime}" required/><br/>
-
-        <label>End Time:</label>
-        <input type="time" th:field="*{endTime}" required/><br/>
-
-
         <label class="list-courses">Course:</label>
         <select th:field="*{courseId}">
             <option th:each="course : ${coursesPage.content}"
@@ -33,6 +26,14 @@
             <option th:each="group : ${groupsPage.content}"
                     th:value="${group.id}"
                     th:text="${group.groupName}">
+            </option>
+        </select><br/>
+
+        <label class="list-slots">Number of Slot</label>
+        <select th:field="*{lessonSlotId}">
+            <option th:each="lessonSlot : ${lessonSlotsPage.content}"
+                    th:value="${lessonSlot.id}"
+                    th:text="${lessonSlot.slotNumber}">
             </option>
         </select><br/>
 

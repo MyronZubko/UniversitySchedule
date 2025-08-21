@@ -67,7 +67,7 @@ public class ScheduleService {
     }
 
     @Transactional
-    @Secured({"ROLE_STAFF", "ROLE_ROLE_ADMIN"})
+    @Secured({"ROLE_STAFF", "ROLE_ADMIN"})
     public void createSchedule(ScheduleFormDto dto) {
         Schedule schedule = prepareSchedule(dto);
         Schedule savedSchedule = scheduleRepository.save(schedule);

@@ -199,16 +199,18 @@ public class AdminController {
     }
 
     @GetMapping("/schedule/create")
-    public String showCreateScheduleForm(Model model) {
+    public String showCreateScheduleForm(Model model, Pageable pageable) {
         model.addAttribute("scheduleFormDto", new ScheduleFormDto.Builder().build());
         model.addAttribute("groupsPage",
-                adminService.findAllGroupDtos(PageRequest.of(0, 10)));
+                adminService.findAllGroupDtos(pageable));
         model.addAttribute("coursesPage",
-                adminService.findAllCourseDto(PageRequest.of(0, 10)));
+                adminService.findAllCourseDto(pageable));
         model.addAttribute("teachersPage",
-                adminService.findAllTeacherDtos(PageRequest.of(0, 10)));
+                adminService.findAllTeacherDtos(pageable));
         model.addAttribute("roomsPage",
-                adminService.findAllRoomDtos(PageRequest.of(0, 10)));
+                adminService.findAllRoomDtos(pageable));
+        model.addAttribute("lessonSlotsPage",
+                adminService.findAllLessonSlotDtos(pageable));
         return "admin/schedule/create";
     }
 

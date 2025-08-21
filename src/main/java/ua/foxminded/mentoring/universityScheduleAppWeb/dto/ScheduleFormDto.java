@@ -1,7 +1,6 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
 
 public record ScheduleFormDto(
         LocalDate lessonDate,

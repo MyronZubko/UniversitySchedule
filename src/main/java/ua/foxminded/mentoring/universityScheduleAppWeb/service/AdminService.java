@@ -4,6 +4,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.LessonSlot;
 
 import java.util.Set;
 
@@ -22,7 +23,7 @@ public class AdminService {
     private final RoleService roleService;
 
     private final UserService userService;
-
+    private final LessonSlotService lessonSlotService;
 
     public AdminService(AuditLogService auditLogService,
                         StudentService studentService,
@@ -33,7 +34,8 @@ public class AdminService {
                         RoomService roomService,
                         ScheduleService scheduleService,
                         RoleService roleService,
-                        UserService userService) {
+                        UserService userService,
+                        LessonSlotService lessonSlotService) {
         this.auditLogService = auditLogService;
         this.studentService = studentService;
         this.groupService = groupService;
@@ -44,6 +46,7 @@ public class AdminService {
         this.scheduleService = scheduleService;
         this.roleService = roleService;
         this.userService = userService;
+        this.lessonSlotService = lessonSlotService;
     }
 
     public Page<AuditDto> getHistory(Pageable pageable) {
@@ -145,5 +148,9 @@ public class AdminService {
 
     public void deleteStudentById(Long studentId) {
         studentService.deleteById(studentId);
+    }
+
+    public Page<LessonSlotViewDto> findAllLessonSlotDtos(Pageable pageable){
+        return lessonSlotService.findAllLessonSlotDtos(pageable);
     }
 }
