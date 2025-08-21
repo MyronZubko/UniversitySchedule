@@ -15,6 +15,7 @@ import java.util.Set;
 
 @Controller
 @RequestMapping("/admin")
+@PreAuthorize("hasRole('ADMIN')")
 public class AdminController {
     private final AdminService adminService;
 
@@ -85,7 +86,6 @@ public class AdminController {
     }
 
     @GetMapping("/course/create")
-    @PreAuthorize("hasRole('ADMIN')")
     public String showCreateCourseForm(Model model, Pageable pageable) {
         model.addAttribute("courseFormDto", new CourseFormDto.Builder().build());
         model.addAttribute("departmentsPage",
@@ -94,14 +94,12 @@ public class AdminController {
     }
 
     @PostMapping("/course/create")
-    @PreAuthorize("hasRole('ADMIN')")
     public String createCourse(@ModelAttribute("courseFormDto") CourseFormDto dto) {
         adminService.createNewCourse(dto);
         return "redirect:/admin/dashboard";
     }
 
     @GetMapping("/course/edit-description")
-    @PreAuthorize("hasRole('ADMIN')")
     public String showUpdateFormCourse(@RequestParam("courseId") Long courseId, Model model, Pageable pageable) {
         model.addAttribute("courseUpdateDto", adminService.findCourseUpdateDtoById(courseId));
         model.addAttribute("departments", adminService.findAllDepartmentDtos(pageable));
@@ -109,7 +107,6 @@ public class AdminController {
     }
 
     @PostMapping("/course/edit-description")
-    @PreAuthorize("hasRole('ADMIN')")
     public String updateCourseDescription(@RequestParam("courseId") Long courseId
             , @ModelAttribute("courseUpdateDto") CourseUpdateDto dto) {
         adminService.updateCourseDescriptionById(courseId, dto);
@@ -117,7 +114,6 @@ public class AdminController {
     }
 
     @GetMapping("/course/edit-teachers")
-    @PreAuthorize("hasRole('ADMIN')")
     public String showUpdateTeachersInCourse(@RequestParam("courseId") Long courseId,
                                              Model model, Pageable pageable) {
         model.addAttribute("courseId", courseId);
@@ -127,7 +123,6 @@ public class AdminController {
     }
 
     @PostMapping("/course/edit-teachers")
-    @PreAuthorize("hasRole('ADMIN')")
     public String updateTeacherInCourse(@RequestParam("courseId") Long courseId,
                                         @RequestParam(value = "teacherInstructorIds", required = false) Set<Long> teacherInstructorIds) {
         adminService.updateTeachersInCourse(courseId, teacherInstructorIds);
@@ -135,20 +130,17 @@ public class AdminController {
     }
 
     @PostMapping("/course/delete")
-    @PreAuthorize("hasRole('ADMIN')")
     public String deleteCourse(@RequestParam("courseId") Long courseId) {
         adminService.deleteCourseById(courseId);
         return "redirect:/courses";
     }
 
     @PostMapping("/group/delete")
-    @PreAuthorize("hasRole('ADMIN')")
     public String deleteGroup(@RequestParam("groupId") Long groupId){
         adminService.deleteGroupById(groupId);
         return "redirect:/groups";
     }
     @PostMapping("/student/delete")
-    @PreAuthorize("hasRole('ADMIN')")
     public String deleteStudent(@RequestParam("studentId") Long studentId){
         adminService.deleteStudentById(studentId);
         return "redirect:/students";
