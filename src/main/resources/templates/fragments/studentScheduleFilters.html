@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<div th:fragment="studentFilters(filter, rooms, teachers, courses, studentId)">
+    <form class="filters" method="get" th:action="@{/student/schedule}" th:object="${filter}">
+        <input type="hidden" name="studentId" th:value="${studentId}"/>
+
+        <div class="row">
+            <label>From</label>
+            <input type="date" th:field="*{from}">
+        </div>
+
+        <div class="row">
+            <label>To</label>
+            <input type="date" th:field="*{to}">
+        </div>
+
+        <div class="row">
+            <label>Rooms</label>
+            <select multiple size="5" th:field="*{roomIds}">
+                <option th:each="room : ${rooms}"
+                        th:value="${room.id}"
+                        th:text="${room.name}"></option>
+            </select>
+        </div>
+
+        <div class="row">
+            <label>Teachers</label>
+            <select multiple size="5" th:field="*{teacherIds}">
+                <option th:each="teacher : ${teachers}"
+                        th:value="${teacher.id}"
+                        th:text="${teacher.fullName}"></option>
+            </select>
+        </div>
+
+        <div class="row">
+            <label>Courses</label>
+            <select multiple size="5" th:field="*{courseIds}">
+                <option th:each="course : ${courses}"
+                        th:value="${course.id}"
+                        th:text="${course.name}"></option>
+            </select>
+        </div>
+
+        <div class="actions">
+            <button type="submit">Apply</button>
+            <a th:href="@{|/student/schedule?studentId=${studentId}|}">Reset</a>
+            <a th:href="@{|/student/schedule/this-week?studentId=${studentId}|}">This week</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

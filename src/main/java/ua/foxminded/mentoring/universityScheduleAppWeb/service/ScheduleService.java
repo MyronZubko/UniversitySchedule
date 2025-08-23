@@ -1,15 +1,14 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFilterForStudent;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFilterForTeacher;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFormDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleUpdateDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.exception.ScheduleNotFoundException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.ScheduleMapper;
@@ -52,30 +51,26 @@ public class ScheduleService {
                 .orElseThrow(() -> new ScheduleNotFoundException("Schedule with ID " + id + " not found."));
     }
 
- /*   public Page<Schedule> findAllForTeacher(Long teacherId, Pageable pageable) {
-        return scheduleRepository.findAllForTeacher(teacherId, pageable);
-    }
-    public Page<Schedule> findAllForStudent(Long studentId, Pageable pageable){
-        Student student = studentService.findById(studentId);
-        Long groupId = student.getGroup() != null ? student.getGroup().getId() : null;
-        Set<Long> courseIds = student.getCourses().stream()
-                .map(Course::getId)
-                .collect(Collectors.toSet());
-
-        return scheduleRepository.findAllForStudentThisWeek(groupId, courseIds, pageable);
+    public Page<ScheduleViewDto> findAllScheduleViewDtosForTeacherByFilter(ScheduleFilterForTeacher filter, 
+                                                                           Pageable pageable){
+        return scheduleMapper.toDtoPage(findScheduleForTeacherByFilter(filter,pageable));
     }
 
-    public Page<ScheduleViewDto> findAllViewDtosForTeacher(Long teacherId, Pageable pageable){
-        return scheduleMapper.toDtoPage(findAllForTeacher(teacherId,pageable));
+    public Page<ScheduleViewDto> findAllScheduleViewDtosForStudentByFilter(ScheduleFilterForStudent filter,
+                                                                           Pageable pageable){
+        return scheduleMapper.toDtoPage(findScheduleForStudentByFilter(filter,pageable));
     }
 
-    public Page<ScheduleViewDto> findAllViewDtosForStudent(Long studentId, Pageable pageable){
-        return scheduleMapper.toDtoPage(findAllForStudent(studentId,pageable));
-    }*/
+    public Page<Schedule> findScheduleForTeacherByFilter(ScheduleFilterForTeacher filter, Pageable pageable) {
+        pageable = applyDefaultSortIfMissing(pageable);
+        Specification<Schedule> specification = buildFromFilterForTeacher(filter);
+        return scheduleRepository.findAll(specification, pageable);
+    }
 
-    public Page<Schedule> searchSchedule(ScheduleFilterForTeacher filter, Pageable pageable) {
-        Specification<Schedule> spec = buildFromFilter(filter);
-        return scheduleRepository.findAll(spec, pageable);
+    public Page<Schedule> findScheduleForStudentByFilter(ScheduleFilterForStudent filter, Pageable pageable){
+        pageable = applyDefaultSortIfMissing(pageable);
+        Specification<Schedule> specification = buildFromFilterForStudent(filter);
+        return scheduleRepository.findAll(specification, pageable);
     }
 
     public List<Schedule> findByGroupId(Long groupId) {
@@ -162,7 +157,24 @@ public class ScheduleService {
 
     private Specification<Schedule> buildFromFilterForStudent(ScheduleFilterForStudent filter){
         return Specification
-                .where()
+                .where(ScheduleSpecifications.lessonDateBetween(filter.from(), filter.to()))
+                .and(ScheduleSpecifications.hasRoomIds(filter.roomIds()))
+                .and(ScheduleSpecifications.hasTeacherIds(filter.teacherIds()))
+                .and(ScheduleSpecifications.hasCourseIds(filter.courseIds()));
+
+    }
+
+    private Pageable applyDefaultSortIfMissing(Pageable pageable) {
+        if (pageable.getSort().isUnsorted()) {
+            pageable = PageRequest.of(
+                    pageable.getPageNumber(),
+                    pageable.getPageSize(),
+                    Sort.by("lessonDate")
+                            .ascending()
+                            .and(Sort.by("lessonSlot.startTime"))
+            );
+        }
+        return pageable;
     }
 
 }
