@@ -1,12 +1,18 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.utils;
 
+import com.github.javafaker.Faker;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleUpdateDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.ZoneId;
 
 public class ScheduleTestDataFactory {
 
+    private static final Faker faker = new Faker();
     public static Schedule createFullSchedule() {
         Department dept = Department.builder()
                 .departmentName("Electrical Engineering Dept")
@@ -52,4 +58,50 @@ public class ScheduleTestDataFactory {
                 .build();
     }
 
+    public static ScheduleFormDto createRandomScheduleFormDto(){
+        return ScheduleFormDto.builder()
+                .lessonDate(faker.date()
+                        .future(10, java.util.concurrent.TimeUnit.DAYS)
+                        .toInstant()
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate())
+                .lessonSlotId(faker.number().numberBetween(1L, 5L))
+                .courseId(faker.number().numberBetween(1L, 25L))
+                .groupId(faker.number().numberBetween(1L, 15L))
+                .teacherId(faker.number().numberBetween(1L, 25L))
+                .roomId(faker.number().numberBetween(1L, 50L))
+                .build();
+    }
+
+    public static ScheduleUpdateDto createRandomScheduleUpdateDto(){
+        return ScheduleUpdateDto.builder()
+                .id(faker.number().numberBetween(1L, 100L))
+                .lessonDate(faker.date()
+                        .future(10, java.util.concurrent.TimeUnit.DAYS)
+                        .toInstant()
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate())
+                .lessonSlotId(faker.number().numberBetween(1L, 5L))
+                .courseId(faker.number().numberBetween(1L, 25L))
+                .groupId(faker.number().numberBetween(1L, 15L))
+                .teacherId(faker.number().numberBetween(1L, 25L))
+                .roomId(faker.number().numberBetween(1L, 50L))
+                .build();
+    }
+
+    public static ScheduleViewDto createRandomScheduleViewDto(){
+        return ScheduleViewDto.builder()
+                .id(faker.number().numberBetween(1L, 100L))
+                .lessonDate(faker.date()
+                        .future(10, java.util.concurrent.TimeUnit.DAYS)
+                        .toInstant()
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate())
+                .slotNumber(faker.number().numberBetween(1L, 5L))
+                .courseName(faker.educator().course())
+                .groupName(faker.letterify("??-##"))
+                .teacherName(faker.name().lastName())
+                .roomNumber(faker.number().numberBetween(1L, 56L))
+                .build();
+    }
 }

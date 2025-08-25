@@ -21,19 +21,17 @@ public class StudentController {
     private final StudentService studentService;
     private final ScheduleService scheduleService;
     private final TeacherService teacherService;
-    private final CourseService courseService;
     private final RoomService roomService;
 
     public StudentController(StudentService studentService,
                              ScheduleService scheduleService,
                              RoomService roomService,
-                             CourseService courseService,
                              TeacherService teacherService) {
         this.studentService = studentService;
         this.scheduleService = scheduleService;
         this.roomService = roomService;
         this.teacherService = teacherService;
-        this.courseService = courseService;
+
     }
 
     @GetMapping("/students")

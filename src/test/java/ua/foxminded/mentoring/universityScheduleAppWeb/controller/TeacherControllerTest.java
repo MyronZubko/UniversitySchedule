@@ -2,6 +2,7 @@ package ua.foxminded.mentoring.universityScheduleAppWeb.controller;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.data.domain.Page;
@@ -9,14 +10,12 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
-import ua.foxminded.mentoring.universityScheduleAppWeb.service.TeacherService;
-import ua.foxminded.mentoring.universityScheduleAppWeb.utils.CourseTestDataFactory;
-import ua.foxminded.mentoring.universityScheduleAppWeb.utils.TeacherTestDataFactory;
+import ua.foxminded.mentoring.universityScheduleAppWeb.service.*;
+import ua.foxminded.mentoring.universityScheduleAppWeb.utils.*;
 
 import java.util.List;
 
@@ -35,6 +34,16 @@ public class TeacherControllerTest {
 
     @MockitoBean
     private TeacherService teacherService;
+    @MockitoBean
+    private CourseService courseService;
+    @MockitoBean
+    private GroupService groupService;
+
+    @MockitoBean
+    private ScheduleService scheduleService;
+
+    @MockitoBean
+    private RoomService roomService;
 
     @Test
     void listStudents_ShouldReturnViewWithModelAttributes() throws Exception {
@@ -71,4 +80,48 @@ public class TeacherControllerTest {
         verify(teacherService).findAllCourseDtosByTeacherId(any(Long.class),any(Pageable.class));
 
     }
+
+    @Test
+    void showTeacherSchedule_ShouldReturnSchedulePageWithData() throws Exception {
+        Long teacherId = 1L;
+
+        RoomViewDto roomViewDto = RoomTestDataFactory.createRandomRoomViewDto();
+        PageImpl<RoomViewDto> roomViewDtoPage = new PageImpl<>(List.of(roomViewDto));
+
+        GroupViewDto groupViewDto = GroupTestDataFactory.createRandomGroupViewDto();
+        PageImpl<GroupViewDto> groupViewDtoPage = new PageImpl<>(List.of(groupViewDto));
+
+        CourseViewDto courseViewDto = CourseTestDataFactory.createRandomCourseViewDto();
+        PageImpl<CourseViewDto> courseViewDtoPage = new PageImpl<>(List.of(courseViewDto));
+
+        ScheduleViewDto scheduleViewDto = ScheduleTestDataFactory.createRandomScheduleViewDto();
+        PageImpl<ScheduleViewDto> scheduleViewDtoPage = new PageImpl<>(List.of(scheduleViewDto));
+
+
+        when(roomService.findAllRoomDtos(any(Pageable.class))).thenReturn(roomViewDtoPage);
+        when(groupService.findAllGroupDtos(any(Pageable.class))).thenReturn(groupViewDtoPage);
+        when(courseService.findAllCoursesDtos(any(Pageable.class))).thenReturn(courseViewDtoPage);
+        when(scheduleService.findAllScheduleViewDtosForTeacherByFilter(
+                Mockito.eq(teacherId), any(ScheduleFilterForTeacher.class), any(Pageable.class)))
+                .thenReturn(scheduleViewDtoPage);
+
+
+        mockMvc.perform(get("/teacher/schedule")
+                        .param("teacherId", teacherId.toString()))
+                .andExpect(status().isOk())
+                .andExpect(view().name("teacher/schedule"))
+                .andExpect(model().attributeExists("teacherId"))
+                .andExpect(model().attribute("rooms", roomViewDtoPage))
+                .andExpect(model().attribute("groups", groupViewDtoPage))
+                .andExpect(model().attribute("courses", courseViewDtoPage))
+                .andExpect(model().attribute("grouped", scheduleViewDtoPage));
+
+
+        verify(roomService).findAllRoomDtos(any(Pageable.class));
+        verify(groupService).findAllGroupDtos(any(Pageable.class));
+        verify(courseService).findAllCoursesDtos(any(Pageable.class));
+        verify(scheduleService).findAllScheduleViewDtosForTeacherByFilter(
+                Mockito.eq(teacherId), any(ScheduleFilterForTeacher.class), any(Pageable.class));
+    }
+
 }
