@@ -7,24 +7,32 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.TeacherMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.security.UserPrincipal;
-import ua.foxminded.mentoring.universityScheduleAppWeb.service.ScheduleService;
-import ua.foxminded.mentoring.universityScheduleAppWeb.service.TeacherService;
+import ua.foxminded.mentoring.universityScheduleAppWeb.service.*;
 
 @Controller
 public class TeacherController {
 
     private final TeacherService teacherService;
     private final ScheduleService scheduleService;
+    private final CourseService courseService;
+    private final RoomService roomService;
+    private final GroupService groupService;
 
     public TeacherController(TeacherService teacherService,
-                             ScheduleService scheduleService) {
+                             ScheduleService scheduleService,
+                             CourseService courseService,
+                             RoomService roomService,
+                             GroupService groupService) {
         this.teacherService = teacherService;
         this.scheduleService = scheduleService;
+        this.courseService = courseService;
+        this.roomService = roomService;
+        this.groupService = groupService;
     }
 
     @GetMapping("/teachers")
@@ -57,9 +65,21 @@ public class TeacherController {
 
         return "teacher/courses";
     }
-
     @GetMapping("/teacher/schedule")
-    public String showTeacherSchedule(@RequestParam("teacherId") Long teacherId, Pageable pageable, Model model) {
+    public String showStudentSchedule(@RequestParam("teacherId") Long teacherId,
+                                      @ModelAttribute("filter") ScheduleFilterForTeacher filter,
+                                      Pageable pageable, Model model) {
+
+        model.addAttribute("teacherId", teacherId);
+        model.addAttribute("rooms", roomService.findAllRoomDtos(pageable));
+        model.addAttribute("groups", groupService.findAllGroupDtos(pageable));
+        model.addAttribute("courses", courseService.findAllCoursesDtos(pageable));
+
+        Page<ScheduleViewDto> grouped = scheduleService
+                .findAllScheduleViewDtosForTeacherByFilter(teacherId, filter, pageable);
+        model.addAttribute("grouped", grouped);
+
         return "teacher/schedule";
+
     }
 }

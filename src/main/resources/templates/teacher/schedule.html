@@ -7,8 +7,15 @@
 
 <div th:replace="~{fragments/header :: siteHeader('My Schedule')}"></div>
 <div th:replace="~{fragments/index-page-btn :: index-page-btn}"></div>
-<div th:replace="~{fragments/sidebar :: sidebar}"></div>
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
+
+<div class="layout">
+    <aside class="filters-col"
+           th:replace="~{fragments/teacher-schedule-filters :: teacher-schedule-filters(${filter})}">
+    </aside>
+</div>
+
+<div th:replace="~{fragments/schedule-table :: schedule-table(${grouped})}"></div>
 
 
 </body>

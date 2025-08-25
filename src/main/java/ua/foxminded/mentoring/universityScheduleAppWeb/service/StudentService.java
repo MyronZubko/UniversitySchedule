@@ -9,10 +9,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Group;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Role;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Schedule;
-import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Student;
+import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
 import ua.foxminded.mentoring.universityScheduleAppWeb.exception.StudentNotFoundException;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
@@ -96,6 +93,10 @@ public class StudentService {
 
     public Page<CourseViewDto> findAllCourseDtosByStudentId(Long studentId, Pageable pageable) {
         return courseMapper.toDtoPage(studentRepository.findCoursesByStudentId(studentId, pageable));
+    }
+
+    public Set<Long> findCourseIdsByStudentId(Long studentId) {
+        return studentRepository.findCourseIdsByStudentId(studentId);
     }
 
     public StudentUpdateDto findStudentUpdateDto(Long studentId){

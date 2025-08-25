@@ -9,12 +9,7 @@ import java.util.Set;
 @Component
 public class ScheduleSpecifications {
 
-    public static Specification<Schedule> hasGroupId(Long groupId){
-        return (root, query, criteriaBuilder) -> groupId == null ? null :
-                criteriaBuilder.equal(root.get("group").get("id"), groupId);
-    }
-
-    public static Specification<Schedule> hasGroupIds(Set<Long> groupIds) {
+      public static Specification<Schedule> hasGroupIds(Set<Long> groupIds) {
         return (root, query, cb) ->
                 (groupIds == null || groupIds.isEmpty()) ? null :
                         root.get("group").get("id").in(groupIds);
@@ -40,5 +35,17 @@ public class ScheduleSpecifications {
         return (root, query, criteriaBuilder) -> teacherIds == null || teacherIds.isEmpty() ? null :
                 root.get("teacher").get("id").in(teacherIds);
     }
+
+    public static Specification<Schedule> hasTeacherId(Long teacherId) {
+        return (root, query, criteriaBuilder) ->
+                teacherId == null ? null : criteriaBuilder.equal(root.get("teacher").get("id"), teacherId);
+    }
+
+    public static Specification<Schedule> hasStudentId(Long studentId) {
+        return (root, query, criteriaBuilder) ->
+                studentId == null ? null : criteriaBuilder.equal(root.get("student").get("id"), studentId);
+    }
+
+
 
 }

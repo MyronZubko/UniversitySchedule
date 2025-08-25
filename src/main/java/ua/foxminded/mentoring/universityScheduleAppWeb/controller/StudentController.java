@@ -13,7 +13,6 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFilterForStudent;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.StudentMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.security.UserPrincipal;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.*;
 
@@ -78,9 +77,10 @@ public class StudentController {
         model.addAttribute("studentId", studentId);
         model.addAttribute("rooms", roomService.findAllRoomDtos(pageable));
         model.addAttribute("teachers", teacherService.findAllTeachersDto(pageable));
-        model.addAttribute("courses", courseService.findAllCoursesDtos(pageable));
+        model.addAttribute("courses", studentService.findAllCourseDtosByStudentId(studentId, pageable));
 
-        Page<ScheduleViewDto> grouped = scheduleService.findAllScheduleViewDtosForStudentByFilter(filter, pageable);
+        Page<ScheduleViewDto> grouped = scheduleService
+                .findAllScheduleViewDtosForStudentByFilter(filter, pageable);
         model.addAttribute("grouped", grouped);
 
         return "student/schedule";

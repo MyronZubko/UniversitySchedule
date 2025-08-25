@@ -48,7 +48,7 @@ public record ScheduleFilterForTeacher(
             return this;
         }
 
-        public Builder roomIds(Set<Long> roomId) {
+        public Builder roomIds(Set<Long> roomIds) {
             this.roomIds = roomIds;
             return this;
         }

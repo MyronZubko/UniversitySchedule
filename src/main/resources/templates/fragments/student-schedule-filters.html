@@ -38,7 +38,10 @@
             <select multiple size="5" th:field="*{courseIds}">
                 <option th:each="course : ${courses}"
                         th:value="${course.id}"
-                        th:text="${course.courseName}"></option>
+                        th:text="${course.courseName}"
+                        th:selected="${filter.courseIds == null or #lists.isEmpty(filter.courseIds)
+                         or #lists.contains(filter.courseIds, course.id)}">
+                </option>
             </select>
         </div>
 

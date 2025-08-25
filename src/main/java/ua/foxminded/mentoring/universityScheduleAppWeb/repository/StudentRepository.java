@@ -28,5 +28,8 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     @Query("SELECT c FROM Course c JOIN c.students s WHERE s.id = :studentId")
     Page<Course> findCoursesByStudentId(@Param("studentId") Long studentId, Pageable pageable);
 
+    @Query("SELECT c.id FROM Student s JOIN s.courses c WHERE s.id = :studentId")
+    Set<Long> findCourseIdsByStudentId(@Param("studentId") Long studentId);
+
 
 }

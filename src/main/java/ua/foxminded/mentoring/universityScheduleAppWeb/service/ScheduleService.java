@@ -16,6 +16,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.repository.ScheduleReposi
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 
 @Service
 @Transactional(readOnly = true)
@@ -51,9 +52,10 @@ public class ScheduleService {
                 .orElseThrow(() -> new ScheduleNotFoundException("Schedule with ID " + id + " not found."));
     }
 
-    public Page<ScheduleViewDto> findAllScheduleViewDtosForTeacherByFilter(ScheduleFilterForTeacher filter, 
+    public Page<ScheduleViewDto> findAllScheduleViewDtosForTeacherByFilter(Long teacherId,
+                                                                           ScheduleFilterForTeacher filter,
                                                                            Pageable pageable){
-        return scheduleMapper.toDtoPage(findScheduleForTeacherByFilter(filter,pageable));
+        return scheduleMapper.toDtoPage(findScheduleForTeacherByFilter(teacherId, filter,pageable));
     }
 
     public Page<ScheduleViewDto> findAllScheduleViewDtosForStudentByFilter(ScheduleFilterForStudent filter,
@@ -61,13 +63,16 @@ public class ScheduleService {
         return scheduleMapper.toDtoPage(findScheduleForStudentByFilter(filter,pageable));
     }
 
-    public Page<Schedule> findScheduleForTeacherByFilter(ScheduleFilterForTeacher filter, Pageable pageable) {
+    public Page<Schedule> findScheduleForTeacherByFilter(Long teacherId,
+                                                         ScheduleFilterForTeacher filter,
+                                                         Pageable pageable) {
         pageable = applyDefaultSortIfMissing(pageable);
-        Specification<Schedule> specification = buildFromFilterForTeacher(filter);
+        Specification<Schedule> specification = buildFromFilterForTeacher(teacherId,filter);
         return scheduleRepository.findAll(specification, pageable);
     }
 
-    public Page<Schedule> findScheduleForStudentByFilter(ScheduleFilterForStudent filter, Pageable pageable){
+    public Page<Schedule> findScheduleForStudentByFilter(ScheduleFilterForStudent filter,
+                                                         Pageable pageable){
         pageable = applyDefaultSortIfMissing(pageable);
         Specification<Schedule> specification = buildFromFilterForStudent(filter);
         return scheduleRepository.findAll(specification, pageable);
@@ -147,9 +152,10 @@ public class ScheduleService {
 
     }
 
-    private Specification<Schedule> buildFromFilterForTeacher(ScheduleFilterForTeacher filter){
+    private Specification<Schedule> buildFromFilterForTeacher(Long teacherId, ScheduleFilterForTeacher filter){
         return Specification
-                .where(ScheduleSpecifications.hasGroupIds(filter.groupIds()))
+                .where(ScheduleSpecifications.hasTeacherId(teacherId))
+                .and(ScheduleSpecifications.hasGroupIds(filter.groupIds()))
                 .and(ScheduleSpecifications.hasCourseIds(filter.courseIds()))
                 .and(ScheduleSpecifications.hasRoomIds(filter.roomIds()))
                 .and(ScheduleSpecifications.lessonDateBetween(filter.from(), filter.to()));
