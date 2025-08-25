@@ -15,11 +15,11 @@ public interface ScheduleMapper {
         return new ScheduleViewDto(
                 schedule.getId(),
                 schedule.getLessonDate(),
-                schedule.getLessonSlot() != null ? schedule.getLessonSlot().getId() : null,
-                schedule.getCourse() != null ? schedule.getCourse().getId() : null,
-                schedule.getGroup() != null ? schedule.getGroup().getId() : null,
-                schedule.getTeacher() != null ? schedule.getTeacher().getId() : null,
-                schedule.getRoom() != null ? schedule.getRoom().getId() : null
+                schedule.getLessonSlot() != null ? schedule.getLessonSlot().getSlotNumber() : null,
+                schedule.getCourse() != null ? schedule.getCourse().getCourseName() : null,
+                schedule.getGroup() != null ? schedule.getGroup().getGroupName() : null,
+                schedule.getTeacher() != null ? schedule.getTeacher().getLastName() : null,
+                schedule.getRoom() != null ? schedule.getRoom().getRoomNumber() : null
         );
     }
 

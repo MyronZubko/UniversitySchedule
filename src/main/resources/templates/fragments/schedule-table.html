@@ -19,12 +19,13 @@
         <tbody>
         <tr th:each="row : ${grouped}">
             <td th:text="${#temporals.format(row.lessonDate, 'dd.MM.yyyy')}"></td>
-            <td th:text="${row.lessonSlotId}"></td>
-            <td th:text="${row.courseId}"></td>
-            <td th:text="${row.groupId} ?: '—'"></td>
-            <td th:text="${row.roomId}"></td>
-            <td th:text="${row.teacherId}"></td>
+            <td th:text="${row.slotNumber}"></td>
+            <td th:text="${row.courseName}"></td>
+            <td th:text="${row.groupName} ?: '—'"></td>
+            <td th:text="${row.roomNumber}"></td>
+            <td th:text="${row.teacherName}"></td>
         </tr>
+
         </tbody>
     </table>
 </div>

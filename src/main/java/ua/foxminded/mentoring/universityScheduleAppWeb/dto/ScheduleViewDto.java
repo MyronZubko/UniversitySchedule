@@ -5,11 +5,11 @@ import java.time.LocalDate;
 public record ScheduleViewDto (
         Long id,
         LocalDate lessonDate,
-        Long lessonSlotId,
-        Long courseId,
-        Long groupId,
-        Long teacherId,
-        Long roomId
+        Long slotNumber,
+        String courseName,
+        String groupName,
+        String teacherName,
+        Long roomNumber
 ) {
 
     public static Builder builder() {
@@ -19,11 +19,11 @@ public record ScheduleViewDto (
     public static class Builder {
         private Long id;
         private LocalDate lessonDate;
-        private Long lessonSlotId;
-        private Long courseId;
-        private Long groupId;
-        private Long teacherId;
-        private Long roomId;
+        private Long slotNumber;
+        private String courseName;
+        private String groupName;
+        private String teacherName;
+        private Long roomNumber;
 
         public Builder id(Long id){
             this.id = id;
@@ -35,28 +35,28 @@ public record ScheduleViewDto (
             return this;
         }
 
-        public Builder lessonSlotId(Long lessonSlotId) {
-            this.lessonSlotId = lessonSlotId;
+        public Builder slotNumber(Long slotNumber) {
+            this.slotNumber = slotNumber;
             return this;
         }
 
-        public Builder courseId(Long courseId) {
-            this.courseId = courseId;
+        public Builder courseName(String courseName) {
+            this.courseName = courseName;
             return this;
         }
 
-        public Builder groupId(Long groupId) {
-            this.groupId = groupId;
+        public Builder groupName(String groupName) {
+            this.groupName = groupName;
             return this;
         }
 
-        public Builder teacherId(Long teacherId) {
-            this.teacherId = teacherId;
+        public Builder teacherName(String teacherName) {
+            this.teacherName = teacherName;
             return this;
         }
 
-        public Builder roomId(Long roomId) {
-            this.roomId = roomId;
+        public Builder roomNumber(Long roomNumber) {
+            this.roomNumber = roomNumber;
             return this;
         }
 
@@ -64,11 +64,11 @@ public record ScheduleViewDto (
             return new ScheduleViewDto(
                     id,
                     lessonDate,
-                    lessonSlotId,
-                    courseId,
-                    groupId,
-                    teacherId,
-                    roomId
+                    slotNumber,
+                    courseName,
+                    groupName,
+                    teacherName,
+                    roomNumber
             );
         }
     }
