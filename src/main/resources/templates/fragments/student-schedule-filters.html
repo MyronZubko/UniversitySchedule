@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-<body>
-<div th:fragment="studentFilters(filter, rooms, teachers, courses, studentId)">
+ <body>
+<div th:fragment="student-schedule-filters(filter)">
     <form class="filters" method="get" th:action="@{/student/schedule}" th:object="${filter}">
         <input type="hidden" name="studentId" th:value="${studentId}"/>
 
@@ -20,7 +20,7 @@
             <select multiple size="5" th:field="*{roomIds}">
                 <option th:each="room : ${rooms}"
                         th:value="${room.id}"
-                        th:text="${room.name}"></option>
+                        th:text="${room.roomName}"></option>
             </select>
         </div>
 
@@ -29,7 +29,7 @@
             <select multiple size="5" th:field="*{teacherIds}">
                 <option th:each="teacher : ${teachers}"
                         th:value="${teacher.id}"
-                        th:text="${teacher.fullName}"></option>
+                        th:text="${teacher.lastName}"></option>
             </select>
         </div>
 
@@ -38,7 +38,7 @@
             <select multiple size="5" th:field="*{courseIds}">
                 <option th:each="course : ${courses}"
                         th:value="${course.id}"
-                        th:text="${course.name}"></option>
+                        th:text="${course.courseName}"></option>
             </select>
         </div>
 

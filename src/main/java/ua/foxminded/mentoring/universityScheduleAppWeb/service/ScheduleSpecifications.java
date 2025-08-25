@@ -1,11 +1,12 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.service;
 
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Component;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Schedule;
 
 import java.time.LocalDate;
 import java.util.Set;
-
+@Component
 public class ScheduleSpecifications {
 
     public static Specification<Schedule> hasGroupId(Long groupId){

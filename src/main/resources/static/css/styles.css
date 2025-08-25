@@ -466,7 +466,7 @@ position: fixed;
 }
 
 
-.history-table {
+.history-table  {
   margin: 15rem auto 0;
   max-width: 60%;
   overflow-x: auto;
@@ -533,6 +533,65 @@ position: fixed;
   font-weight: 500;
 }
 
+.schedule-table {
+  margin: 3rem auto;
+  max-width: 60%;
+  overflow-x: auto;
+  font-family: Arial, sans-serif;
+}
+
+.schedule-table table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  background-color: white;
+}
+
+.schedule-table th {
+  background-color: #f0f0f0;
+  color: #333;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid #ddd;
+}
+
+.schedule-table td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid #eee;
+  color: #555;
+}
+
+.schedule-table tbody tr:hover {
+  background-color: rgba(128, 128, 128, 0.1);
+}
+
+.schedule-table .pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.schedule-table .pagination a {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  background: rgba(128, 128, 128, 0.8);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+
+.schedule-table .pagination a:hover {
+  background: rgba(100, 100, 100, 0.9);
+}
+
+.schedule-table .pagination span {
+  font-weight: 500;
+}
 
 
 .create-student {
@@ -707,12 +766,30 @@ position: fixed;
     border-radius: 12px;
     text-align: left;
 }
+.layout{
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 16px;
+}
+.filters {
+    position: sticky; top: 12px; }
 
-.layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; }
-.filters { position: sticky; top: 12px; }
-.row { display: grid; gap: 6px; margin-bottom: 10px; }
-.actions { display: flex; gap: 8px; align-items: center; }
+.row {
+    display:
+    grid;
+    gap: 6px;
+    margin-bottom: 10px;
+      }
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
 @media (max-width: 900px) {
-  .layout { grid-template-columns: 1fr; }
-  .filters { position: static; }
+.layout {
+    grid-template-columns: 1fr;
+}
+.filters {
+    position: static;
+    }
 }

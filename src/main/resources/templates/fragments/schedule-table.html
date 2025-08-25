@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+
+<div th:fragment="schedule-table(grouped)">
+    <div th:if="${grouped.empty}" class="empty">Schedule is empty</div>
+
+    <table class="schedule-table">
+        <thead>
+        <tr>
+            <th>Date</th>
+            <th>Slot ID</th>
+            <th>Course ID</th>
+            <th>Group ID</th>
+            <th>Room ID</th>
+            <th>Teacher ID</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="row : ${grouped}">
+            <td th:text="${#temporals.format(row.lessonDate, 'dd.MM.yyyy')}"></td>
+            <td th:text="${row.lessonSlotId}"></td>
+            <td th:text="${row.courseId}"></td>
+            <td th:text="${row.groupId} ?: '—'"></td>
+            <td th:text="${row.roomId}"></td>
+            <td th:text="${row.teacherId}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

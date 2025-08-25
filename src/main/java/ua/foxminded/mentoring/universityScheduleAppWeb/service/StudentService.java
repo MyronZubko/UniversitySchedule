@@ -35,7 +35,7 @@ public class StudentService {
 
     private final EmailService emailService;
     private final AuditLogService auditLogService;
-    private final ScheduleSpecifications scheduleSpecifications;
+
 
     public StudentService(StudentRepository studentRepository,
                           RoleService roleService, PasswordEncoder passwordEncoder,
@@ -52,7 +52,6 @@ public class StudentService {
         this.courseMapper = courseMapper;
         this.passwordGenerator = passwordGenerator;
         this.emailService = emailService;
-        this.scheduleSpecifications = scheduleSpecifications;
 
     }
 

@@ -9,19 +9,13 @@
 <div th:replace="~{fragments/index-page-btn :: index-page-btn}"></div>
 <div th:replace="~{fragments/my-page-btn :: my-page-btn}"></div>
 
-<div class="week-nav">
-    <a th:href="@{|/student/schedule?studentId=${studentId}&weekStart=${prevWeekStart}|}">Previously week</a>
-    <span th:text="${#temporals.format(weekStart, 'dd.MM.yyyy')} + ' — ' + ${#temporals.format(weekEnd, 'dd.MM.yyyy')}"></span>
-    <a th:href="@{|/student/schedule?studentId=${studentId}&weekStart=${nextWeekStart}|}">Next week →</a>
-</div>
-
 <div class="layout">
     <aside class="filters-col"
-           th:replace="~{fragments/schedule-filters :: studentFilters(${filter},
-            ${rooms}, ${teachers}, ${courses}, ${studentId})}">
+           th:replace="~{fragments/student-schedule-filters :: student-schedule-filters(${filter})}">
     </aside>
+</div>
 
-<div th:replace="~{fragments/schedule-table :: scheduleTable(${grouped})}"></div>
+<div th:replace="~{fragments/schedule-table :: schedule-table(${grouped})}"></div>
 
 
 </body>

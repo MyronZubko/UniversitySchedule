@@ -74,13 +74,14 @@ public class StudentController {
     public String showStudentSchedule(@RequestParam("studentId") Long studentId,
                                       @ModelAttribute("filter") ScheduleFilterForStudent filter,
                                       Pageable pageable, Model model) {
-        model.addAttribute("filter", new ScheduleFilterForStudent.Builder().build());
+
         model.addAttribute("studentId", studentId);
         model.addAttribute("rooms", roomService.findAllRoomDtos(pageable));
         model.addAttribute("teachers", teacherService.findAllTeachersDto(pageable));
         model.addAttribute("courses", courseService.findAllCoursesDtos(pageable));
 
         Page<ScheduleViewDto> grouped = scheduleService.findAllScheduleViewDtosForStudentByFilter(filter, pageable);
+        model.addAttribute("grouped", grouped);
 
         return "student/schedule";
 
