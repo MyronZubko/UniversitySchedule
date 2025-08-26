@@ -82,9 +82,9 @@ class AdminControllerTest {
     void createUser_ShouldReturnViewWithModelAttribute() throws Exception {
 
         UserCreateDto dto = UserCreateDto.builder()
-                .userName("Tralalelo")
-                .password("Trulala")
-                .roles(Set.of("STUDENT"))
+                .withUserName("Tralalelo")
+                .withPassword("Trulala")
+                .withRoles(Set.of("STUDENT"))
                 .build();
 
 
@@ -125,10 +125,10 @@ class AdminControllerTest {
     void createCourse_ShouldReturnViewWithAttribute() throws Exception{
 
         CourseFormDto courseFormDto = CourseFormDto.builder()
-                .courseName("Drive")
-                .courseDescription("Safety Drive")
-                .departmentId(3L)
-                .teacherInstructor(Collections.emptySet())
+                .withCourseName("Drive")
+                .withCourseDescription("Safety Drive")
+                .withDepartmentId(3L)
+                .withTeacherInstructor(Collections.emptySet())
                 .build();
 
         mockMvc.perform(post("/admin/course/create")
@@ -152,11 +152,11 @@ class AdminControllerTest {
     void showUpdateFormCourse() throws Exception {
         Long id = 5L;
         CourseUpdateDto updateDto = CourseUpdateDto.builder()
-                .id(id)
-                .courseName("Bla")
-                .courseDescription("Bla Dva")
-                .departmentId(3L)
-                .teacherInstructorId(Set.of(4L,5L,9L))
+                .withId(id)
+                .withCourseName("Bla")
+                .withCourseDescription("Bla Dva")
+                .withDepartmentId(3L)
+                .withTeacherInstructorId(Set.of(4L,5L,9L))
                 .build();
 
         DepartmentViewDto departmentViewDto = new DepartmentViewDto(
@@ -193,10 +193,10 @@ class AdminControllerTest {
         Long id = 9L;
 
         CourseUpdateDto newUpdateDto = CourseUpdateDto.builder()
-                .id(id)
-                .courseName("New Bla")
-                .courseDescription("New Bla Dva")
-                .departmentId(6L)
+                .withId(id)
+                .withCourseName("New Bla")
+                .withCourseDescription("New Bla Dva")
+                .withDepartmentId(6L)
                 .build();
 
         mockMvc.perform(post("/admin/course/edit-description").

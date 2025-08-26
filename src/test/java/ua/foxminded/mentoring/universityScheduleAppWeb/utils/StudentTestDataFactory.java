@@ -3,7 +3,6 @@ package ua.foxminded.mentoring.universityScheduleAppWeb.utils;
 import com.github.javafaker.Faker;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentRegistrationDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentUpdateDto;
@@ -62,11 +61,11 @@ public class StudentTestDataFactory {
     public static StudentFormDto createRandomStudentFormDto(){
 
         return StudentFormDto.builder()
-                .userName(faker.letterify("?????###"))
-                .firstName(faker.name().firstName())
-                .lastName(faker.name().lastName())
-                .groupId(faker.number().numberBetween(1L,34L))
-                .password(faker.internet().password())
+                .withUserName(faker.letterify("?????###"))
+                .withFirstName(faker.name().firstName())
+                .withLastName(faker.name().lastName())
+                .withGroupId(faker.number().numberBetween(1L,34L))
+                .withPassword(faker.internet().password())
                 .build();
     }
 
@@ -74,30 +73,30 @@ public class StudentTestDataFactory {
         String password = faker.internet().password();
 
         return StudentRegistrationDto.builder()
-                .userName(faker.letterify("?????###"))
-                .firstName(faker.name().firstName())
-                .lastName(faker.name().lastName())
-                .password(password)
-                .matchingPassword(password)
+                .withUserName(faker.letterify("?????###"))
+                .withFirstName(faker.name().firstName())
+                .withLastName(faker.name().lastName())
+                .withPassword(password)
+                .withMatchingPassword(password)
                 .build();
     }
 
     public static StudentUpdateDto createRandomStudentUpdateDto(){
 
         return StudentUpdateDto.builder()
-                .firstName(faker.name().firstName())
-                .lastName(faker.name().lastName())
-                .groupId(faker.number().numberBetween(1L,34L))
+                .withFirstName(faker.name().firstName())
+                .withLastName(faker.name().lastName())
+                .withGroupId(faker.number().numberBetween(1L,34L))
                 .build();
     }
 
     public static StudentViewDto createRandomStudentViewDto(){
 
         return StudentViewDto.builder()
-                .id(faker.number().numberBetween(2L, 56L))
-                .firstName(faker.name().firstName())
-                .lastName(faker.name().lastName())
-                .groupName(faker.letterify("??-##"))
+                .withId(faker.number().numberBetween(2L, 56L))
+                .withFirstName(faker.name().firstName())
+                .withLastName(faker.name().lastName())
+                .withGroupName(faker.letterify("??-##"))
                 .build();
     }
 

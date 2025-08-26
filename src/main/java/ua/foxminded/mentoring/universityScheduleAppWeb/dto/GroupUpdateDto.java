@@ -14,17 +14,17 @@ public record GroupUpdateDto(
         private String groupName;
         private Long departmentId;
 
-        public Builder id(Long id){
+        public Builder withId(Long id){
             this.id = id;
             return this;
         }
 
-        public Builder groupName(String groupName){
+        public Builder withGroupName(String groupName){
             this.groupName = groupName;
             return this;
         }
 
-        public Builder departmentId(Long departmentId){
+        public Builder withDepartmentId(Long departmentId){
             this.departmentId = departmentId;
             return this;
 

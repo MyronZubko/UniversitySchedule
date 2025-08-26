@@ -20,12 +20,12 @@ public record DepartmentViewDto(
             return this;
         }
 
-        public Builder departmentName (String departmentName) {
+        public Builder withDepartmentName(String departmentName) {
             this.departmentName = departmentName;
             return this;
         }
 
-        public Builder departmentDescription(String departmentDescription) {
+        public Builder withDepartmentDescription(String departmentDescription) {
             this.departmentDescription = departmentDescription;
             return this;
         }

@@ -22,22 +22,22 @@ public record LessonSlotViewDto (
 
         private LocalTime endTime;
 
-        public Builder id(Long id) {
+        public Builder withId(Long id) {
             this.id = id;
             return this;
         }
 
-        public Builder slotNumber(Long slotNumber) {
+        public Builder withSlotNumber(Long slotNumber) {
             this.slotNumber = slotNumber;
             return this;
         }
 
-        public Builder startTime(LocalTime startTime) {
+        public Builder withStartTime(LocalTime startTime) {
             this.startTime = startTime;
             return this;
         }
 
-        public Builder endTime(LocalTime endTime) {
+        public Builder withEndTime(LocalTime endTime) {
             this.endTime = endTime;
             return this;
         }

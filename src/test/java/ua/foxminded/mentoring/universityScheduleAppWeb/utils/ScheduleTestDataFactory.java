@@ -60,48 +60,48 @@ public class ScheduleTestDataFactory {
 
     public static ScheduleFormDto createRandomScheduleFormDto(){
         return ScheduleFormDto.builder()
-                .lessonDate(faker.date()
+                .withLessonDate(faker.date()
                         .future(10, java.util.concurrent.TimeUnit.DAYS)
                         .toInstant()
                         .atZone(ZoneId.systemDefault())
                         .toLocalDate())
-                .lessonSlotId(faker.number().numberBetween(1L, 5L))
-                .courseId(faker.number().numberBetween(1L, 25L))
-                .groupId(faker.number().numberBetween(1L, 15L))
-                .teacherId(faker.number().numberBetween(1L, 25L))
-                .roomId(faker.number().numberBetween(1L, 50L))
+                .withLessonSlotId(faker.number().numberBetween(1L, 5L))
+                .withCourseId(faker.number().numberBetween(1L, 25L))
+                .withGroupId(faker.number().numberBetween(1L, 15L))
+                .withTeacherId(faker.number().numberBetween(1L, 25L))
+                .withRoomId(faker.number().numberBetween(1L, 50L))
                 .build();
     }
 
     public static ScheduleUpdateDto createRandomScheduleUpdateDto(){
         return ScheduleUpdateDto.builder()
-                .id(faker.number().numberBetween(1L, 100L))
-                .lessonDate(faker.date()
+                .withId(faker.number().numberBetween(1L, 100L))
+                .withLessonDate(faker.date()
                         .future(10, java.util.concurrent.TimeUnit.DAYS)
                         .toInstant()
                         .atZone(ZoneId.systemDefault())
                         .toLocalDate())
-                .lessonSlotId(faker.number().numberBetween(1L, 5L))
-                .courseId(faker.number().numberBetween(1L, 25L))
-                .groupId(faker.number().numberBetween(1L, 15L))
-                .teacherId(faker.number().numberBetween(1L, 25L))
-                .roomId(faker.number().numberBetween(1L, 50L))
+                .withLessonSlotId(faker.number().numberBetween(1L, 5L))
+                .withCourseId(faker.number().numberBetween(1L, 25L))
+                .withGroupId(faker.number().numberBetween(1L, 15L))
+                .withTeacherId(faker.number().numberBetween(1L, 25L))
+                .withRoomId(faker.number().numberBetween(1L, 50L))
                 .build();
     }
 
     public static ScheduleViewDto createRandomScheduleViewDto(){
         return ScheduleViewDto.builder()
-                .id(faker.number().numberBetween(1L, 100L))
-                .lessonDate(faker.date()
+                .withId(faker.number().numberBetween(1L, 100L))
+                .withLessonDate(faker.date()
                         .future(10, java.util.concurrent.TimeUnit.DAYS)
                         .toInstant()
                         .atZone(ZoneId.systemDefault())
                         .toLocalDate())
-                .slotNumber(faker.number().numberBetween(1L, 5L))
-                .courseName(faker.educator().course())
-                .groupName(faker.letterify("??-##"))
-                .teacherName(faker.name().lastName())
-                .roomNumber(faker.number().numberBetween(1L, 56L))
+                .withSlotNumber(faker.number().numberBetween(1L, 5L))
+                .withCourseName(faker.educator().course())
+                .withGroupName(faker.letterify("??-##"))
+                .withTeacherName(faker.name().lastName())
+                .withRoomNumber(faker.number().numberBetween(1L, 56L))
                 .build();
     }
 }

@@ -15,21 +15,21 @@ public record StudentViewDto(
         private String lastName;
         private String groupName;
 
-        public Builder id(Long id){
+        public Builder withId(Long id){
             this.id = id;
             return this;
         }
-        public Builder firstName(String firstName) {
+        public Builder withFirstName(String firstName) {
             this.firstName = firstName;
             return this;
         }
 
-        public Builder lastName(String lastName) {
+        public Builder withLastName(String lastName) {
             this.lastName = lastName;
             return this;
         }
 
-        public Builder groupName(String groupName){
+        public Builder withGroupName(String groupName){
             this.groupName = groupName;
             return this;
         }

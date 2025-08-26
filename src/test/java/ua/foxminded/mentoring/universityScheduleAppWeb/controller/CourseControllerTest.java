@@ -1,8 +1,6 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.controller;
 
 
-import jakarta.persistence.EntityNotFoundException;
-import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,8 +15,6 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Course;
-import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.CourseMapper;
-import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.CourseService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StudentService;
 import ua.foxminded.mentoring.universityScheduleAppWeb.utils.CourseTestDataFactory;
@@ -80,11 +76,11 @@ class CourseControllerTest {
         );
 
          CourseFormDto dto =  CourseFormDto.builder()
-                        .id(1L)
-                        .courseName("Math")
-                        .courseDescription("Math description")
-                        .departmentId(3L)
-                        .teacherInstructor(Set.of(teacherDto))
+                        .withId(1L)
+                        .withCourseName("Math")
+                        .withCourseDescription("Math description")
+                        .withDepartmentId(3L)
+                        .withTeacherInstructor(Set.of(teacherDto))
                         .build();
 
         when(courseService.findCourseFormDtoById(any(Long.class))).thenReturn(dto);

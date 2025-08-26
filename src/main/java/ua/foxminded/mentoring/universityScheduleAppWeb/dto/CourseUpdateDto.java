@@ -23,27 +23,27 @@ public record CourseUpdateDto(
         private Set<Long> teacherInstructorId;
 
 
-        public Builder id(Long id) {
+        public Builder withId(Long id) {
             this.id = id;
             return this;
         }
 
-        public Builder courseName(String courseName) {
+        public Builder withCourseName(String courseName) {
             this.courseName = courseName;
             return this;
         }
 
-        public Builder courseDescription(String courseDescription) {
+        public Builder withCourseDescription(String courseDescription) {
             this.courseDescription = courseDescription;
             return this;
         }
 
-        public Builder departmentId(Long departmentId) {
+        public Builder withDepartmentId(Long departmentId) {
             this.departmentId = departmentId;
             return this;
         }
 
-        public Builder teacherInstructorId(Set<Long> teacherInstructorId) {
+        public Builder withTeacherInstructorId(Set<Long> teacherInstructorId) {
             this.teacherInstructorId = teacherInstructorId;
             return this;
         }

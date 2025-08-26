@@ -13,12 +13,12 @@ public record DepartmentFormDto(
         private String departmentName;
         private String departmentDescription;
 
-        public Builder departmentName(String departmentName) {
+        public Builder withDepartmentName(String departmentName) {
             this.departmentName = departmentName;
             return this;
         }
 
-        public Builder departmentDescription(String departmentDescription) {
+        public Builder withDepartmentDescription(String departmentDescription) {
             this.departmentDescription = departmentDescription;
             return this;
         }

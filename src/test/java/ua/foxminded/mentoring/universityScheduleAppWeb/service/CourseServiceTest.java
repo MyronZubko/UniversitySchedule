@@ -66,10 +66,10 @@ class CourseServiceTest {
                 "Some Department");
 
         CourseFormDto dto = CourseFormDto.builder()
-                .courseName("New course")
-                .courseDescription("Course Description")
-                .departmentId(1L)
-                .teacherInstructor(Set.of(teacherViewDto))
+                .withCourseName("New course")
+                .withCourseDescription("Course Description")
+                .withDepartmentId(1L)
+                .withTeacherInstructor(Set.of(teacherViewDto))
                 .build();
 
         Department department = new Department();

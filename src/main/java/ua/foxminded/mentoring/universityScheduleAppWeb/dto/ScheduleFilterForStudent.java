@@ -40,27 +40,27 @@ public record ScheduleFilterForStudent (
         private Set<Long> teacherIds;
         private Set<Long> courseIds;
 
-        public Builder form(LocalDate from) {
+        public Builder withForm(LocalDate from) {
             this.from = from;
             return this;
         }
 
-        public Builder to(LocalDate to) {
+        public Builder withTo(LocalDate to) {
             this.to = to;
             return this;
         }
 
-        public Builder roomIds(Set<Long> roomIds) {
+        public Builder withRoomIds(Set<Long> roomIds) {
             this.roomIds = roomIds;
             return this;
         }
 
-        public Builder teacherIds(Set<Long> teacherIds) {
+        public Builder withTeacherIds(Set<Long> teacherIds) {
             this.teacherIds = teacherIds;
             return this;
         }
 
-        public Builder courseIds(Set<Long> courseIds) {
+        public Builder withCourseIds(Set<Long> courseIds) {
             this.courseIds = courseIds;
             return this;
         }

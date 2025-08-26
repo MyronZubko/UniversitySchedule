@@ -15,17 +15,17 @@ public record GroupFormDto(
         private Long departmentId;
         private Long teacherId;
 
-        public Builder groupName(String groupName) {
+        public Builder withGroupName(String groupName) {
             this.groupName = groupName;
             return this;
         }
 
-        public Builder departmentId(Long departmentId) {
+        public Builder withDepartmentId(Long departmentId) {
             this.departmentId = departmentId;
             return this;
         }
 
-        public Builder teacherId(Long teacherId) {
+        public Builder withTeacherId(Long teacherId) {
             this.teacherId = teacherId;
             return this;
         }

@@ -1,7 +1,5 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
-import java.util.Set;
-
 public record CourseViewDto(
         Long id,
         String courseName,
@@ -17,17 +15,17 @@ public record CourseViewDto(
         private String courseName;
         private String courseDescription;
 
-        public Builder id(Long id) {
+        public Builder withId(Long id) {
             this.id = id;
             return this;
         }
 
-        public Builder courseName(String courseName) {
+        public Builder withCourseName(String courseName) {
             this.courseName = courseName;
             return this;
         }
 
-        public Builder courseDescription(String courseDescription) {
+        public Builder withCourseDescription(String courseDescription) {
             this.courseDescription = courseDescription;
             return this;
         }

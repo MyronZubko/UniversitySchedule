@@ -1,7 +1,6 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.utils;
 
 import com.github.javafaker.Faker;
-import org.testcontainers.shaded.org.checkerframework.checker.units.qual.C;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.entity.*;
@@ -44,20 +43,20 @@ public class CourseTestDataFactory {
         Set<Long> teachersId = createRandomSetLong(3);
 
         return CourseUpdateDto.builder()
-                .id(faker.number().numberBetween(1L,100L))
-                .courseName(faker.educator().course())
-                .courseDescription(faker.lorem().sentence(10))
-                .departmentId(faker.number().numberBetween(1L, 10L))
-                .teacherInstructorId(teachersId)
+                .withId(faker.number().numberBetween(1L,100L))
+                .withCourseName(faker.educator().course())
+                .withCourseDescription(faker.lorem().sentence(10))
+                .withDepartmentId(faker.number().numberBetween(1L, 10L))
+                .withTeacherInstructorId(teachersId)
                 .build();
     }
 
     public static CourseViewDto createRandomCourseViewDto(){
 
         return CourseViewDto.builder()
-                .id(faker.number().numberBetween(1L,100L))
-                .courseName(faker.educator().course())
-                .courseDescription(faker.lorem().sentence(10))
+                .withId(faker.number().numberBetween(1L,100L))
+                .withCourseName(faker.educator().course())
+                .withCourseDescription(faker.lorem().sentence(10))
                 .build();
     }
 }

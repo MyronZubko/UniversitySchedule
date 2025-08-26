@@ -38,27 +38,27 @@ public record ScheduleFilterForTeacher(
         private Set<Long> courseIds;
         private Set<Long> groupIds;
 
-        public Builder from(LocalDate from) {
+        public Builder withFrom(LocalDate from) {
             this.from = from;
             return this;
         }
 
-        public Builder to(LocalDate to) {
+        public Builder withTo(LocalDate to) {
             this.to = to;
             return this;
         }
 
-        public Builder roomIds(Set<Long> roomIds) {
+        public Builder withRoomIds(Set<Long> roomIds) {
             this.roomIds = roomIds;
             return this;
         }
 
-        public Builder courseIds(Set<Long> courseIds) {
+        public Builder withCourseIds(Set<Long> courseIds) {
             this.courseIds = courseIds;
             return this;
         }
 
-        public Builder groupIds(Set<Long> groupIds) {
+        public Builder withGroupIds(Set<Long> groupIds) {
             this.groupIds = groupIds;
             return this;
         }

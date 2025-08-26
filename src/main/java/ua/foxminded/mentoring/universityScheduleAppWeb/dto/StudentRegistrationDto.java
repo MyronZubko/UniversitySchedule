@@ -29,27 +29,27 @@ public record StudentRegistrationDto (
         private String password;
         private String matchingPassword;
 
-        public Builder firstName(String firstName) {
+        public Builder withFirstName(String firstName) {
             this.firstName = firstName;
             return this;
         }
 
-        public Builder lastName(String lastName) {
+        public Builder withLastName(String lastName) {
             this.lastName = lastName;
             return this;
         }
 
-        public Builder userName(String userName) {
+        public Builder withUserName(String userName) {
             this.userName = userName;
             return this;
         }
 
-        public Builder password(String password) {
+        public Builder withPassword(String password) {
             this.password = password;
             return this;
         }
 
-        public Builder matchingPassword(String matchingPassword){
+        public Builder withMatchingPassword(String matchingPassword){
             this.matchingPassword = matchingPassword;
             return this;
         }

@@ -17,20 +17,20 @@ public record RoomViewDto(
         private String roomName;
         private String roomDescription;
 
-        public Builder id(Long id){
+        public Builder withId(Long id){
             this.id = id;
             return this;
         }
-        public Builder roomNumber (Long roomNumber){
+        public Builder withRoomNumber(Long roomNumber){
             this.roomNumber = roomNumber;
             return this;
         }
 
-        public Builder roomName(String roomName){
+        public Builder withRoomName(String roomName){
             this.roomName = roomName;
             return this;
         }
-        public Builder roomDescription(String roomDescription){
+        public Builder withRoomDescription(String roomDescription){
             this.roomDescription = roomDescription;
             return this;
         }

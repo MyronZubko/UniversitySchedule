@@ -22,26 +22,26 @@ public class GroupTestDataFactory {
 
     public static GroupUpdateDto randomGroupUpdateDto(){
         return GroupUpdateDto.builder()
-                .id(faker.number().numberBetween(1L,100L))
-                .groupName(faker.letterify("??-##"))
-                .departmentId(faker.number().numberBetween(1L,20L))
+                .withId(faker.number().numberBetween(1L,100L))
+                .withGroupName(faker.letterify("??-##"))
+                .withDepartmentId(faker.number().numberBetween(1L,20L))
                 .build();
     }
 
     public static GroupFormDto randomGroupFormDto(){
         return GroupFormDto.builder()
-                .groupName(faker.letterify("??-##"))
-                .departmentId(faker.number().numberBetween(1L,20L))
-                .teacherId(faker.number().numberBetween(1L,20L))
+                .withGroupName(faker.letterify("??-##"))
+                .withDepartmentId(faker.number().numberBetween(1L,20L))
+                .withTeacherId(faker.number().numberBetween(1L,20L))
                 .build();
     }
 
     public static GroupViewDto createRandomGroupViewDto(){
         return GroupViewDto.builder()
-                .id(faker.number().numberBetween(1L,10L))
-                .groupName(faker.letterify("??-##"))
-                .departmentId(faker.number().numberBetween(1L,10L))
-                .teacherId(faker.number().numberBetween(1L,10L))
+                .withId(faker.number().numberBetween(1L,10L))
+                .withGroupName(faker.letterify("??-##"))
+                .withDepartmentId(faker.number().numberBetween(1L,10L))
+                .withTeacherId(faker.number().numberBetween(1L,10L))
                 .build();
     }
 

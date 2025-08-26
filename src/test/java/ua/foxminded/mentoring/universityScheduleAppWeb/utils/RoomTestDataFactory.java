@@ -18,17 +18,17 @@ public class RoomTestDataFactory {
 
     public static RoomFormDto createRandomRomeFormDto(){
         return RoomFormDto.builder()
-                .roomNumber(faker.number().numberBetween(2L, 45L))
-                .roomDescription(faker.lorem().sentence(10))
-                .roomName(faker.educator().course() + " Room")
+                .withRoomNumber(faker.number().numberBetween(2L, 45L))
+                .withRoomDescription(faker.lorem().sentence(10))
+                .withRoomName(faker.educator().course() + " Room")
                 .build();
     }
 
     public static RoomViewDto createRandomRoomViewDto(){
         return RoomViewDto.builder()
-                .roomNumber(faker.number().numberBetween(2L, 45L))
-                .roomDescription(faker.lorem().sentence(10))
-                .roomName(faker.educator().course() + " Room")
+                .withRoomNumber(faker.number().numberBetween(2L, 45L))
+                .withRoomDescription(faker.lorem().sentence(10))
+                .withRoomName(faker.educator().course() + " Room")
                 .build();
     }
 

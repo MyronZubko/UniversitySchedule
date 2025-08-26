@@ -88,21 +88,21 @@ public class TeacherTestDataFactory {
 
     public static TeacherFormDto createRandomTeacherFormDto() {
         return TeacherFormDto.builder()
-                .firstName(faker.name().firstName())
-                .lastName(faker.name().lastName())
-                .departmentId(faker.number().numberBetween(1L,20L))
-                .userName(faker.letterify("?????###"))
-                .password(faker.internet().password())
+                .withFirstName(faker.name().firstName())
+                .withLastName(faker.name().lastName())
+                .withDepartmentId(faker.number().numberBetween(1L,20L))
+                .withUserName(faker.letterify("?????###"))
+                .withPassword(faker.internet().password())
                 .build();
 
     }
 
     public static TeacherViewDto createRandomTeacherViewDto() {
         return TeacherViewDto.builder()
-                .id(faker.number().numberBetween(1L,10L))
-                .firstName(faker.name().firstName())
-                .lastName(faker.name().lastName())
-                .departmentName(faker.educator().course() + "Department")
+                .withId(faker.number().numberBetween(1L,10L))
+                .withFirstName(faker.name().firstName())
+                .withLastName(faker.name().lastName())
+                .withDepartmentName(faker.educator().course() + "Department")
                 .build();
 
     }

@@ -19,27 +19,27 @@ public record StudentFormWithEmailDto(
         private String email;
 
 
-        public Builder firstName(String firstName) {
+        public Builder withFirstName(String firstName) {
             this.firstName = firstName;
             return this;
         }
 
-        public Builder lastName(String lastName) {
+        public Builder withLastName(String lastName) {
             this.lastName = lastName;
             return this;
         }
 
-        public Builder groupId(Long groupId) {
+        public Builder withGroupId(Long groupId) {
             this.groupId = groupId;
             return this;
         }
 
-        public Builder userName(String userName) {
+        public Builder withUserName(String userName) {
             this.userName = userName;
             return this;
         }
 
-        public Builder email(String email) {
+        public Builder withEmail(String email) {
             this.email = email;
             return this;
         }

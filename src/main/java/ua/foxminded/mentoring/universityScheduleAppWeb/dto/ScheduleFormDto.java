@@ -22,32 +22,32 @@ public record ScheduleFormDto(
         private Long teacherId;
         private Long roomId;
 
-        public Builder lessonDate(LocalDate lessonDate) {
+        public Builder withLessonDate(LocalDate lessonDate) {
             this.lessonDate = lessonDate;
             return this;
         }
 
-        public Builder lessonSlotId(Long lessonSlotId) {
+        public Builder withLessonSlotId(Long lessonSlotId) {
             this.lessonSlotId = lessonSlotId;
             return this;
         }
 
-        public Builder courseId(Long courseId) {
+        public Builder withCourseId(Long courseId) {
             this.courseId = courseId;
             return this;
         }
 
-        public Builder groupId(Long groupId) {
+        public Builder withGroupId(Long groupId) {
             this.groupId = groupId;
             return this;
         }
 
-        public Builder teacherId(Long teacherId) {
+        public Builder withTeacherId(Long teacherId) {
             this.teacherId = teacherId;
             return this;
         }
 
-        public Builder roomId(Long roomId) {
+        public Builder withRoomId(Long roomId) {
             this.roomId = roomId;
             return this;
         }
