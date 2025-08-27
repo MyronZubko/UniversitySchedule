@@ -1,11 +1,13 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -67,13 +69,19 @@ public class TeacherController {
     }
     @GetMapping("/teacher/schedule")
     public String showStudentSchedule(@RequestParam("teacherId") Long teacherId,
-                                      @ModelAttribute("filter") ScheduleFilterForTeacher filter,
+                                      @Valid @ModelAttribute("filter") ScheduleFilterForTeacher filter,
+                                      BindingResult result,
                                       Pageable pageable, Model model) {
 
         model.addAttribute("teacherId", teacherId);
         model.addAttribute("rooms", roomService.findAllRoomDtos(pageable));
         model.addAttribute("groups", groupService.findAllGroupDtos(pageable));
         model.addAttribute("courses", courseService.findAllCoursesDtos(pageable));
+
+        if(result.hasErrors()){
+            model.addAttribute("errors", result);
+            return "teacher/schedule";
+        }
 
         Page<ScheduleViewDto> grouped = scheduleService
                 .findAllScheduleViewDtosForTeacherByFilter(teacherId, filter, pageable);

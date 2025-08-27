@@ -1,5 +1,6 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.mapper;
 
+import org.mapstruct.Builder;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.springframework.data.domain.Page;
@@ -12,7 +13,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", builder = @Builder(disableBuilder = true))
 public interface UserMapper {
     @Mapping(target = "roles", expression = "java(mapRolesToString(user.getRoles()))")
     UserCreateDto toCreateDto(User user);

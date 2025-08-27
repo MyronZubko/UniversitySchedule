@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ErrorResponse;
 import ua.foxminded.mentoring.universityScheduleAppWeb.exception.*;
-import ua.foxminded.mentoring.universityScheduleAppWeb.service.AuditLogService;
 
 import java.time.LocalDateTime;
 

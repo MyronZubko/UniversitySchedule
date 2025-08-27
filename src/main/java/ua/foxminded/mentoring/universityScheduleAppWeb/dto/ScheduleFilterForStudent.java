@@ -1,11 +1,13 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
+import ua.foxminded.mentoring.universityScheduleAppWeb.validation.FromBeforeTo;
+
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Collections;
 import java.util.Set;
-
+@FromBeforeTo
 public record ScheduleFilterForStudent (
     LocalDate from,
     LocalDate to,
@@ -14,11 +16,6 @@ public record ScheduleFilterForStudent (
     Set<Long> courseIds
 ){
 
-    public ScheduleFilterForStudent{
-        if(from != null && to != null && from.isAfter(to)){
-            throw new IllegalArgumentException("from must be <= to");
-        }
-    }
     public static ScheduleFilterForStudent thisWeek(ZoneId zoneId) {
         LocalDate today = LocalDate.now(zoneId);
         LocalDate monday = today.with(DayOfWeek.MONDAY);

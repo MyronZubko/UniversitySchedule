@@ -1,5 +1,6 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.mapper;
 
+import org.mapstruct.Builder;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.springframework.data.domain.Page;
@@ -10,7 +11,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.entity.Teacher;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", builder = @Builder(disableBuilder = true))
 public interface TeacherMapper {
     @Mapping(source = "department.departmentName", target = "departmentName")
     TeacherViewDto toDto(Teacher teacher);
