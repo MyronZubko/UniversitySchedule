@@ -16,4 +16,11 @@ public interface ScheduleRepository extends JpaRepository<Schedule, Long>, JpaSp
     List<Schedule> findByRoomIdAndLessonDate(Long roomId, LocalDate date);
     boolean existsByRoomIdAndLessonDate(Long roomId, LocalDate date);
 
+    boolean existsByLessonDateAndLessonSlotIdAndTeacherId(LocalDate date, Long slotId, Long teacherId);
+    boolean existsByLessonDateAndLessonSlotIdAndRoomId(LocalDate date, Long slotId, Long roomId);
+
+    boolean existsByLessonDateAndLessonSlotIdAndGroupId(LocalDate date, Long slotId, Long groupId);
+    boolean existsByLessonDateAndLessonSlotIdAndGroupIdAndCourseId(LocalDate date, Long slotId,
+                                                                   Long groupId, Long courseId);
+
 }

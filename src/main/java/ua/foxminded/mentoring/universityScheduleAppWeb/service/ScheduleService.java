@@ -16,7 +16,6 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.repository.ScheduleReposi
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Set;
 
 @Service
 @Transactional(readOnly = true)
@@ -92,6 +91,22 @@ public class ScheduleService {
 
     public boolean existsByRoomIdAndDate(Long roomId, LocalDate date) {
         return scheduleRepository.existsByRoomIdAndLessonDate(roomId, date);
+    }
+
+    public boolean existsByLessonDareAndLessonSlotIdAndTeacherId(LocalDate date, Long slotId, Long teacherId){
+        return scheduleRepository.existsByLessonDateAndLessonSlotIdAndTeacherId(date, slotId, teacherId);
+
+    }
+    public boolean existByLessonDateAndLessonSlotIdAndRoomId(LocalDate date, Long slotId, Long roomId){
+        return scheduleRepository.existsByLessonDateAndLessonSlotIdAndRoomId(date, slotId, roomId);
+    }
+
+    public boolean existByLessonDateAndLessonSlotIdAndGroupId(LocalDate date, Long slotId, Long groupId){
+        return scheduleRepository.existsByLessonDateAndLessonSlotIdAndGroupId(date,slotId, groupId);
+    }
+    boolean existsByLessonDateAndLessonSlotIdAndGroupId(LocalDate date, Long slotId, Long groupId, Long courseId){
+        return scheduleRepository.
+                existsByLessonDateAndLessonSlotIdAndGroupIdAndCourseId(date, slotId, groupId, courseId);
     }
 
     @Transactional
