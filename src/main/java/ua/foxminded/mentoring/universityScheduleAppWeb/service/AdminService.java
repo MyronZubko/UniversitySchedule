@@ -153,4 +153,13 @@ public class AdminService {
     public Page<LessonSlotViewDto> findAllLessonSlotDtos(Pageable pageable){
         return lessonSlotService.findAllLessonSlotDtos(pageable);
     }
+
+    public void createLessonSlot(LessonSlotFormDto dto){
+        lessonSlotService.createLessonSlot(dto);
+    }
+
+    public void deleteLessonSlot(Long id){
+        lessonSlotService.deleteLessonSlot(id);
+    }
+
 }

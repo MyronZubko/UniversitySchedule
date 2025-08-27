@@ -70,13 +70,6 @@ public class GroupService {
         auditLogService.logSuccess("Group", savedGroup.getId().toString(), "create");
     }
 
-    private Group prepareGroup(GroupFormDto dto){
-        Department department = departmentService.getReferenceById(dto.departmentId());
-        Teacher teacher = teacherService.getReferenceById(dto.teacherId());
-
-        return groupMapper.toEntity(dto, teacher, department);
-    }
-
 
     @Transactional
     @Secured("ROLE_ADMIN")
@@ -87,15 +80,6 @@ public class GroupService {
         groupRepository.delete(group);
 
         auditLogService.logSuccess("Group", id.toString(), "delete");
-    }
-
-    private void setAcademicAdvisorNull(Group group){
-
-        Teacher advisor = group.getAcademicAdvisor();
-        if (advisor != null) {
-            advisor.setGroup(null);
-        }
-        group.setAcademicAdvisor(null);
     }
 
     @Transactional
@@ -119,6 +103,22 @@ public class GroupService {
 
         auditLogService.log("Change Academic Advisor", "Group: " + groupId,
                 "Success" );
+    }
+
+    private Group prepareGroup(GroupFormDto dto){
+        Department department = departmentService.getReferenceById(dto.departmentId());
+        Teacher teacher = teacherService.getReferenceById(dto.teacherId());
+
+        return groupMapper.toEntity(dto, teacher, department);
+    }
+
+    private void setAcademicAdvisorNull(Group group){
+
+        Teacher advisor = group.getAcademicAdvisor();
+        if (advisor != null) {
+            advisor.setGroup(null);
+        }
+        group.setAcademicAdvisor(null);
     }
 
 }

@@ -220,4 +220,17 @@ public class AdminController {
         return "admin/student/description";
 
     }
+
+    @GetMapping("/lesson-slot/create")
+    public String showCreateLessonSlotForm(Model model, Pageable pageable) {
+        model.addAttribute("lessonSlotFormDto", new LessonSlotFormDto.Builder().build());
+
+        return "admin/lesson-slot/create";
+    }
+
+    @PostMapping("/lesson-slot/create")
+    public String createLessonSlot(@ModelAttribute("lessonSlotFormDto") LessonSlotFormDto dto) {
+        adminService.createLessonSlot(dto);
+        return "redirect:/admin/dashboard";
+    }
 }

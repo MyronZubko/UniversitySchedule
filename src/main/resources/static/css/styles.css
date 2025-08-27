@@ -647,7 +647,8 @@ position: fixed;
 .assign-student,
 .edit-student,
 .registration-form,
-.create-schedule
+.create-schedule,
+.create-lesson-slot
 {
     max-width: 400px;
     margin: 150px auto;
@@ -678,7 +679,8 @@ position: fixed;
 .registration-form input[type="text"],
 .registration-form input[type="password"],
 .create-schedule input[type="date"],
-.create-schedule input
+.create-lesson-slot input[type="number"],
+.create-lesson-slot input[type="time"]
 {
     width: 100%;
     font-size: 1rem;
@@ -697,7 +699,8 @@ position: fixed;
 .create-user button,
 .assign-student button,
 .edit-student button,
-.registration-form button
+.registration-form button,
+.create-lesson-slot button
  {
     padding: 10 px;
     margin-top: 30px;
