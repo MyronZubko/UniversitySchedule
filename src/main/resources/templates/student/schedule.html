@@ -15,6 +15,10 @@
     </aside>
 </div>
 
+<div th:if="${#fields.hasErrors('*')}" class="error">
+    <p th:each="err : ${#fields.errors('*')}" th:text="${err}"></p>
+</div>
+
 <div th:replace="~{fragments/schedule-table :: schedule-table(${grouped})}"></div>
 
 

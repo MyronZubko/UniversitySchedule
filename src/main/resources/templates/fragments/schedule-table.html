@@ -3,7 +3,7 @@
 <body>
 
 <div th:fragment="schedule-table(grouped)">
-    <div th:if="${grouped.empty}" class="empty">Schedule is empty</div>
+    <div th:if="${grouped == null or grouped.empty}" class="empty">Schedule is empty</div>
 
     <table class="schedule-table">
         <thead>
@@ -28,6 +28,7 @@
 
         </tbody>
     </table>
+
 </div>
 
 </body>
