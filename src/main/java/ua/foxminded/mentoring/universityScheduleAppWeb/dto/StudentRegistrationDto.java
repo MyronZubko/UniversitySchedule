@@ -2,9 +2,9 @@ package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import ua.foxminded.mentoring.universityScheduleAppWeb.validation.PasswordMatches;
+import ua.foxminded.mentoring.universityScheduleAppWeb.validation.PasswordMatchesValid;
 
-@PasswordMatches
+@PasswordMatchesValid
 public record StudentRegistrationDto (
         @NotBlank(message = "First name is required")
         String firstName,

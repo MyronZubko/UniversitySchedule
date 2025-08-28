@@ -10,8 +10,8 @@ import java.lang.annotation.Target;
 
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
-@Constraint(validatedBy = FromBeforeToValidator.class)
-public @interface FromBeforeTo {
+@Constraint(validatedBy = TimeRangeValidator.class)
+public @interface TimeRangeValid {
     String message() default "From must be <= to";
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};

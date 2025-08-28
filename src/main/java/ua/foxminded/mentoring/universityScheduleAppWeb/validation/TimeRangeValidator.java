@@ -5,13 +5,13 @@ import jakarta.validation.ConstraintValidatorContext;
 
 import java.time.LocalDate;
 
-public class FromBeforeToValidator implements ConstraintValidator<FromBeforeTo, Object> {
+public class TimeRangeValidator implements ConstraintValidator<TimeRangeValid, Object> {
     private String fromField;
     private String toField;
 
 
     @Override
-    public void initialize(FromBeforeTo constraintAnnotation) {
+    public void initialize(TimeRangeValid constraintAnnotation) {
        this.fromField = constraintAnnotation.fromField();
        this.toField = constraintAnnotation.toField();
     }

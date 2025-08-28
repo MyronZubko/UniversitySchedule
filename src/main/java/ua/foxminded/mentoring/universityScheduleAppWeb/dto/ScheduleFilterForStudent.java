@@ -1,13 +1,13 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
-import ua.foxminded.mentoring.universityScheduleAppWeb.validation.FromBeforeTo;
+import ua.foxminded.mentoring.universityScheduleAppWeb.validation.TimeRangeValid;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Collections;
 import java.util.Set;
-@FromBeforeTo
+@TimeRangeValid
 public record ScheduleFilterForStudent (
     LocalDate from,
     LocalDate to,

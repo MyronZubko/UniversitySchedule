@@ -1,9 +1,9 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
-import ua.foxminded.mentoring.universityScheduleAppWeb.validation.NoScheduleConflicts;
+import ua.foxminded.mentoring.universityScheduleAppWeb.validation.NoScheduleConflictsValid;
 
 import java.time.LocalDate;
-@NoScheduleConflicts
+@NoScheduleConflictsValid
 public record ScheduleFormDto(
         LocalDate lessonDate,
         Long lessonSlotId,

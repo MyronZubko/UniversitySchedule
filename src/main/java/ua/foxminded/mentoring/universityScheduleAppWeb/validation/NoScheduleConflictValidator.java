@@ -8,7 +8,7 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFormDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.repository.ScheduleRepository;
 @Component
 @RequiredArgsConstructor
-public class NoScheduleConflictValidator implements ConstraintValidator<NoScheduleConflicts, ScheduleFormDto> {
+public class NoScheduleConflictValidator implements ConstraintValidator<NoScheduleConflictsValid, ScheduleFormDto> {
     private final ScheduleRepository scheduleRepository;
 
     @Override
