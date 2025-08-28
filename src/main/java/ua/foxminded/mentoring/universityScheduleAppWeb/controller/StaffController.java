@@ -1,13 +1,27 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.controller;
 
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PathVariable;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.AuditDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupUpdateDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentUpdateDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.StaffService;
 
 import java.util.Set;
@@ -70,7 +84,8 @@ public class StaffController {
     public String showUpdateTeachersInCourse(@RequestParam("courseId") Long courseId,
                                              Model model, Pageable pageable) {
         model.addAttribute("courseId", courseId);
-        model.addAttribute("teacherInstructorIds", staffService.findCourseUpdateDtoById(courseId).teacherInstructorId());
+        model.addAttribute("teacherInstructorIds",
+                staffService.findCourseUpdateDtoById(courseId).teacherInstructorId());
         model.addAttribute("teachers", staffService.findAllTeacherDtos(pageable));
         return "staff/course/edit-teachers";
     }

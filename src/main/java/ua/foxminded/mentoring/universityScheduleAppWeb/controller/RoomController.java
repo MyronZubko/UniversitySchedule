@@ -8,7 +8,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomViewDto;
-import ua.foxminded.mentoring.universityScheduleAppWeb.mapper.RoomMapper;
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.RoomService;
 
 @Controller

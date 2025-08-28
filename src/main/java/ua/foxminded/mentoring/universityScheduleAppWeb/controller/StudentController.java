@@ -8,7 +8,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -17,7 +16,10 @@ import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFilterForStud
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
 import ua.foxminded.mentoring.universityScheduleAppWeb.security.UserPrincipal;
-import ua.foxminded.mentoring.universityScheduleAppWeb.service.*;
+import ua.foxminded.mentoring.universityScheduleAppWeb.service.RoomService;
+import ua.foxminded.mentoring.universityScheduleAppWeb.service.ScheduleService;
+import ua.foxminded.mentoring.universityScheduleAppWeb.service.StudentService;
+import ua.foxminded.mentoring.universityScheduleAppWeb.service.TeacherService;
 
 @Controller
 public class StudentController {

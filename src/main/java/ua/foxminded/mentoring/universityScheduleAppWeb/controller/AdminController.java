@@ -7,8 +7,27 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-import ua.foxminded.mentoring.universityScheduleAppWeb.dto.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestParam;
+
+
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.AuditDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentFormWithEmailDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.UserCreateDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.TeacherFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseUpdateDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.CourseFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.DepartmentFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.GroupFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.RoomFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.ScheduleFormDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.StudentViewDto;
+import ua.foxminded.mentoring.universityScheduleAppWeb.dto.LessonSlotFormDto;
+
 import ua.foxminded.mentoring.universityScheduleAppWeb.service.AdminService;
 
 import java.util.Set;
