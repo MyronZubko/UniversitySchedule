@@ -4,9 +4,7 @@ import java.time.LocalTime;
 
 public record LessonSlotFormDto (
         Long slotNumber,
-
         LocalTime startTime,
-
         LocalTime endTime
 ){
     public static Builder builder(){return new Builder();}

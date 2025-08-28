@@ -9,7 +9,6 @@ public class TimeRangeValidator implements ConstraintValidator<TimeRangeValid, O
     private String fromField;
     private String toField;
 
-
     @Override
     public void initialize(TimeRangeValid constraintAnnotation) {
        this.fromField = constraintAnnotation.fromField();

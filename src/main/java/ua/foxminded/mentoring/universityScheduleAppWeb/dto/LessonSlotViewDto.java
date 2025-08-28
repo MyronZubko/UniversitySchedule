@@ -4,11 +4,8 @@ import java.time.LocalTime;
 
 public record LessonSlotViewDto (
          Long id,
-
          Long slotNumber,
-
          LocalTime startTime,
-
          LocalTime endTime
 ) {
     public static Builder builder(){return new Builder();}

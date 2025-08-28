@@ -1,7 +1,5 @@
 package ua.foxminded.mentoring.universityScheduleAppWeb.dto;
 
-
-
 import ua.foxminded.mentoring.universityScheduleAppWeb.validation.TimeRangeValid;
 
 import java.time.DayOfWeek;
